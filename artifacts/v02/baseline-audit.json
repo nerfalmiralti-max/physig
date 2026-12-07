@@ -1,0 +1,157 @@
+{
+  "synthetic_only": true,
+  "true_k": 9.0,
+  "angle_noise_seed": 7721,
+  "clock_stretch": 1.05,
+  "expected_k_under_stretched_clock": 8.16326530612245,
+  "projection_x_scale": 0.75,
+  "calibration": {
+    "baseline": {
+      "status": "ok",
+      "selected_model": "ideal",
+      "forecast_model": "ideal",
+      "k": 9.000490516029629,
+      "k_conditional_interval": [
+        8.998383290831258,
+        9.002597741228
+      ],
+      "warnings": [],
+      "future_error_against_measurement": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.0027213447541490623,
+        "future_observed_mae_rad": 0.002235750072828929,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.0027954297864417467,
+        "early_future_observed_mae_rad": 0.002190624302289785,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.002641964657240995,
+        "late_future_observed_mae_rad": 0.002282756083807204
+      },
+      "future_error_against_physical_angle": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.0007443237970535617,
+        "future_observed_mae_rad": 0.0006707651798322562,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.0006931990790974402,
+        "early_future_observed_mae_rad": 0.000628276401602708,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.0007940863131773122,
+        "late_future_observed_mae_rad": 0.0007150243238213689
+      }
+    },
+    "slow_clock": {
+      "status": "ok",
+      "selected_model": "ideal",
+      "forecast_model": "ideal",
+      "k": 8.163710208384305,
+      "k_conditional_interval": [
+        8.161798894550955,
+        8.165621522217656
+      ],
+      "warnings": [],
+      "future_error_against_measurement": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.002721350841942346,
+        "future_observed_mae_rad": 0.002235754516156354,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.002795433988621286,
+        "early_future_observed_mae_rad": 0.0021906260509051206,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.0026419728283960902,
+        "late_future_observed_mae_rad": 0.0022827633341263895
+      },
+      "future_error_against_physical_angle": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.000744338083038518,
+        "future_observed_mae_rad": 0.0006707780471081,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.0006932125360083622,
+        "early_future_observed_mae_rad": 0.0006282885341941004,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.0007941014158897021,
+        "late_future_observed_mae_rad": 0.0007150379563935164
+      }
+    },
+    "foreshortened_x": {
+      "status": "ok",
+      "selected_model": "linear",
+      "forecast_model": "linear",
+      "k": 7.326465488605805,
+      "k_conditional_interval": [
+        7.271409848599976,
+        7.3815211286116345
+      ],
+      "warnings": [
+        "Strong lag-one training residual dependence; intervals may understate uncertainty."
+      ],
+      "future_error_against_measurement": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.03616645066629566,
+        "future_observed_mae_rad": 0.03098169425847792,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.0363833151851281,
+        "early_future_observed_mae_rad": 0.03139637960222908,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.03593915862234683,
+        "late_future_observed_mae_rad": 0.03054973035873712
+      },
+      "future_error_against_physical_angle": {
+        "future_observed_count": 49,
+        "future_observed_rmse_rad": 0.1005287029926797,
+        "future_observed_mae_rad": 0.09266836129103441,
+        "early_future_observed_count": 25,
+        "early_future_observed_rmse_rad": 0.10040089149865486,
+        "early_future_observed_mae_rad": 0.09283487092226612,
+        "late_future_observed_count": 24,
+        "late_future_observed_rmse_rad": 0.10066166739814893,
+        "late_future_observed_mae_rad": 0.09249491375850134
+      }
+    }
+  },
+  "leakage": {
+    "same_estimates_after_heldout_shift": {
+      "selected_model": true,
+      "parameters": true,
+      "prediction": true,
+      "uncertainty": true,
+      "candidates": true
+    },
+    "shift_rad": 0.6,
+    "heldout_start_index": 192,
+    "before": {
+      "future_observed_count": 49,
+      "future_observed_rmse_rad": 0.0027213447541490623,
+      "future_observed_mae_rad": 0.002235750072828929,
+      "early_future_observed_count": 25,
+      "early_future_observed_rmse_rad": 0.0027954297864417467,
+      "early_future_observed_mae_rad": 0.002190624302289785,
+      "late_future_observed_count": 24,
+      "late_future_observed_rmse_rad": 0.002641964657240995,
+      "late_future_observed_mae_rad": 0.002282756083807204
+    },
+    "after": {
+      "future_observed_count": 49,
+      "future_observed_rmse_rad": 0.600499839814316,
+      "future_observed_mae_rad": 0.6004938765831236,
+      "early_future_observed_count": 25,
+      "early_future_observed_rmse_rad": 0.6010925693283025,
+      "early_future_observed_mae_rad": 0.6010870520616743,
+      "late_future_observed_count": 24,
+      "late_future_observed_rmse_rad": 0.5998817904627626,
+      "late_future_observed_mae_rad": 0.5998759854596332
+    }
+  },
+  "learned_patch_discrimination": {
+    "test": "balanced new patches from training generator; label permutation null",
+    "seed": 90017,
+    "positive": 500,
+    "negative": 500,
+    "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+    "auc": 1.0,
+    "accuracy_at_trained_boundary": 1.0,
+    "permutations": 199,
+    "permutation_seed": 10021,
+    "null_auc_median": 0.5001199841499329,
+    "null_auc_95th_percentile": 0.5286684215068818
+  }
+}

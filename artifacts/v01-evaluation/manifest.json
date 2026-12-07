@@ -1,0 +1,57 @@
+{
+  "config": {
+    "design": "PHYSIQ v0.1 synthetic evaluation, frozen before execution",
+    "trajectory_seed_start": 41000,
+    "replicates_per_profile": 10,
+    "profiles": [
+      "linear_small",
+      "ideal_small",
+      "ideal_large",
+      "damped",
+      "strong_damping",
+      "noisy",
+      "irregular_missing",
+      "outliers",
+      "short",
+      "forced"
+    ],
+    "video_seed_start": 81000,
+    "video_profiles": [
+      "light",
+      "dark",
+      "clutter",
+      "occlusion"
+    ],
+    "predefined_model": "linear",
+    "targets": {
+      "median_relative_k_error_max": 0.05,
+      "median_future_truth_rmse_rad_max": 0.08,
+      "learned_mean_detected_position_error_px_max": 3.0,
+      "learned_missing_visible_fraction_max": 0.15
+    }
+  },
+  "config_sha256": "b15135a99c0e1f4964f3473cda898877bc67227483acc67d00b560dcb58fabe6",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "d030795c56a9137ac608a2edb62d13897a205a711ab916cad8b81dcc2ae7057b",
+    "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "benchmark.py": "abde19b0cb6f932c5cf0f91fc527cf5b6d2bb0a4327a018b66393aced8e4f447",
+    "cli.py": "0c44c38f1389540b6a63f60db09c2493c8ee526274e680c70ee71e1bb088b5ce",
+    "inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+    "io.py": "c79075db917e0ef9cb659d2dd3942391b096c2ed4b7db7e7c2e16021cc776f77",
+    "physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+    "reporting.py": "869ec7866770cac7ce3c582e59310579a75c9a5cba1c5819bfbf57201e5e4251",
+    "synthetic.py": "d6cf78d39925a839606d7170e9cceea93061d5f7ae87c0fd8190e7362061ad4e",
+    "tracker.py": "702b5362091f10dea43e41f98ff86f2c28faa05e44325fb2a44fda6dde72b0c9",
+    "vision.py": "7515ab983cde46bc02770b6498fe3ec098cd73989514fc65913bd0489aa64795"
+  }
+}

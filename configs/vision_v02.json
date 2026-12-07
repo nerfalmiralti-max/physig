@@ -1,0 +1,33 @@
+{
+  "dataset_id": "rendered-workbench-v1",
+  "fps": 18,
+  "frames": 145,
+  "localization_tolerance_native_px": 4,
+  "recorded_per_physical_second": 1.05,
+  "reference_relative_bound": 0.01,
+  "fixed_model": "linear",
+  "arm_D_geometry": "frontoparallel_assumed",
+  "clock_reference": "Synthetic reference clock independent of the encoded timebase",
+  "targets": {
+    "localization_precision_min": 0.94,
+    "stable_visible_recall_min": 0.80,
+    "hidden_false_detection_fraction_max": 0.10,
+    "camera_motion_rejection_min": 0.80,
+    "accepted_position_p90_px_max": 3.0
+  },
+  "development": [
+    {"profile":"workshop","seed":17803,"width":192,"height":144},
+    {"profile":"occlusion","seed":17804,"width":256,"height":160},
+    {"profile":"vibration","seed":17805,"width":224,"height":160}
+  ],
+  "locked": [
+    {"profile":"workshop","seed":68431,"width":240,"height":160},
+    {"profile":"occlusion","seed":68432,"width":224,"height":160},
+    {"profile":"vibration","seed":68433,"width":320,"height":200},
+    {"profile":"low_contrast","seed":68434,"width":208,"height":160},
+    {"profile":"motion_blur","seed":68435,"width":256,"height":192},
+    {"profile":"compression","seed":68436,"width":320,"height":180},
+    {"profile":"moving_decoy","seed":68437,"width":240,"height":160},
+    {"profile":"distant","seed":68438,"width":640,"height":360,"max_width":320}
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.604" timestamp="2026-12-05T23:52:44.703470+05:00" hostname="WIN-AMDNV1903A4"><testcase classname="tests.test_vision" name="test_moving_bob_with_stationary_decoy_disappears_and_returns" time="0.084"><failure message="assert [109.00106329...0010632941558] == approx([68 ± ... ± 2, 76 ± 2])&#10;  &#10;  comparison failed. Mismatched elements: 3 / 3:&#10;  Max absolute difference: 41.0010632941558&#10;  Max relative difference: 0.37615287461470215&#10;  Index | Obtained          | Expected&#10;  0     | 109.0010632941558 | 68 ± 2  &#10;  1     | 109.0010632941558 | 72 ± 2  &#10;  2     | 109.0010632941558 | 76 ± 2">tests\test_vision.py:69: in test_moving_bob_with_stationary_decoy_disappears_and_returns
+    assert [r.x for r in results[3:6]] == pytest.approx(positions[3:6], abs=2.)
+E   assert [109.00106329...0010632941558] == approx([68 ± ... ± 2, 76 ± 2])
+E     
+E     comparison failed. Mismatched elements: 3 / 3:
+E     Max absolute difference: 41.0010632941558
+E     Max relative difference: 0.37615287461470215
+E     Index | Obtained          | Expected
+E     0     | 109.0010632941558 | 68 ± 2  
+E     1     | 109.0010632941558 | 72 ± 2  
+E     2     | 109.0010632941558 | 76 ± 2</failure></testcase><testcase classname="tests.test_vision" name="test_slow_oscillation_and_pause_at_turning_point" time="0.064" /><testcase classname="tests.test_vision" name="test_stationary_scene_noise_eventually_yields_unconfirmed_motion" time="0.086"><failure message="assert False&#10; +  where False = all(&lt;generator object test_stationary_scene_noise_eventually_yields_unconfirmed_motion.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000019FDC6972A0&gt;)">tests\test_vision.py:93: in test_stationary_scene_noise_eventually_yields_unconfirmed_motion
+    assert all(r.x is None for r in outcomes[-4:])
+E   assert False
+E    +  where False = all(&lt;generator object test_stationary_scene_noise_eventually_yields_unconfirmed_motion.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000019FDC6972A0&gt;)</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,68 @@
+         328114 function calls in 1.564 seconds
+
+   Ordered by: cumulative time
+   List reduced from 246 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.030    0.030    1.564    1.564 vision.py:130(track_video)
+      145    0.022    0.000    1.216    0.008 tracker.py:256(detect)
+      145    0.083    0.001    0.445    0.003 tracker.py:137(_candidates)
+     2438    0.011    0.000    0.265    0.000 _function_base_impl.py:3828(_ureduce)
+      145    0.013    0.000    0.247    0.002 scene_quality.py:25(observe)
+      144    0.041    0.000    0.238    0.002 tracker.py:217(changed)
+      145    0.061    0.000    0.231    0.002 tracker.py:37(_patch_features)
+      288    0.204    0.001    0.204    0.001 {calcOpticalFlowPyrLK}
+     1865    0.003    0.000    0.193    0.000 _function_base_impl.py:3915(median)
+     1740    0.166    0.000    0.166    0.000 {GaussianBlur}
+      144    0.049    0.000    0.165    0.001 scene_quality.py:60(motion_proposals)
+     1865    0.017    0.000    0.159    0.000 _function_base_impl.py:4004(_median)
+    14098    0.154    0.000    0.154    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     2438    0.092    0.000    0.092    0.000 {method 'partition' of 'numpy.ndarray' objects}
+     1158    0.086    0.000    0.086    0.000 {resize}
+     1865    0.002    0.000    0.084    0.000 fromnumeric.py:732(partition)
+      573    0.003    0.000    0.083    0.000 _function_base_impl.py:4065(percentile)
+      144    0.000    0.000    0.077    0.001 fromnumeric.py:3049(max)
+      573    0.001    0.000    0.077    0.000 _function_base_impl.py:4513(_quantile_unchecked)
+      144    0.001    0.000    0.076    0.001 fromnumeric.py:66(_wrapreduction)
+      573    0.001    0.000    0.070    0.000 _function_base_impl.py:4652(_quantile_ureduce_func)
+      573    0.011    0.000    0.068    0.000 _function_base_impl.py:4727(_quantile)
+     6505    0.034    0.000    0.065    0.000 _methods.py:115(_mean)
+      431    0.015    0.000    0.059    0.000 tracker.py:176(_patches)
+      146    0.054    0.000    0.054    0.000 {method 'read' of 'cv2.VideoCapture' objects}
+     1003    0.001    0.000    0.052    0.000 {method 'max' of 'numpy.ndarray' objects}
+     1003    0.000    0.000    0.051    0.000 _methods.py:39(_amax)
+      431    0.043    0.000    0.043    0.000 {remap}
+      144    0.014    0.000    0.043    0.000 tracker.py:184(_refine)
+     4640    0.003    0.000    0.041    0.000 {method 'mean' of 'numpy.ndarray' objects}
+     3453    0.035    0.000    0.035    0.000 {method 'astype' of 'numpy.ndarray' objects}
+     4639    0.003    0.000    0.033    0.000 fromnumeric.py:48(_wrapfunc)
+     1865    0.004    0.000    0.031    0.000 fromnumeric.py:3737(mean)
+     1740    0.014    0.000    0.024    0.000 tracker.py:160(peak_offset)
+     1740    0.001    0.000    0.021    0.000 fromnumeric.py:2031(nonzero)
+     1145    0.004    0.000    0.019    0.000 _utils_impl.py:407(_median_nancheck)
+     1740    0.019    0.000    0.019    0.000 {method 'nonzero' of 'numpy.ndarray' objects}
+     4018    0.012    0.000    0.018    0.000 numeric.py:1427(normalize_axis_tuple)
+     1141    0.008    0.000    0.014    0.000 _linalg.py:2615(norm)
+      145    0.000    0.000    0.014    0.000 einsumfunc.py:1242(einsum)
+      145    0.013    0.000    0.013    0.000 {built-in method numpy._core._multiarray_umath.c_einsum}
+     2029    0.003    0.000    0.013    0.000 fromnumeric.py:2245(clip)
+      861    0.004    0.000    0.012    0.000 numeric.py:1489(moveaxis)
+     6795    0.010    0.000    0.012    0.000 _methods.py:73(_count_reduce_items)
+      870    0.012    0.000    0.012    0.000 {dilate}
+      573    0.006    0.000    0.012    0.000 _function_base_impl.py:4692(_get_indexes)
+      870    0.011    0.000    0.011    0.000 {absdiff}
+     3584    0.005    0.000    0.011    0.000 numerictypes.py:418(issubdtype)
+      290    0.000    0.000    0.011    0.000 {method 'std' of 'numpy.ndarray' objects}
+      290    0.001    0.000    0.011    0.000 _methods.py:217(_std)
+     1145    0.010    0.000    0.010    0.000 {method 'take' of 'numpy.ndarray' objects}
+      144    0.002    0.000    0.010    0.000 _function_base_impl.py:5063(meshgrid)
+      717    0.001    0.000    0.010    0.000 _arraysetops_impl.py:145(unique)
+      290    0.006    0.000    0.010    0.000 _methods.py:148(_var)
+      289    0.001    0.000    0.009    0.000 _function_base_impl.py:3876(reshape_arr)
+      145    0.002    0.000    0.009    0.000 vision.py:89(add)
+      871    0.003    0.000    0.008    0.000 {method 'extend' of 'list' objects}
+     2029    0.001    0.000    0.008    0.000 {method 'clip' of 'numpy.ndarray' objects}
+      717    0.003    0.000    0.008    0.000 _arraysetops_impl.py:350(_unique1d)
+     3327    0.007    0.000    0.007    0.000 {method 'copy' of 'numpy.ndarray' objects}
+
+

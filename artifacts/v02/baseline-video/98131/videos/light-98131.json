@@ -1,0 +1,20 @@
+{
+  "source": "synthetic",
+  "profile": "light",
+  "seed": 98131,
+  "model": "ideal",
+  "k_s^-2": 8.877565841850489,
+  "damping_s^-1": 0.0,
+  "theta0_rad": 0.8840989753564579,
+  "velocity0_rad_s": 0.0,
+  "pivot_px": [
+    96,
+    19
+  ],
+  "length_px": 89,
+  "radius_px": 7,
+  "width_px": 192,
+  "height_px": 144,
+  "fps": 20,
+  "codec": "MJPG"
+}

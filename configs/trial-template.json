@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "trial_id": "",
+  "session_id": "",
+  "source_kind": "physical_recording",
+  "split": "development",
+  "source_description": "",
+  "calibration": {
+    "pivot_px": null,
+    "pivot_bound_px": null,
+    "position_bound_px": null,
+    "clock": null,
+    "length_m": null,
+    "length_source": "supplied_unverified",
+    "length_bound_m": null,
+    "reference_distance_m": null,
+    "reference_distance_px": null,
+    "geometry": "unverified"
+  }
+}

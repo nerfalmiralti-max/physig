@@ -1,0 +1,14 @@
+# PHYSIQ roadmap
+
+**v0.2, Scientific Reliability and Experimental Validation**, is the current owner-authorized milestone. The table separates historical evidence, current work and possible later stages.
+
+| Milestone | Scope | Evidence for the owner's review |
+| --- | --- | --- |
+| v0.1 · Scientific foundation | Single planar pendulum, fixed camera and supplied pivot. Learn visual bob detection, compare linear, nonlinear ideal and nonlinear damped ODEs, and forecast a chronological holdout. | Executed tests, fixed evaluation configuration, per-scenario outputs, three matched benchmark arms, interval availability and observed coverage, failed cases and reproducible commands. [Experiment report](EXPERIMENTS.md) |
+| v0.2 · Scientific reliability and experimental validation | Reference-clock and geometry calibration, uncertainty and mismatch assessment, challenging synthetic clips, and blinded smartphone trials. | Frozen synthetic suites and a runnable recording workflow. Independently measured physical releases and their annotations remain outstanding. [Recording protocol](docs/REAL_WORLD_PROTOCOL.md) |
+| v0.3 · Equation identification research, provisional | Compare the pendulum library with weak or integral sparse identification if the data distinguish candidate terms. Decide separately whether to authorize any additional physical system. | Stable terms across releases, conditioning diagnostics and held-out predictions compared with direct trajectory fitting. [Feasibility study](RESEARCH.md) |
+| v0.4 · Application and interface, provisional | Build a user-facing workflow around an externally tested core. Show how calibration, uncertainty or a tracking failure changes the conclusion. | A student or teacher independently completes an analysis on an unfamiliar recording and interprets the result. |
+| v0.5 · Independent benchmarking, provisional | Freeze a release, publish an evaluation protocol and compare with a reproducible external method and manual video analysis. | Independent reproduction on new sessions, documented compute cost and paired differences with uncertainty. |
+| v0.9–1.0 · Audit and competition release, provisional | Verify student authorship and disclosures, software and science, reproducibility, event requirements, submission documents and live demonstration. | An honestly attributed English PDF, accessible short demonstration and a team that can operate and defend the working system. [Competition rules and dates](docs/COMPETITION_REQUIREMENTS.md) |
+
+Real-world validation, student contributions, practical usefulness and competition readiness require their own evidence. Proposed milestones carry no completion dates or award forecasts.

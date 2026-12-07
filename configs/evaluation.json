@@ -1,0 +1,15 @@
+{
+  "design": "PHYSIQ v0.1 synthetic evaluation, frozen before execution",
+  "trajectory_seed_start": 41000,
+  "replicates_per_profile": 10,
+  "profiles": ["linear_small", "ideal_small", "ideal_large", "damped", "strong_damping", "noisy", "irregular_missing", "outliers", "short", "forced"],
+  "video_seed_start": 81000,
+  "video_profiles": ["light", "dark", "clutter", "occlusion"],
+  "predefined_model": "linear",
+  "targets": {
+    "median_relative_k_error_max": 0.05,
+    "median_future_truth_rmse_rad_max": 0.08,
+    "learned_mean_detected_position_error_px_max": 3.0,
+    "learned_missing_visible_fraction_max": 0.15
+  }
+}

@@ -1,0 +1,1677 @@
+{
+  "kind": "synthetic_controlled_experiment",
+  "seed": 734021,
+  "true_k": 8.4,
+  "true_damping": 0.17,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "source_sha256": {
+    "physiq/calibration.py": "d742187f6481007dbad2f4be335b84b589c45205b71c3ef41855c0bcecbf2f59",
+    "physiq/physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+    "physiq/inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+    "experiments/calibration_v02.py": "05a0e79fcd45362c15f99007b0888eabb9008ac544352ca7618561441b565d2b",
+    "docs/CALIBRATION.md": "5fb787ed0c96a9d5b154f83f03a7c955595563247a494c37d3f3a11ec9b4eab3"
+  },
+  "checks": {
+    "usable": 9,
+    "attempted": 9,
+    "max_relative_scaling_error": 5.84244513879284e-08,
+    "max_same_frame_truth_rmse_change_rad": 2.0908247161063355e-08,
+    "scaling_target_met": true,
+    "forecast_invariance_target_met": true
+  },
+  "clock_sweep": [
+    {
+      "distortion": -0.1,
+      "status": "ok",
+      "model": "damped",
+      "k": 10.37184726863367,
+      "damping": 0.1890621752612326,
+      "natural_frequency_rad_s": 3.220535245674804,
+      "k_relative_to_scaling_law": -2.0582813231584396e-09,
+      "damping_relative_to_scaling_law": 3.0716735599511935e-08,
+      "frequency_relative_to_scaling_law": -1.0291406615792198e-09,
+      "k_interval": [
+        10.367603905036994,
+        10.376090632230348
+      ],
+      "k_interval_width": 0.008486727193353971,
+      "damping_interval": [
+        0.1882142921496466,
+        0.18991005837281857
+      ],
+      "damping_interval_width": 0.0016957662231719683,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.000884304734994092,
+      "same_frame_measurement_rmse_rad": 0.0034253044949211706,
+      "fixed_physical_time_truth_rmse_rad": 0.5651005960046012,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196320721974,
+        "theta0": 1.120464142752869,
+        "velocity0": -0.2128444503307038,
+        "damping": 0.1701559563801277
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843251476999595,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.23565956349571,
+            8.571774635977935
+          ],
+          "damping": [
+            0.1684712439407205,
+            0.1718747034142704
+          ],
+          "velocity0": [
+            -0.21499439427343817,
+            -0.21073707953535029
+          ],
+          "natural_frequency_rad_s": [
+            2.8697838879427335,
+            2.9277593200223846
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.23229017155418,
+            8.575281540089307
+          ],
+          "damping": [
+            0.16771570363405405,
+            0.17264550716147556
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427025914085,
+          "at_last_elapsed_s": 11.999999999999998,
+          "last_nominal_rad": -0.25080930638428245,
+          "last_low_clock_rad": -0.3350494524727617,
+          "last_high_clock_rad": -0.13673721204709005
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": -0.05,
+      "status": "ok",
+      "model": "damped",
+      "k": 9.308804769268807,
+      "damping": 0.17911152898471527,
+      "natural_frequency_rad_s": 3.0510333936666125,
+      "k_relative_to_scaling_law": -7.382294775482023e-11,
+      "damping_relative_to_scaling_law": 1.5871082226226463e-10,
+      "frequency_relative_to_scaling_law": -3.691147387741012e-11,
+      "k_interval": [
+        9.304996322744195,
+        9.31261321579342
+      ],
+      "k_interval_width": 0.007616893049224416,
+      "damping_interval": [
+        0.17830827188283202,
+        0.17991478608659853
+      ],
+      "damping_interval_width": 0.001606514203766507,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.00088430935236963,
+      "same_frame_measurement_rmse_rad": 0.003425305255778511,
+      "fixed_physical_time_truth_rmse_rad": 0.41702564513976326,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196308083014,
+        "theta0": 1.1204641437854148,
+        "velocity0": -0.2128444790869867,
+        "damping": 0.1701559495213617
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843111503391031,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.235659551105787,
+            8.571774623082353
+          ],
+          "damping": [
+            0.16847123714986306,
+            0.17187469648622394
+          ],
+          "velocity0": [
+            -0.2149944233201886,
+            -0.21073710800691753
+          ],
+          "natural_frequency_rad_s": [
+            2.8697838857840474,
+            2.927759317820089
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290153181397,
+            8.575281533420759
+          ],
+          "damping": [
+            0.1677156987080935,
+            0.17264549833085757
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427596160074,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080930284148917,
+          "last_low_clock_rad": -0.33504945757462057,
+          "last_high_clock_rad": -0.1367372003907204
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": -0.02,
+      "status": "ok",
+      "model": "damped",
+      "k": 8.747601310409392,
+      "damping": 0.17362852649074428,
+      "natural_frequency_rad_s": 2.9576344112160635,
+      "k_relative_to_scaling_law": -7.580016614383567e-10,
+      "damping_relative_to_scaling_law": 2.028994816605234e-08,
+      "frequency_relative_to_scaling_law": -3.7900083071917834e-10,
+      "k_interval": [
+        8.744022464998006,
+        8.751180155820778
+      ],
+      "k_interval_width": 0.007157690822772622,
+      "damping_interval": [
+        0.17284985935811634,
+        0.17440719362337223
+      ],
+      "damping_interval_width": 0.0015573342652558941,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843090999663704,
+      "same_frame_measurement_rmse_rad": 0.0034253053493453747,
+      "fixed_physical_time_truth_rmse_rad": 0.19060170128206083,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196304887131,
+        "theta0": 1.120464145467473,
+        "velocity0": -0.21284448096687306,
+        "damping": 0.1701559525109317
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843124761945285,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.235659547972876,
+            8.57177461982158
+          ],
+          "damping": [
+            0.1684712401098334,
+            0.17187469950599163
+          ],
+          "velocity0": [
+            -0.2149944252190637,
+            -0.21073710986819114
+          ],
+          "natural_frequency_rad_s": [
+            2.869783885238203,
+            2.9277593172632175
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.23229015232313,
+            8.575281527792507
+          ],
+          "damping": [
+            0.16771570138850994,
+            0.17264550163582665
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.1355242737373492,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.2508092997466472,
+          "last_low_clock_rad": -0.3350494526416624,
+          "last_high_clock_rad": -0.13673719947014767
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": -0.01,
+      "status": "ok",
+      "model": "damped",
+      "k": 8.571774610255012,
+      "damping": 0.1718747027879249,
+      "natural_frequency_rad_s": 2.927759315629448,
+      "k_relative_to_scaling_law": -1.1158365342822663e-09,
+      "damping_relative_to_scaling_law": 1.9109362092706306e-08,
+      "frequency_relative_to_scaling_law": -5.579182671411331e-10,
+      "k_interval": [
+        8.568267700777438,
+        8.575281519732586
+      ],
+      "k_interval_width": 0.007013818955147855,
+      "damping_interval": [
+        0.17110390125086136,
+        0.17264550432498846
+      ],
+      "damping_interval_width": 0.0015416030741270959,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843060235003531,
+      "same_frame_measurement_rmse_rad": 0.0034253046417264594,
+      "fixed_physical_time_truth_rmse_rad": 0.09786615617369032,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196325529058,
+        "theta0": 1.1204641412796166,
+        "velocity0": -0.2128444442951697,
+        "damping": 0.17015595478832662
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843260423133783,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.235659568208076,
+            8.571774640882623
+          ],
+          "damping": [
+            0.16847124236467984,
+            0.17187470180639053
+          ],
+          "velocity0": [
+            -0.21499438817693908,
+            -0.21073707355957394
+          ],
+          "natural_frequency_rad_s": [
+            2.869783888763765,
+            2.9277593208600026
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290171758134,
+            8.575281549686403
+          ],
+          "damping": [
+            0.16771570200803357,
+            0.1726455056045852
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427137221487,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.2508093096261129,
+          "last_low_clock_rad": -0.3350494560526322,
+          "last_high_clock_rad": -0.13673721457643714
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": 0.0,
+      "status": "ok",
+      "model": "damped",
+      "k": 8.4011963048853,
+      "damping": 0.17015595250847393,
+      "natural_frequency_rad_s": 2.8984817240902694,
+      "k_relative_to_scaling_law": 0.0,
+      "damping_relative_to_scaling_law": 0.0,
+      "frequency_relative_to_scaling_law": 0.0,
+      "k_interval": [
+        8.39775918441051,
+        8.404633425360089
+      ],
+      "k_interval_width": 0.006874240949578336,
+      "damping_interval": [
+        0.16939285840421006,
+        0.1709190466127378
+      ],
+      "damping_interval_width": 0.0015261882085277345,
+      "k_interval_covers_physical": true,
+      "same_frame_truth_rmse_rad": 0.0008843124733402653,
+      "same_frame_measurement_rmse_rad": 0.0034253059602385116,
+      "fixed_physical_time_truth_rmse_rad": 0.0008843124733402653,
+      "known_ratio_corrected_parameters": {
+        "k": 8.4011963048853,
+        "theta0": 1.120464145464681,
+        "velocity0": -0.21284448096408468,
+        "damping": 0.17015595250847393
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843124733402653,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.23565954797108,
+            8.571774619819712
+          ],
+          "damping": [
+            0.16847124010739992,
+            0.17187469950350903
+          ],
+          "velocity0": [
+            -0.21499442521624715,
+            -0.21073710986543037
+          ],
+          "natural_frequency_rad_s": [
+            2.86978388523789,
+            2.927759317262898
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290152348309,
+            8.575281527762565
+          ],
+          "damping": [
+            0.167715701390307,
+            0.1726455016290281
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427373901094,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080929974692623,
+          "last_low_clock_rad": -0.3350494526440261,
+          "last_high_clock_rad": -0.13673719946834406
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": 0.01,
+      "status": "ok",
+      "model": "damped",
+      "k": 8.235659552036203,
+      "damping": 0.1684712403828393,
+      "natural_frequency_rad_s": 2.8697838859461533,
+      "k_relative_to_scaling_law": 4.936002717670362e-10,
+      "damping_relative_to_scaling_law": 1.6349341880328438e-09,
+      "frequency_relative_to_scaling_law": 2.468001358835181e-10,
+      "k_interval": [
+        8.232290153599097,
+        8.23902895047331
+      ],
+      "k_interval_width": 0.006738796874213193,
+      "damping_interval": [
+        0.16771570136062397,
+        0.16922677940505465
+      ],
+      "damping_interval_width": 0.0015110780444306804,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843145290591992,
+      "same_frame_measurement_rmse_rad": 0.0034253064028525737,
+      "fixed_physical_time_truth_rmse_rad": 0.09690426286299342,
+      "known_ratio_corrected_parameters": {
+        "k": 8.40119630488639,
+        "theta0": 1.1204641454663993,
+        "velocity0": -0.2128444809658224,
+        "damping": 0.17015595250998852
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843124750804502,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.23565954797215,
+            8.571774619820825
+          ],
+          "damping": [
+            0.16847124010889952,
+            0.17187469950503892
+          ],
+          "velocity0": [
+            -0.2149944252180024,
+            -0.21073710986715088
+          ],
+          "natural_frequency_rad_s": [
+            2.8697838852380766,
+            2.9277593172630882
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290152333345,
+            8.575281527780366
+          ],
+          "damping": [
+            0.16771570138933514,
+            0.17264550163307935
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427373800552,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080929974673005,
+          "last_low_clock_rad": -0.3350494526425541,
+          "last_high_clock_rad": -0.13673719946942664
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": 0.02,
+      "status": "ok",
+      "model": "damped",
+      "k": 8.074967625648313,
+      "damping": 0.16681956573581372,
+      "natural_frequency_rad_s": 2.841648751279495,
+      "k_relative_to_scaling_law": 1.5282590748455505e-09,
+      "damping_relative_to_scaling_law": 2.6693489196816245e-08,
+      "frequency_relative_to_scaling_law": 7.641296484450777e-10,
+      "k_interval": [
+        8.071663971058232,
+        8.078271280238393
+      ],
+      "k_interval_width": 0.0066073091801612804,
+      "damping_interval": [
+        0.16607143385067435,
+        0.16756769762095308
+      ],
+      "damping_interval_width": 0.0014962637702787274,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843229929719187,
+      "same_frame_measurement_rmse_rad": 0.0034253084755022424,
+      "fixed_physical_time_truth_rmse_rad": 0.19202107669660456,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196304874885,
+        "theta0": 1.1204641454489086,
+        "velocity0": -0.2128444809484098,
+        "damping": 0.1701559524948004
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843124574543037,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.235659547960871,
+            8.571774619809085
+          ],
+          "damping": [
+            0.16847124009386177,
+            0.17187469948969736
+          ],
+          "velocity0": [
+            -0.21499442520041395,
+            -0.21073710984991068
+          ],
+          "natural_frequency_rad_s": [
+            2.8697838852361115,
+            2.9277593172610836
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.23229015230594,
+            8.575281527785412
+          ],
+          "damping": [
+            0.1677157013752289,
+            0.1726455016167875
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427374823248,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080929974841304,
+          "last_low_clock_rad": -0.3350494526571019,
+          "last_high_clock_rad": -0.13673719945826202
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": 0.05,
+      "status": "ok",
+      "model": "damped",
+      "k": 7.620132754294677,
+      "damping": 0.16205327863543403,
+      "natural_frequency_rad_s": 2.760458794167136,
+      "k_relative_to_scaling_law": 6.751964987117276e-09,
+      "damping_relative_to_scaling_law": -5.84244513879284e-08,
+      "frequency_relative_to_scaling_law": 3.3759823825363355e-09,
+      "k_interval": [
+        7.617015182498357,
+        7.623250326090997
+      ],
+      "k_interval_width": 0.006235143592640213,
+      "damping_interval": [
+        0.16132652116360416,
+        0.1627800361072639
+      ],
+      "damping_interval_width": 0.0014535149436597505,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843333815874263,
+      "same_frame_measurement_rmse_rad": 0.003425310159839041,
+      "fixed_physical_time_truth_rmse_rad": 0.4340299970848819,
+      "known_ratio_corrected_parameters": {
+        "k": 8.401196304882468,
+        "theta0": 1.1204641454601942,
+        "velocity0": -0.2128444809595684,
+        "damping": 0.17015595250451784
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843124688005157,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.235659547968305,
+            8.571774619816823
+          ],
+          "damping": [
+            0.16847124010348302,
+            0.17187469949951298
+          ],
+          "velocity0": [
+            -0.21499442521168524,
+            -0.2107371098609588
+          ],
+          "natural_frequency_rad_s": [
+            2.869783885237407,
+            2.927759317262405
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290153879157,
+            8.57528152616346
+          ],
+          "damping": [
+            0.16771570055532367,
+            0.17264550247288765
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552427374168485,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080929974743804,
+          "last_low_clock_rad": -0.3350494526478737,
+          "last_high_clock_rad": -0.13673719946551555
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    },
+    {
+      "distortion": 0.1,
+      "status": "ok",
+      "model": "damped",
+      "k": 6.943137448705097,
+      "damping": 0.15468723350127506,
+      "natural_frequency_rad_s": 2.6349833867986905,
+      "k_relative_to_scaling_law": 9.579432802553356e-10,
+      "damping_relative_to_scaling_law": 2.552322486693015e-08,
+      "frequency_relative_to_scaling_law": 4.789715291053653e-10,
+      "k_interval": [
+        6.940296851280529,
+        6.945978046129666
+      ],
+      "k_interval_width": 0.0056811948491368724,
+      "damping_interval": [
+        0.15399351128452082,
+        0.1553809557180293
+      ],
+      "damping_interval_width": 0.0013874444335084668,
+      "k_interval_covers_physical": false,
+      "same_frame_truth_rmse_rad": 0.0008843205000239553,
+      "same_frame_measurement_rmse_rad": 0.0034253078788231916,
+      "fixed_physical_time_truth_rmse_rad": 0.6301191818406391,
+      "known_ratio_corrected_parameters": {
+        "k": 8.40119631932455,
+        "theta0": 1.1204641444054435,
+        "velocity0": -0.2128444539815668,
+        "damping": 0.17015595805306952
+      },
+      "corrected_future_truth_rmse_rad": 0.0008843259319164426,
+      "corrected_clock_sensitivity": {
+        "state": "bounded_clock_ratio",
+        "relative_bound": 0.01,
+        "point_ranges": {
+          "k": [
+            8.23565956212582,
+            8.571774634552137
+          ],
+          "damping": [
+            0.16847124559709853,
+            0.17187470510411063
+          ],
+          "velocity0": [
+            -0.21499439796117858,
+            -0.21073708315006612
+          ],
+          "natural_frequency_rad_s": [
+            2.8697838877040582,
+            2.927759319778888
+          ]
+        },
+        "conditional_interval_envelopes": {
+          "k": [
+            8.232290171196928,
+            8.575281537609545
+          ],
+          "damping": [
+            0.1677157051688124,
+            0.1726455089753924
+          ]
+        },
+        "fixed_elapsed_forecast": {
+          "state": "two_clock_endpoint_scenarios",
+          "future_points": 49,
+          "max_endpoint_shift_rad": 0.13552426910059293,
+          "at_last_elapsed_s": 12.0,
+          "last_nominal_rad": -0.25080930487193676,
+          "last_low_clock_rad": -0.33504944996336367,
+          "last_high_clock_rad": -0.13673721169303427
+        },
+        "same_recorded_frame_angle_shift_rad": 0.0,
+        "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+      }
+    }
+  ],
+  "geometry": {
+    "planar_reference": {
+      "geometry": {
+        "state": "frontoparallel_assumed",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 2.842170943040401e-16,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.400000000827069,
+      "image_angle_truth_rmse_rad": 7.866946976722576e-17,
+      "center_x_m_truth_rmse": 5.61038484111554e-17,
+      "future_physical_truth_rmse_rad": 2.0540860369757797e-09,
+      "future_image_rmse_rad": 2.0540860165800622e-09,
+      "derived": {
+        "gravity_m_s2": {
+          "value": 6.720000000661655,
+          "range": [
+            6.676467416999632,
+            6.763828266579981
+          ],
+          "reference_origin": "measured",
+          "interpretation": "Conditional on the point-pendulum model, external reference and assumed geometry. Range combines fit, clock and reference only."
+        },
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "four_directional_refits",
+        "net_displacement_px": 1.5,
+        "position_bound_px": 0.5,
+        "pivot_bound_px": 1.0,
+        "interpretation": "Coherent translations with fixed acceptance and forecast model. Independent frame errors and arbitrary directions can have different effects.",
+        "scenarios": [
+          {
+            "relative_center_shift_px": [
+              1.5,
+              0.0
+            ],
+            "status": "ok",
+            "k": 8.42960392186441,
+            "damping": 0.16529888946231033,
+            "max_future_shift_rad": 0.0161336632468837
+          },
+          {
+            "relative_center_shift_px": [
+              -1.5,
+              0.0
+            ],
+            "status": "ok",
+            "k": 8.370088382177345,
+            "damping": 0.17473350402745727,
+            "max_future_shift_rad": 0.016106779354556122
+          },
+          {
+            "relative_center_shift_px": [
+              0.0,
+              1.5
+            ],
+            "status": "ok",
+            "k": 8.37905077202751,
+            "damping": 0.17075492125987432,
+            "max_future_shift_rad": 0.008293346801271362
+          },
+          {
+            "relative_center_shift_px": [
+              0.0,
+              -1.5
+            ],
+            "status": "ok",
+            "k": 8.421760464158805,
+            "damping": 0.16919342768338286,
+            "max_future_shift_rad": 0.008606078550405794
+          }
+        ]
+      }
+    },
+    "pivot_x_plus_9px": {
+      "geometry": {
+        "state": "suspect_radius_variation",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          129.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 0.1253322017410345,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.166146896908801,
+      "image_angle_truth_rmse_rad": 0.07955490170369474,
+      "center_x_m_truth_rmse": 0.07200000000000001,
+      "future_physical_truth_rmse_rad": 0.08560351996693255,
+      "future_image_rmse_rad": 0.1275876401710218,
+      "derived": {
+        "gravity_m_s2": null,
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "foreshortening_x_25pct": {
+      "geometry": {
+        "state": "suspect_radius_variation",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 0.1484085720053696,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.156275362339045,
+      "image_angle_truth_rmse_rad": 0.0989203624130792,
+      "center_x_m_truth_rmse": 0.09371588857307019,
+      "future_physical_truth_rmse_rad": 0.08510333810143642,
+      "future_image_rmse_rad": 0.026259739217036865,
+      "derived": {
+        "gravity_m_s2": null,
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "pinhole_tilt_35deg": {
+      "geometry": {
+        "state": "suspect_radius_variation",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 0.18080128509405044,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.222446132595447,
+      "image_angle_truth_rmse_rad": 0.06985787365018065,
+      "center_x_m_truth_rmse": 0.07074265631842591,
+      "future_physical_truth_rmse_rad": 0.06197258036581664,
+      "future_image_rmse_rad": 0.020385217545530344,
+      "derived": {
+        "gravity_m_s2": null,
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "camera_roll_4deg": {
+      "geometry": {
+        "state": "frontoparallel_assumed",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 1.4210854715202004e-16,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.58068010476196,
+      "image_angle_truth_rmse_rad": 0.06981317007977318,
+      "center_x_m_truth_rmse": 0.049290817547867086,
+      "future_physical_truth_rmse_rad": 0.07276364993629457,
+      "future_image_rmse_rad": 0.10716774646791605,
+      "derived": {
+        "gravity_m_s2": {
+          "value": 6.864544083809569,
+          "range": [
+            6.615045668197556,
+            7.117027329416306
+          ],
+          "reference_origin": "measured",
+          "interpretation": "Conditional on the point-pendulum model, external reference and assumed geometry. Range combines fit, clock and reference only."
+        },
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "off_center_radial_distortion": {
+      "geometry": {
+        "state": "suspect_radius_variation",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 0.18015190588421492,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.549130615394443,
+      "image_angle_truth_rmse_rad": 0.039353369259299116,
+      "center_x_m_truth_rmse": 0.08838038442130121,
+      "future_physical_truth_rmse_rad": 0.05120177535100625,
+      "future_image_rmse_rad": 0.058918183917079,
+      "derived": {
+        "gravity_m_s2": null,
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "varying_out_of_plane_tilt": {
+      "geometry": {
+        "state": "suspect_radius_variation",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 0.24167769822273444,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.344587350434033,
+      "image_angle_truth_rmse_rad": 0.03408106550179125,
+      "center_x_m_truth_rmse": 0.04385905793972363,
+      "future_physical_truth_rmse_rad": 0.018030026147198026,
+      "future_image_rmse_rad": 0.012739349764264706,
+      "derived": {
+        "gravity_m_s2": null,
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "reference_distance_plus_10pct": {
+      "geometry": {
+        "state": "frontoparallel_assumed",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 2.842170943040401e-16,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.400000000827069,
+      "image_angle_truth_rmse_rad": 7.866946976722576e-17,
+      "center_x_m_truth_rmse": 0.03748635542922809,
+      "future_physical_truth_rmse_rad": 2.0540860369757797e-09,
+      "future_image_rmse_rad": 2.0540860165800622e-09,
+      "derived": {
+        "gravity_m_s2": {
+          "value": 6.720000000661655,
+          "range": [
+            6.676467416999632,
+            6.763828266579981
+          ],
+          "reference_origin": "measured",
+          "interpretation": "Conditional on the point-pendulum model, external reference and assumed geometry. Range combines fit, clock and reference only."
+        },
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    },
+    "external_length_plus_10pct": {
+      "geometry": {
+        "state": "frontoparallel_assumed",
+        "declared_assumption": "frontoparallel_assumed",
+        "pivot_px": [
+          120.0,
+          35.0
+        ],
+        "training_radius_count": 144,
+        "training_relative_p90_p10_span": 2.842170943040401e-16,
+        "smoothing_observations": 1
+      },
+      "status": "ok",
+      "selected_model": "damped",
+      "forecast_model": "damped",
+      "k": 8.400000000827069,
+      "image_angle_truth_rmse_rad": 7.866946976722576e-17,
+      "center_x_m_truth_rmse": 5.61038484111554e-17,
+      "future_physical_truth_rmse_rad": 2.0540860369757797e-09,
+      "future_image_rmse_rad": 2.0540860165800622e-09,
+      "derived": {
+        "gravity_m_s2": {
+          "value": 7.39200000072782,
+          "range": [
+            7.345787458804106,
+            7.438524353021874
+          ],
+          "reference_origin": "measured",
+          "interpretation": "Conditional on the point-pendulum model, external reference and assumed geometry. Range combines fit, clock and reference only."
+        },
+        "length_m": null
+      },
+      "coordinate_sensitivity": {
+        "state": "unavailable",
+        "scenarios": []
+      }
+    }
+  },
+  "clock_coverage": {
+    "design": "Linear analytic trajectories; one independent uniform correction factor per record. Fit uses only nominal times and angular observations.",
+    "summary": {
+      "local_interval": {
+        "issued": 40,
+        "covered": 2,
+        "total": 40,
+        "mean_width": 0.04542042498498926,
+        "median_width": 0.04132012038356514,
+        "coverage_wilson_95": [
+          0.013820667386148358,
+          0.16503877369140962
+        ]
+      },
+      "bounded_envelope": {
+        "issued": 40,
+        "covered": 40,
+        "total": 40,
+        "mean_width": 1.790005569952445,
+        "median_width": 1.7482380578545262,
+        "coverage_wilson_95": [
+          0.9123783988027133,
+          1.0
+        ]
+      }
+    },
+    "cases": [
+      {
+        "seed": 734121,
+        "physical_seconds_per_recorded_second": 1.0280772281007664,
+        "true_k": 10.641808193593574,
+        "noise_sd_rad": 0.0046099032287251545,
+        "status": "ok",
+        "local_interval": [
+          11.252703244409448,
+          11.267144885589248
+        ],
+        "bounded_envelope": [
+          10.206533555019908,
+          12.484371064364819
+        ]
+      },
+      {
+        "seed": 734122,
+        "physical_seconds_per_recorded_second": 1.0477671636756463,
+        "true_k": 10.057260397373073,
+        "noise_sd_rad": 0.012621489232994478,
+        "status": "ok",
+        "local_interval": [
+          11.01866762917793,
+          11.064573870344791
+        ],
+        "bounded_envelope": [
+          9.994256352995855,
+          12.259915645811404
+        ]
+      },
+      {
+        "seed": 734123,
+        "physical_seconds_per_recorded_second": 0.9579631177638994,
+        "true_k": 6.883980398482009,
+        "noise_sd_rad": 0.012446452547253253,
+        "status": "ok",
+        "local_interval": [
+          6.332326822448755,
+          6.378554554752374
+        ],
+        "bounded_envelope": [
+          5.7436070951916145,
+          7.067650476179916
+        ]
+      },
+      {
+        "seed": 734124,
+        "physical_seconds_per_recorded_second": 0.9524061647037325,
+        "true_k": 8.033656312498966,
+        "noise_sd_rad": 0.00938872526943236,
+        "status": "ok",
+        "local_interval": [
+          7.277725715543242,
+          7.316642971957301
+        ],
+        "bounded_envelope": [
+          6.601111760129925,
+          8.107083625437452
+        ]
+      },
+      {
+        "seed": 734125,
+        "physical_seconds_per_recorded_second": 1.0493286136397741,
+        "true_k": 9.567509339544717,
+        "noise_sd_rad": 0.01389891208572179,
+        "status": "ok",
+        "local_interval": [
+          10.522948983354503,
+          10.588056367062212
+        ],
+        "bounded_envelope": [
+          9.5446249282127,
+          11.731918412257299
+        ]
+      },
+      {
+        "seed": 734126,
+        "physical_seconds_per_recorded_second": 1.0158855316170197,
+        "true_k": 10.299409777643262,
+        "noise_sd_rad": 0.013300194501496738,
+        "status": "ok",
+        "local_interval": [
+          10.6025096936099,
+          10.662765530086432
+        ],
+        "bounded_envelope": [
+          9.616788837741405,
+          11.814698648295217
+        ]
+      },
+      {
+        "seed": 734127,
+        "physical_seconds_per_recorded_second": 1.0146127666344154,
+        "true_k": 9.250463303466182,
+        "noise_sd_rad": 0.008833398814687029,
+        "status": "ok",
+        "local_interval": [
+          9.498557200144981,
+          9.536373979656213
+        ],
+        "bounded_envelope": [
+          8.615471383351457,
+          10.566619368040126
+        ]
+      },
+      {
+        "seed": 734128,
+        "physical_seconds_per_recorded_second": 1.0121778586217094,
+        "true_k": 9.945739503697311,
+        "noise_sd_rad": 0.008194434930768782,
+        "status": "ok",
+        "local_interval": [
+          10.12819314991435,
+          10.182569713312356
+        ],
+        "bounded_envelope": [
+          9.186569750489207,
+          11.282625721121724
+        ]
+      },
+      {
+        "seed": 734129,
+        "physical_seconds_per_recorded_second": 1.0082837216201683,
+        "true_k": 6.839159081513891,
+        "noise_sd_rad": 0.014795580450230595,
+        "status": "ok",
+        "local_interval": [
+          6.890592634929087,
+          7.012048233345286
+        ],
+        "bounded_envelope": [
+          6.249970643926609,
+          7.769582530022478
+        ]
+      },
+      {
+        "seed": 734130,
+        "physical_seconds_per_recorded_second": 0.981396240035679,
+        "true_k": 10.676483770680225,
+        "noise_sd_rad": 0.0061601225493501995,
+        "status": "ok",
+        "local_interval": [
+          10.271943518583079,
+          10.307272066472752
+        ],
+        "bounded_envelope": [
+          9.316955572410956,
+          11.42080007365402
+        ]
+      },
+      {
+        "seed": 734131,
+        "physical_seconds_per_recorded_second": 0.952174283532886,
+        "true_k": 10.785172647084128,
+        "noise_sd_rad": 0.007149087867099912,
+        "status": "ok",
+        "local_interval": [
+          9.752368848796864,
+          9.782608971855735
+        ],
+        "bounded_envelope": [
+          8.845686030654752,
+          10.83945592449389
+        ]
+      },
+      {
+        "seed": 734132,
+        "physical_seconds_per_recorded_second": 1.004824034599992,
+        "true_k": 10.455562742537865,
+        "noise_sd_rad": 0.0056519119121460955,
+        "status": "ok",
+        "local_interval": [
+          10.5432856913506,
+          10.572929263887566
+        ],
+        "bounded_envelope": [
+          9.563070921859955,
+          11.715157079099797
+        ]
+      },
+      {
+        "seed": 734133,
+        "physical_seconds_per_recorded_second": 1.0453664523242017,
+        "true_k": 8.430266810176253,
+        "noise_sd_rad": 0.004930789562900689,
+        "status": "ok",
+        "local_interval": [
+          9.207339907380197,
+          9.227355111374335
+        ],
+        "bounded_envelope": [
+          8.351328714177049,
+          10.22421618988846
+        ]
+      },
+      {
+        "seed": 734134,
+        "physical_seconds_per_recorded_second": 1.0155826347120698,
+        "true_k": 10.340089054052289,
+        "noise_sd_rad": 0.00482331731763949,
+        "status": "ok",
+        "local_interval": [
+          10.644165595626154,
+          10.666379917829238
+        ],
+        "bounded_envelope": [
+          9.654571968821909,
+          11.818703510060097
+        ]
+      },
+      {
+        "seed": 734135,
+        "physical_seconds_per_recorded_second": 1.020832656601304,
+        "true_k": 6.817349363167036,
+        "noise_sd_rad": 0.014232599726418809,
+        "status": "ok",
+        "local_interval": [
+          7.104077219331577,
+          7.138368291076754
+        ],
+        "bounded_envelope": [
+          6.443607455176034,
+          7.909549352993633
+        ]
+      },
+      {
+        "seed": 734136,
+        "physical_seconds_per_recorded_second": 0.9739921707357824,
+        "true_k": 9.133771088950281,
+        "noise_sd_rad": 0.00418848481735681,
+        "status": "ok",
+        "local_interval": [
+          8.646683337008465,
+          8.670822372538964
+        ],
+        "bounded_envelope": [
+          7.842796677558698,
+          9.60755941555564
+        ]
+      },
+      {
+        "seed": 734137,
+        "physical_seconds_per_recorded_second": 0.9930664513761742,
+        "true_k": 7.670725175441181,
+        "noise_sd_rad": 0.004188398906727854,
+        "status": "ok",
+        "local_interval": [
+          7.5567315008241716,
+          7.568915505650829
+        ],
+        "bounded_envelope": [
+          6.854178232040065,
+          8.386609978560475
+        ]
+      },
+      {
+        "seed": 734138,
+        "physical_seconds_per_recorded_second": 0.9884349097867885,
+        "true_k": 6.506111999942887,
+        "noise_sd_rad": 0.014942821822493568,
+        "status": "ok",
+        "local_interval": [
+          6.305639152818678,
+          6.353630172818169
+        ],
+        "bounded_envelope": [
+          5.719400592125785,
+          7.040033432485506
+        ]
+      },
+      {
+        "seed": 734139,
+        "physical_seconds_per_recorded_second": 1.0018882130489608,
+        "true_k": 7.694027668998538,
+        "noise_sd_rad": 0.003164739904475156,
+        "status": "ok",
+        "local_interval": [
+          7.722710471726886,
+          7.7356898585865075
+        ],
+        "bounded_envelope": [
+          7.004726051452958,
+          8.571401505359011
+        ]
+      },
+      {
+        "seed": 734140,
+        "physical_seconds_per_recorded_second": 1.029859362900614,
+        "true_k": 6.607884025701006,
+        "noise_sd_rad": 0.011799971983441342,
+        "status": "ok",
+        "local_interval": [
+          7.007329638895566,
+          7.0507759193156705
+        ],
+        "bounded_envelope": [
+          6.35585454775108,
+          7.812494093424566
+        ]
+      },
+      {
+        "seed": 734141,
+        "physical_seconds_per_recorded_second": 1.0004316074126511,
+        "true_k": 6.899119211935475,
+        "noise_sd_rad": 0.010421442923434807,
+        "status": "ok",
+        "local_interval": [
+          6.89377642970937,
+          6.933005989553533
+        ],
+        "bounded_envelope": [
+          6.252858439645687,
+          7.682001096458208
+        ]
+      },
+      {
+        "seed": 734142,
+        "physical_seconds_per_recorded_second": 0.9953746810483938,
+        "true_k": 8.237815902138507,
+        "noise_sd_rad": 0.014501616617130026,
+        "status": "ok",
+        "local_interval": [
+          8.12223644753773,
+          8.203614207679998
+        ],
+        "bounded_envelope": [
+          7.367107888923111,
+          9.08987723842659
+        ]
+      },
+      {
+        "seed": 734143,
+        "physical_seconds_per_recorded_second": 0.9599900919624419,
+        "true_k": 10.135540532771595,
+        "noise_sd_rad": 0.005320454005680573,
+        "status": "ok",
+        "local_interval": [
+          9.322170844815387,
+          9.362831400483737
+        ],
+        "bounded_envelope": [
+          8.45548375946974,
+          10.37432842158863
+        ]
+      },
+      {
+        "seed": 734144,
+        "physical_seconds_per_recorded_second": 1.0088683932124325,
+        "true_k": 8.09293024020241,
+        "noise_sd_rad": 0.008955600172873647,
+        "status": "ok",
+        "local_interval": [
+          8.198671656538602,
+          8.24130987962692
+        ],
+        "bounded_envelope": [
+          7.436436876679004,
+          9.131645295985507
+        ]
+      },
+      {
+        "seed": 734145,
+        "physical_seconds_per_recorded_second": 1.008370846791707,
+        "true_k": 7.158936903885685,
+        "noise_sd_rad": 0.004935906993949317,
+        "status": "ok",
+        "local_interval": [
+          7.265282285824122,
+          7.289766224482196
+        ],
+        "bounded_envelope": [
+          6.589825202561562,
+          8.077303295825148
+        ]
+      },
+      {
+        "seed": 734146,
+        "physical_seconds_per_recorded_second": 0.9968344297365996,
+        "true_k": 6.582344593499655,
+        "noise_sd_rad": 0.013865670222958322,
+        "status": "ok",
+        "local_interval": [
+          6.54969342588968,
+          6.593829085417674
+        ],
+        "bounded_envelope": [
+          5.940765012144834,
+          7.3061818120971465
+        ]
+      },
+      {
+        "seed": 734147,
+        "physical_seconds_per_recorded_second": 0.9723379575345309,
+        "true_k": 7.045896695377493,
+        "noise_sd_rad": 0.0069059992076219694,
+        "status": "ok",
+        "local_interval": [
+          6.648157744067061,
+          6.70644459996294
+        ],
+        "bounded_envelope": [
+          6.030075051307992,
+          7.430963545665308
+        ]
+      },
+      {
+        "seed": 734148,
+        "physical_seconds_per_recorded_second": 1.033331048677982,
+        "true_k": 9.045122550127065,
+        "noise_sd_rad": 0.005300930404084787,
+        "status": "ok",
+        "local_interval": [
+          9.635866086660437,
+          9.665474023729947
+        ],
+        "bounded_envelope": [
+          8.740014591075226,
+          10.70966650828803
+        ]
+      },
+      {
+        "seed": 734149,
+        "physical_seconds_per_recorded_second": 1.0028698837226617,
+        "true_k": 10.628825879027183,
+        "noise_sd_rad": 0.005708967629877466,
+        "status": "ok",
+        "local_interval": [
+          10.677239622109575,
+          10.719219307208355
+        ],
+        "bounded_envelope": [
+          9.684571085813673,
+          11.877251309926155
+        ]
+      },
+      {
+        "seed": 734150,
+        "physical_seconds_per_recorded_second": 0.9638032978316318,
+        "true_k": 9.731716805375136,
+        "noise_sd_rad": 0.008581381054690461,
+        "status": "ok",
+        "local_interval": [
+          9.01926089804165,
+          9.056090215159973
+        ],
+        "bounded_envelope": [
+          8.180735508427802,
+          10.034448991867006
+        ]
+      },
+      {
+        "seed": 734151,
+        "physical_seconds_per_recorded_second": 1.0306691193416662,
+        "true_k": 6.995494748599398,
+        "noise_sd_rad": 0.012256641554928643,
+        "status": "ok",
+        "local_interval": [
+          7.424365281413489,
+          7.504730395595295
+        ],
+        "bounded_envelope": [
+          6.734118169082529,
+          8.315490743041877
+        ]
+      },
+      {
+        "seed": 734152,
+        "physical_seconds_per_recorded_second": 0.9573907867929283,
+        "true_k": 8.083315531271927,
+        "noise_sd_rad": 0.005015971749940328,
+        "status": "ok",
+        "local_interval": [
+          7.392759874420479,
+          7.421551746710048
+        ],
+        "bounded_envelope": [
+          6.705451133261205,
+          8.223326035135788
+        ]
+      },
+      {
+        "seed": 734153,
+        "physical_seconds_per_recorded_second": 1.042109206727886,
+        "true_k": 10.151108098089178,
+        "noise_sd_rad": 0.00694971967412654,
+        "status": "ok",
+        "local_interval": [
+          10.99539334101955,
+          11.053085069064124
+        ],
+        "bounded_envelope": [
+          9.973145887546076,
+          12.247185672093213
+        ]
+      },
+      {
+        "seed": 734154,
+        "physical_seconds_per_recorded_second": 0.9921989568410147,
+        "true_k": 8.401971281865483,
+        "noise_sd_rad": 0.010070530694716483,
+        "status": "ok",
+        "local_interval": [
+          8.218025883970355,
+          8.290098861057057
+        ],
+        "bounded_envelope": [
+          7.453991731492386,
+          9.185705109204497
+        ]
+      },
+      {
+        "seed": 734155,
+        "physical_seconds_per_recorded_second": 1.0267174254416789,
+        "true_k": 7.455439024681269,
+        "noise_sd_rad": 0.01497406017822851,
+        "status": "ok",
+        "local_interval": [
+          7.818701038384032,
+          7.949037154448001
+        ],
+        "bounded_envelope": [
+          7.0917923250648816,
+          8.807797401050417
+        ]
+      },
+      {
+        "seed": 734156,
+        "physical_seconds_per_recorded_second": 1.0327547880437042,
+        "true_k": 10.327815682436949,
+        "noise_sd_rad": 0.008476207584663307,
+        "status": "ok",
+        "local_interval": [
+          11.006220875979288,
+          11.02951919154636
+        ],
+        "bounded_envelope": [
+          9.982966780933594,
+          12.22107389645026
+        ]
+      },
+      {
+        "seed": 734157,
+        "physical_seconds_per_recorded_second": 0.9791970375357186,
+        "true_k": 7.989555500801586,
+        "noise_sd_rad": 0.0040988593799798495,
+        "status": "ok",
+        "local_interval": [
+          7.648932225278446,
+          7.662561580461953
+        ],
+        "bounded_envelope": [
+          6.937807007055279,
+          8.490372942340114
+        ]
+      },
+      {
+        "seed": 734158,
+        "physical_seconds_per_recorded_second": 1.0127460297133946,
+        "true_k": 8.452836111239893,
+        "noise_sd_rad": 0.008746031615459397,
+        "status": "ok",
+        "local_interval": [
+          8.669012283460036,
+          8.72365947237944
+        ],
+        "bounded_envelope": [
+          7.863049690213185,
+          9.666104678536776
+        ]
+      },
+      {
+        "seed": 734159,
+        "physical_seconds_per_recorded_second": 0.9571591415682342,
+        "true_k": 8.009543182046178,
+        "noise_sd_rad": 0.011363957824071014,
+        "status": "ok",
+        "local_interval": [
+          7.3283190591738085,
+          7.386403652769599
+        ],
+        "bounded_envelope": [
+          6.647001414216606,
+          8.184380778692077
+        ]
+      },
+      {
+        "seed": 734160,
+        "physical_seconds_per_recorded_second": 1.0346368693234533,
+        "true_k": 8.525239603489368,
+        "noise_sd_rad": 0.014141246716539636,
+        "status": "ok",
+        "local_interval": [
+          9.077556958141239,
+          9.139249602858461
+        ],
+        "bounded_envelope": [
+          8.233611753416088,
+          10.126592357737907
+        ]
+      }
+    ]
+  }
+}

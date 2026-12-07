@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "trial_id": "render-light-15",
+  "session_id": "v01-demonstration",
+  "source_kind": "synthetic",
+  "split": "regression",
+  "source_description": "PHYSIQ light-profile MJPEG rendering, seed 15. The supplied clock and bounds are demonstration inputs.",
+  "calibration": {
+    "pivot_px": [96, 19],
+    "position_bound_px": 1.0,
+    "pivot_bound_px": 0.5,
+    "clock": {"recorded_duration_s": 10.0, "reference_duration_s": 10.0,
+              "source": "independent", "reference": "Known simulated physical duration for this rendered sequence",
+              "relative_bound": 0.01},
+    "geometry": "frontoparallel_assumed"
+  }
+}

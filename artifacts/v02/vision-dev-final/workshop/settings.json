@@ -1,0 +1,21 @@
+{
+  "profile": "workshop",
+  "seed": 17803,
+  "width": 192,
+  "height": 144,
+  "synthetic": true,
+  "model": "ideal",
+  "k": 10.754338367110169,
+  "damping": 0.0,
+  "theta0": 0.8777420118102296,
+  "pivot_px": [
+    94,
+    19
+  ],
+  "bob_radius_px": 6.048,
+  "pendulum_radius_px": 90.72,
+  "codec": "MJPG",
+  "recorded_duration_s": 8.0,
+  "reference_duration_s": 7.619047619047619,
+  "input_sha256": "1f0a01e40ca3b0e53b17cda5babebf6af82c49da99f97ba2013581d2a88e2b0f"
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "vibration",
+  "seed": 17805,
+  "width": 224,
+  "height": 160,
+  "synthetic": true,
+  "model": "damped",
+  "k": 10.16519093288167,
+  "damping": 0.16,
+  "theta0": 0.8608515306261464,
+  "pivot_px": [
+    110,
+    21
+  ],
+  "bob_radius_px": 6.720000000000001,
+  "pendulum_radius_px": 100.8,
+  "codec": "MJPG",
+  "recorded_duration_s": 8.0,
+  "reference_duration_s": 7.619047619047619,
+  "input_sha256": "8f91b912bb331f96662ec9d54a947bfe48f0ff3a54c10c637777c3c1044cc4ca"
+}

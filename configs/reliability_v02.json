@@ -1,0 +1,22 @@
+{
+  "dataset_id": "PHYSIQ-v02-trajectory-reliability-1",
+  "development_seed_start": 501000,
+  "locked_seed_start": 910000,
+  "models": ["linear", "ideal", "damped"],
+  "noise_profiles": ["white_low", "white_high", "correlated", "heterogeneous_outliers"],
+  "duration_seconds": [2.6, 5.8, 9.2],
+  "replicates_per_supported_cell": 5,
+  "unsupported_families": ["forced", "variable_length", "quadratic_drag", "moving_pivot", "impulses", "nonpendulum"],
+  "unsupported_replicates": 16,
+  "calibration_families": ["clock_error", "projection_error"],
+  "calibration_replicates": 12,
+  "clock_ratio_bounds": [0.92, 1.08],
+  "targets": {
+    "accepted_k_coverage_min": 0.90,
+    "accepted_k_median_relative_interval_width_max": 0.10,
+    "supported_false_rejection_max": 0.10,
+    "unsupported_detection_min": 0.70,
+    "supported_median_future_rmse_rad_max": 0.08,
+    "median_assessment_seconds_max": 1.00
+  }
+}

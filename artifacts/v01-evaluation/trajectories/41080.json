@@ -1,0 +1,175 @@
+{
+  "settings": {
+    "source": "synthetic",
+    "profile": "short",
+    "seed": 41080,
+    "model": "damped",
+    "k_s^-2": 6.368443548234117,
+    "damping_s^-1": 0.2603581130388116,
+    "theta0_rad": 0.9064091643649212,
+    "velocity0_rad_s": 0.0,
+    "duration_s": 0.8,
+    "nominal_hz": 20,
+    "noise_sigma_rad": 0.006,
+    "reference": "analytic or split-step 2 ms maximum"
+  },
+  "score": {
+    "profile": "short",
+    "seed": 41080,
+    "true_model": "damped",
+    "true_k": 6.368443548234117,
+    "true_damping": 0.2603581130388116,
+    "status": "insufficient_data",
+    "selected": null,
+    "forecast_model": null,
+    "n": 17,
+    "missing": 0,
+    "fit_s": 0.00019139994401484728,
+    "future_truth_count": 0,
+    "future_truth_rmse_rad": null,
+    "future_truth_mae_rad": null,
+    "early_future_truth_count": 0,
+    "early_future_truth_rmse_rad": null,
+    "early_future_truth_mae_rad": null,
+    "late_future_truth_count": 0,
+    "late_future_truth_rmse_rad": null,
+    "late_future_truth_mae_rad": null,
+    "k_absolute_error": null,
+    "k_covered": null,
+    "damping_absolute_error": null,
+    "damping_covered": null,
+    "relative_k_error": null
+  },
+  "fit": {
+    "status": "insufficient_data",
+    "selected_model": null,
+    "forecast_model": null,
+    "parameters": {},
+    "prediction": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "split_indices": [
+      10,
+      13
+    ],
+    "candidates": {},
+    "warnings": [
+      "At least 16 training and 5 validation observations are required."
+    ],
+    "reason": "At least 16 training and 5 validation observations are required.",
+    "admissible_models": [],
+    "comparison_complete": false,
+    "admissible_k_point_range": null,
+    "k_meaning": null,
+    "uncertainty": {
+      "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+      "k": null,
+      "damping": null,
+      "hac_lags": null,
+      "conditional_on_model": null
+    }
+  },
+  "observations": [
+    {
+      "time_s": 0.0,
+      "theta_rad": 0.9169637010795195,
+      "theta_truth_rad": 0.9064091643649212
+    },
+    {
+      "time_s": 0.05,
+      "theta_rad": 0.8957867071386189,
+      "theta_truth_rad": 0.900174024058032
+    },
+    {
+      "time_s": 0.1,
+      "theta_rad": 0.8900805539715528,
+      "theta_truth_rad": 0.8816375796558837
+    },
+    {
+      "time_s": 0.15,
+      "theta_rad": 0.8473126669848571,
+      "theta_truth_rad": 0.8511438032047208
+    },
+    {
+      "time_s": 0.2,
+      "theta_rad": 0.8016212230731204,
+      "theta_truth_rad": 0.8091604953717362
+    },
+    {
+      "time_s": 0.25,
+      "theta_rad": 0.7595666101897476,
+      "theta_truth_rad": 0.756285222022154
+    },
+    {
+      "time_s": 0.3,
+      "theta_rad": 0.693321957886995,
+      "theta_truth_rad": 0.6932526688577948
+    },
+    {
+      "time_s": 0.35,
+      "theta_rad": 0.6271335949778383,
+      "theta_truth_rad": 0.6209411776523303
+    },
+    {
+      "time_s": 0.4,
+      "theta_rad": 0.5413714571942201,
+      "theta_truth_rad": 0.5403764584137575
+    },
+    {
+      "time_s": 0.45,
+      "theta_rad": 0.4523872456879208,
+      "theta_truth_rad": 0.45273006122316534
+    },
+    {
+      "time_s": 0.5,
+      "theta_rad": 0.354385023800447,
+      "theta_truth_rad": 0.3593110875090819
+    },
+    {
+      "time_s": 0.55,
+      "theta_rad": 0.254979718857603,
+      "theta_truth_rad": 0.2615494565199292
+    },
+    {
+      "time_s": 0.6,
+      "theta_rad": 0.15937319216051313,
+      "theta_truth_rad": 0.1609706143735988
+    },
+    {
+      "time_s": 0.65,
+      "theta_rad": 0.0668668423935124,
+      "theta_truth_rad": 0.059162879325353815
+    },
+    {
+      "time_s": 0.7,
+      "theta_rad": -0.038930474882949075,
+      "theta_truth_rad": -0.042261400635152255
+    },
+    {
+      "time_s": 0.75,
+      "theta_rad": -0.15291885692152854,
+      "theta_truth_rad": -0.14170702739120558
+    },
+    {
+      "time_s": 0.8,
+      "theta_rad": -0.24529349801418496,
+      "theta_truth_rad": -0.2376371518145332
+    }
+  ]
+}

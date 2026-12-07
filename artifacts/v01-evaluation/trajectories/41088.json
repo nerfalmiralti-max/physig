@@ -1,0 +1,163 @@
+{
+  "settings": {
+    "source": "synthetic",
+    "profile": "short",
+    "seed": 41088,
+    "model": "damped",
+    "k_s^-2": 16.005788958348745,
+    "damping_s^-1": 0.2973527835695555,
+    "theta0_rad": 1.1036308503683063,
+    "velocity0_rad_s": 0.0,
+    "duration_s": 0.8,
+    "nominal_hz": 18,
+    "noise_sigma_rad": 0.006,
+    "reference": "analytic or split-step 2 ms maximum"
+  },
+  "score": {
+    "profile": "short",
+    "seed": 41088,
+    "true_model": "damped",
+    "true_k": 16.005788958348745,
+    "true_damping": 0.2973527835695555,
+    "status": "insufficient_data",
+    "selected": null,
+    "forecast_model": null,
+    "n": 15,
+    "missing": 0,
+    "fit_s": 3.620004281401634e-05,
+    "future_truth_count": 0,
+    "future_truth_rmse_rad": null,
+    "future_truth_mae_rad": null,
+    "early_future_truth_count": 0,
+    "early_future_truth_rmse_rad": null,
+    "early_future_truth_mae_rad": null,
+    "late_future_truth_count": 0,
+    "late_future_truth_rmse_rad": null,
+    "late_future_truth_mae_rad": null,
+    "k_absolute_error": null,
+    "k_covered": null,
+    "damping_absolute_error": null,
+    "damping_covered": null,
+    "relative_k_error": null
+  },
+  "fit": {
+    "status": "insufficient_data",
+    "selected_model": null,
+    "forecast_model": null,
+    "parameters": {},
+    "prediction": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "split_indices": [
+      9,
+      12
+    ],
+    "candidates": {},
+    "warnings": [
+      "At least 16 training and 5 validation observations are required."
+    ],
+    "reason": "At least 16 training and 5 validation observations are required.",
+    "admissible_models": [],
+    "comparison_complete": false,
+    "admissible_k_point_range": null,
+    "k_meaning": null,
+    "uncertainty": {
+      "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+      "k": null,
+      "damping": null,
+      "hac_lags": null,
+      "conditional_on_model": null
+    }
+  },
+  "observations": [
+    {
+      "time_s": 0.0,
+      "theta_rad": 1.0980355364618257,
+      "theta_truth_rad": 1.1036308503683063
+    },
+    {
+      "time_s": 0.05555555555555555,
+      "theta_rad": 1.0704000497419077,
+      "theta_truth_rad": 1.0817389070508807
+    },
+    {
+      "time_s": 0.1111111111111111,
+      "theta_rad": 1.0251807929510863,
+      "theta_truth_rad": 1.0170451379209624
+    },
+    {
+      "time_s": 0.16666666666666666,
+      "theta_rad": 0.91641296459132,
+      "theta_truth_rad": 0.9118540807051149
+    },
+    {
+      "time_s": 0.2222222222222222,
+      "theta_rad": 0.7763986817426226,
+      "theta_truth_rad": 0.7697963749214823
+    },
+    {
+      "time_s": 0.2777777777777778,
+      "theta_rad": 0.5989446008721204,
+      "theta_truth_rad": 0.5961378331880597
+    },
+    {
+      "time_s": 0.3333333333333333,
+      "theta_rad": 0.4031936339785617,
+      "theta_truth_rad": 0.3979889860256307
+    },
+    {
+      "time_s": 0.3888888888888889,
+      "theta_rad": 0.19042816813190622,
+      "theta_truth_rad": 0.18423675669062517
+    },
+    {
+      "time_s": 0.4444444444444444,
+      "theta_rad": -0.03219577616093259,
+      "theta_truth_rad": -0.0349178310198935
+    },
+    {
+      "time_s": 0.5,
+      "theta_rad": -0.24906134923355963,
+      "theta_truth_rad": -0.24878494458647288
+    },
+    {
+      "time_s": 0.5555555555555556,
+      "theta_rad": -0.4423179901911317,
+      "theta_truth_rad": -0.4471747238761252
+    },
+    {
+      "time_s": 0.6111111111111112,
+      "theta_rad": -0.6143038840514051,
+      "theta_truth_rad": -0.6212672175269583
+    },
+    {
+      "time_s": 0.6666666666666666,
+      "theta_rad": -0.7699985779906854,
+      "theta_truth_rad": -0.7641440252580604
+    },
+    {
+      "time_s": 0.7222222222222222,
+      "theta_rad": -0.8650628683934671,
+      "theta_truth_rad": -0.8709241909253108
+    },
+    {
+      "time_s": 0.7777777777777778,
+      "theta_rad": -0.9301498041694833,
+      "theta_truth_rad": -0.9386008181430887
+    }
+  ]
+}

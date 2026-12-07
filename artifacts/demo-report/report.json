@@ -1,0 +1,205 @@
+{
+  "status": "ambiguous",
+  "selected_model": null,
+  "forecast_model": "ideal",
+  "parameters": {
+    "k": 11.156723381862703,
+    "theta0": 0.9951927674709968,
+    "velocity0": -0.00027180959673905875,
+    "damping": 0.0
+  },
+  "split_indices": [
+    120,
+    160
+  ],
+  "candidates": {
+    "linear": {
+      "success": true,
+      "parameters": {
+        "k": 9.82510446409518,
+        "theta0": 1.0006758639389934,
+        "velocity0": 0.0011804603085446247,
+        "damping": 0.0
+      },
+      "uncertainty": {
+        "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+        "k": [
+          9.817632742456453,
+          9.832576185733906
+        ],
+        "damping": null,
+        "hac_lags": 5,
+        "sensitivity_condition": 3.764005435606173,
+        "conditional_on_model": "linear"
+      },
+      "train_rmse": 0.00489956169831018,
+      "validation_rmse": 0.005366375985924272,
+      "train_median_abs": 0.0038390450312455575,
+      "validation_median_abs": 0.003968764634914357,
+      "train_residual_lag1": 0.520322457480199,
+      "train_soft_l1_cost": 0.0013032376227309086,
+      "converged_starts": 2,
+      "nfev": 9,
+      "termination": "`gtol` termination condition is satisfied.",
+      "active_bounds": [],
+      "k_meaning": "effective_squared_angular_frequency"
+    },
+    "ideal": {
+      "success": true,
+      "parameters": {
+        "k": 11.156723381862703,
+        "theta0": 0.9951927674709968,
+        "velocity0": -0.00027180959673905875,
+        "damping": 0.0
+      },
+      "uncertainty": {
+        "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+        "k": [
+          11.153086975929762,
+          11.160359787795644
+        ],
+        "damping": null,
+        "hac_lags": 5,
+        "sensitivity_condition": 4.72040742318931,
+        "conditional_on_model": "ideal"
+      },
+      "train_rmse": 0.0032545365487170567,
+      "validation_rmse": 0.003037851553006424,
+      "train_median_abs": 0.002319859352461373,
+      "validation_median_abs": 0.002763794005000056,
+      "train_residual_lag1": 0.02855051047290211,
+      "train_soft_l1_cost": 0.0006039314788133881,
+      "converged_starts": 2,
+      "nfev": 11,
+      "termination": "`xtol` termination condition is satisfied.",
+      "active_bounds": [],
+      "k_meaning": "g_over_L_under_point_pendulum_assumptions"
+    },
+    "damped": {
+      "success": true,
+      "parameters": {
+        "k": 11.156721200286242,
+        "theta0": 0.9954723005357176,
+        "velocity0": -0.0007638801151483686,
+        "damping": 0.00017650656226368672
+      },
+      "uncertainty": {
+        "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+        "k": [
+          11.15309706745079,
+          11.160345333121693
+        ],
+        "damping": [
+          0.0,
+          0.0011157527980227078
+        ],
+        "hac_lags": 5,
+        "sensitivity_condition": 7.671176300310562,
+        "conditional_on_model": "damped"
+      },
+      "train_rmse": 0.0032522725414570247,
+      "validation_rmse": 0.002969333322293437,
+      "train_median_abs": 0.0022856678289739363,
+      "validation_median_abs": 0.0026753571326211256,
+      "train_residual_lag1": 0.028854544206454318,
+      "train_soft_l1_cost": 0.000603245060231552,
+      "converged_starts": 2,
+      "nfev": 25,
+      "termination": "`gtol` termination condition is satisfied.",
+      "active_bounds": [],
+      "k_meaning": "g_over_L_under_point_pendulum_assumptions"
+    }
+  },
+  "warnings": [
+    "Validation errors of competing equations are within the angular resolution margin."
+  ],
+  "reason": "Validation errors of competing equations are within the angular resolution margin.",
+  "admissible_models": [
+    "ideal",
+    "linear"
+  ],
+  "comparison_complete": true,
+  "admissible_k_point_range": [
+    9.82510446409518,
+    11.156723381862703
+  ],
+  "k_meaning": "g_over_L_under_point_pendulum_assumptions",
+  "uncertainty": {
+    "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+    "k": [
+      11.153086975929762,
+      11.160359787795644
+    ],
+    "damping": null,
+    "hac_lags": 5,
+    "sensitivity_condition": 4.72040742318931,
+    "conditional_on_model": "ideal"
+  },
+  "input": {
+    "input_path": "artifacts\\demo.avi",
+    "method": "learned",
+    "backend": "FFMPEG",
+    "width": 192,
+    "height": 144,
+    "processing_width": 192,
+    "processing_height": 144,
+    "max_width": null,
+    "fps": 20.0,
+    "declared_frame_count": 201,
+    "decoded_frame_count": 201,
+    "timing_source": "decoder_timestamp",
+    "time_source_counts": {
+      "decoder_timestamp": 201
+    },
+    "status_counts": {
+      "ok": 201
+    },
+    "pivot_px": [
+      96.0,
+      19.0
+    ],
+    "meters_per_pixel": null,
+    "smoothing_window": 1,
+    "warnings": [],
+    "observed_radius": {
+      "count": 201,
+      "median_px": 88.99965725532846,
+      "relative_p90_p10_span": 0.009520092842177247
+    },
+    "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+    "path": "artifacts\\demo.avi",
+    "sha256": "c4a0ce1dd4032636220563f54e4bcf23aaa485e29ba7a53c7996d060d7968b5d"
+  },
+  "evaluation": {
+    "future_observed_count": 41,
+    "future_observed_rmse_rad": 0.0029465357681064228,
+    "future_observed_mae_rad": 0.0023916153466878405,
+    "early_future_observed_count": 21,
+    "early_future_observed_rmse_rad": 0.002972384873755606,
+    "early_future_observed_mae_rad": 0.0025521162986944525,
+    "late_future_observed_count": 20,
+    "late_future_observed_rmse_rad": 0.0029191478700949444,
+    "late_future_observed_mae_rad": 0.0022230893470808976,
+    "future_frame_count": 41,
+    "future_coverage_fraction": 1.0,
+    "future_test_status": "within_target"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "series_file": "trajectory.csv",
+  "angle_unit": "rad",
+  "time_unit": "s",
+  "evaluation_warnings": [],
+  "artifact_sha256": {
+    "trajectory.csv": "ba6b4ddd3ecb98d67ab85149cc11a04af5202a5fb0ff28a80c1e2e862736262c",
+    "diagnostics.png": "da8c0f28d78f7c581fe2a408c535a76bdfa14f9f1be39dd7b7d65b2111dff4c2"
+  }
+}

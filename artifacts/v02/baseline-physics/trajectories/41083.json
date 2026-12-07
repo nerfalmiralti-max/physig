@@ -1,0 +1,187 @@
+{
+  "settings": {
+    "source": "synthetic",
+    "profile": "short",
+    "seed": 41083,
+    "model": "damped",
+    "k_s^-2": 15.705173304297434,
+    "damping_s^-1": 0.23673250240880475,
+    "theta0_rad": 0.8410166037103565,
+    "velocity0_rad_s": 0.0,
+    "duration_s": 0.8,
+    "nominal_hz": 23,
+    "noise_sigma_rad": 0.006,
+    "reference": "analytic or split-step 2 ms maximum"
+  },
+  "score": {
+    "profile": "short",
+    "seed": 41083,
+    "true_model": "damped",
+    "true_k": 15.705173304297434,
+    "true_damping": 0.23673250240880475,
+    "status": "insufficient_data",
+    "selected": null,
+    "forecast_model": null,
+    "n": 19,
+    "missing": 0,
+    "fit_s": 5.230004899203777e-05,
+    "future_truth_count": 0,
+    "future_truth_rmse_rad": null,
+    "future_truth_mae_rad": null,
+    "early_future_truth_count": 0,
+    "early_future_truth_rmse_rad": null,
+    "early_future_truth_mae_rad": null,
+    "late_future_truth_count": 0,
+    "late_future_truth_rmse_rad": null,
+    "late_future_truth_mae_rad": null,
+    "k_absolute_error": null,
+    "k_covered": null,
+    "damping_absolute_error": null,
+    "damping_covered": null,
+    "relative_k_error": null
+  },
+  "fit": {
+    "status": "insufficient_data",
+    "selected_model": null,
+    "forecast_model": null,
+    "parameters": {},
+    "prediction": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "split_indices": [
+      11,
+      15
+    ],
+    "candidates": {},
+    "warnings": [
+      "At least 16 training and 5 validation observations are required."
+    ],
+    "reason": "At least 16 training and 5 validation observations are required.",
+    "admissible_models": [],
+    "comparison_complete": false,
+    "admissible_k_point_range": null,
+    "k_meaning": null,
+    "uncertainty": {
+      "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+      "k": null,
+      "damping": null,
+      "hac_lags": null,
+      "conditional_on_model": null
+    }
+  },
+  "observations": [
+    {
+      "time_s": 0.0,
+      "theta_rad": 0.8418981027218718,
+      "theta_truth_rad": 0.8410166037103565
+    },
+    {
+      "time_s": 0.043478260869565216,
+      "theta_rad": 0.8277579043669285,
+      "theta_truth_rad": 0.8300088509487197
+    },
+    {
+      "time_s": 0.08695652173913043,
+      "theta_rad": 0.7955559210784032,
+      "theta_truth_rad": 0.7973552289403277
+    },
+    {
+      "time_s": 0.13043478260869565,
+      "theta_rad": 0.7400508461234363,
+      "theta_truth_rad": 0.7439422957913323
+    },
+    {
+      "time_s": 0.17391304347826086,
+      "theta_rad": 0.6847770344159264,
+      "theta_truth_rad": 0.6711176054108837
+    },
+    {
+      "time_s": 0.21739130434782608,
+      "theta_rad": 0.5824835841965434,
+      "theta_truth_rad": 0.5807169415360445
+    },
+    {
+      "time_s": 0.2608695652173913,
+      "theta_rad": 0.4674829447847395,
+      "theta_truth_rad": 0.47508414116657416
+    },
+    {
+      "time_s": 0.30434782608695654,
+      "theta_rad": 0.3453004913739928,
+      "theta_truth_rad": 0.35706647959848464
+    },
+    {
+      "time_s": 0.34782608695652173,
+      "theta_rad": 0.22800108070071282,
+      "theta_truth_rad": 0.22997037265317527
+    },
+    {
+      "time_s": 0.391304347826087,
+      "theta_rad": 0.109356072210508,
+      "theta_truth_rad": 0.09746859250647527
+    },
+    {
+      "time_s": 0.43478260869565216,
+      "theta_rad": -0.04497127738823231,
+      "theta_truth_rad": -0.036539368256399855
+    },
+    {
+      "time_s": 0.4782608695652174,
+      "theta_rad": -0.1699950762531489,
+      "theta_truth_rad": -0.1681003360187613
+    },
+    {
+      "time_s": 0.5217391304347826,
+      "theta_rad": -0.30452545694454414,
+      "theta_truth_rad": -0.2933912199420278
+    },
+    {
+      "time_s": 0.5652173913043478,
+      "theta_rad": -0.39455361195669975,
+      "theta_truth_rad": -0.40888772138824475
+    },
+    {
+      "time_s": 0.6086956521739131,
+      "theta_rad": -0.5220563790016667,
+      "theta_truth_rad": -0.5114964820533592
+    },
+    {
+      "time_s": 0.6521739130434783,
+      "theta_rad": -0.60571393872268,
+      "theta_truth_rad": -0.5986390266283136
+    },
+    {
+      "time_s": 0.6956521739130435,
+      "theta_rad": -0.6755528564240357,
+      "theta_truth_rad": -0.6682875137846317
+    },
+    {
+      "time_s": 0.7391304347826086,
+      "theta_rad": -0.7257803858219729,
+      "theta_truth_rad": -0.7189619293363586
+    },
+    {
+      "time_s": 0.782608695652174,
+      "theta_rad": -0.7431077019250576,
+      "theta_truth_rad": -0.7497036665794462
+    }
+  ]
+}

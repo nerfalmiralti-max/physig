@@ -1,0 +1,21 @@
+{
+  "profile": "occlusion",
+  "seed": 17804,
+  "width": 256,
+  "height": 160,
+  "synthetic": true,
+  "model": "ideal",
+  "k": 11.150522279774737,
+  "damping": 0.0,
+  "theta0": 0.7646432296762028,
+  "pivot_px": [
+    125,
+    21
+  ],
+  "bob_radius_px": 6.720000000000001,
+  "pendulum_radius_px": 100.8,
+  "codec": "MJPG",
+  "recorded_duration_s": 8.0,
+  "reference_duration_s": 7.619047619047619,
+  "input_sha256": "562c46a72f40429504ccf66c3af35e169929a04642d53611fd415b7ee3dadcde"
+}

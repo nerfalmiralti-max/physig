@@ -1,0 +1,77 @@
+{
+  "trajectory_cases": 100,
+  "video_cases": 4,
+  "video_arms_run": 12,
+  "status_counts": {
+    "ambiguous": 32,
+    "ok": 52,
+    "insufficient_data": 11,
+    "model_mismatch": 5
+  },
+  "long_in_library": 80,
+  "forecasts_long_in_library": 80,
+  "selected_long_in_library": 51,
+  "correct_long_in_library": 51,
+  "accuracy_with_abstentions_as_misses": 0.6375,
+  "accuracy_conditional_on_selection": 1.0,
+  "conditional_interval_coverage": {
+    "k": {
+      "covered": 65,
+      "issued": 80,
+      "eligible": 80
+    },
+    "damping": {
+      "covered": 44,
+      "issued": 50,
+      "eligible": 80
+    }
+  },
+  "tracking_accepted_visible": 768,
+  "tracking_visible": 787,
+  "targets": {
+    "median_relative_k_error_max": {
+      "target": 0.05,
+      "measured": 0.000561888608517136,
+      "met": true
+    },
+    "median_future_truth_rmse_rad_max": {
+      "target": 0.08,
+      "measured": 0.0014952154734514892,
+      "met": true
+    },
+    "learned_mean_detected_position_error_px_max": {
+      "target": 3.0,
+      "measured": 0.47314548323856237,
+      "met": true
+    },
+    "learned_missing_visible_fraction_max": {
+      "target": 0.15,
+      "measured": 0.02414231257941546,
+      "met": true
+    }
+  },
+  "trajectory_median_fit_s": 0.1842440000618808,
+  "video_arms": {
+    "classical_linear": {
+      "cases": 4,
+      "forecasts": 3,
+      "median_future_truth_rmse_rad": 0.008713209330441812,
+      "median_forced_fixed_future_rmse_rad": 0.10449378477659932,
+      "median_tracking_ms_per_frame": 0.5855559697490538
+    },
+    "learned_linear": {
+      "cases": 4,
+      "forecasts": 4,
+      "median_future_truth_rmse_rad": 0.10195742291153614,
+      "median_forced_fixed_future_rmse_rad": 0.10195742291153614,
+      "median_tracking_ms_per_frame": 7.964391790999942
+    },
+    "learned_selection": {
+      "cases": 4,
+      "forecasts": 4,
+      "median_future_truth_rmse_rad": 0.0005007718595279459,
+      "median_forced_fixed_future_rmse_rad": null,
+      "median_tracking_ms_per_frame": 7.964391790999942
+    }
+  }
+}

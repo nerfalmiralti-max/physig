@@ -1,0 +1,11 @@
+{
+  "purpose": "Paired follow-up after the first frozen video evaluation exposed static background false positives",
+  "video_seed_starts": [96517, 97229, 98131],
+  "video_profiles": ["light", "dark", "clutter", "occlusion"],
+  "predefined_model": "linear",
+  "targets": {
+    "learned_mean_detected_position_error_px_max": 3.0,
+    "learned_missing_visible_fraction_max": 0.15
+  },
+  "primary_diagnostics": ["accepted_visible_frames", "detected_position_error_mean_px", "accepted_hidden_frames", "future_truth_rmse_rad", "forecast_availability"]
+}

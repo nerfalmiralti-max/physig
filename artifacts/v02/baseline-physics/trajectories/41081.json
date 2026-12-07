@@ -1,0 +1,157 @@
+{
+  "settings": {
+    "source": "synthetic",
+    "profile": "short",
+    "seed": 41081,
+    "model": "damped",
+    "k_s^-2": 8.966452472865322,
+    "damping_s^-1": 0.16964167380960904,
+    "theta0_rad": 0.942465422367503,
+    "velocity0_rad_s": 0.0,
+    "duration_s": 0.8,
+    "nominal_hz": 17,
+    "noise_sigma_rad": 0.006,
+    "reference": "analytic or split-step 2 ms maximum"
+  },
+  "score": {
+    "profile": "short",
+    "seed": 41081,
+    "true_model": "damped",
+    "true_k": 8.966452472865322,
+    "true_damping": 0.16964167380960904,
+    "status": "insufficient_data",
+    "selected": null,
+    "forecast_model": null,
+    "n": 14,
+    "missing": 0,
+    "fit_s": 6.150000263005495e-05,
+    "future_truth_count": 0,
+    "future_truth_rmse_rad": null,
+    "future_truth_mae_rad": null,
+    "early_future_truth_count": 0,
+    "early_future_truth_rmse_rad": null,
+    "early_future_truth_mae_rad": null,
+    "late_future_truth_count": 0,
+    "late_future_truth_rmse_rad": null,
+    "late_future_truth_mae_rad": null,
+    "k_absolute_error": null,
+    "k_covered": null,
+    "damping_absolute_error": null,
+    "damping_covered": null,
+    "relative_k_error": null
+  },
+  "fit": {
+    "status": "insufficient_data",
+    "selected_model": null,
+    "forecast_model": null,
+    "parameters": {},
+    "prediction": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "split_indices": [
+      8,
+      11
+    ],
+    "candidates": {},
+    "warnings": [
+      "At least 16 training and 5 validation observations are required."
+    ],
+    "reason": "At least 16 training and 5 validation observations are required.",
+    "admissible_models": [],
+    "comparison_complete": false,
+    "admissible_k_point_range": null,
+    "k_meaning": null,
+    "uncertainty": {
+      "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+      "k": null,
+      "damping": null,
+      "hac_lags": null,
+      "conditional_on_model": null
+    }
+  },
+  "observations": [
+    {
+      "time_s": 0.0,
+      "theta_rad": 0.9439243808198077,
+      "theta_truth_rad": 0.942465422367503
+    },
+    {
+      "time_s": 0.058823529411764705,
+      "theta_rad": 0.9309276239260259,
+      "theta_truth_rad": 0.9299759653640848
+    },
+    {
+      "time_s": 0.11764705882352941,
+      "theta_rad": 0.8988283608116224,
+      "theta_truth_rad": 0.8929033336860326
+    },
+    {
+      "time_s": 0.17647058823529413,
+      "theta_rad": 0.8330198426867973,
+      "theta_truth_rad": 0.8321969475256829
+    },
+    {
+      "time_s": 0.23529411764705882,
+      "theta_rad": 0.7485922863082082,
+      "theta_truth_rad": 0.7493161225812026
+    },
+    {
+      "time_s": 0.29411764705882354,
+      "theta_rad": 0.6520421881007521,
+      "theta_truth_rad": 0.6462854141307777
+    },
+    {
+      "time_s": 0.35294117647058826,
+      "theta_rad": 0.5223078920175451,
+      "theta_truth_rad": 0.5257438146419984
+    },
+    {
+      "time_s": 0.4117647058823529,
+      "theta_rad": 0.3890408730013578,
+      "theta_truth_rad": 0.3909616541139403
+    },
+    {
+      "time_s": 0.47058823529411764,
+      "theta_rad": 0.24770373928171505,
+      "theta_truth_rad": 0.2458005907295751
+    },
+    {
+      "time_s": 0.5294117647058824,
+      "theta_rad": 0.09997212715482105,
+      "theta_truth_rad": 0.09460134321060978
+    },
+    {
+      "time_s": 0.5882352941176471,
+      "theta_rad": -0.0553386435364413,
+      "theta_truth_rad": -0.057999640002755905
+    },
+    {
+      "time_s": 0.6470588235294118,
+      "theta_rad": -0.20754796979828305,
+      "theta_truth_rad": -0.20730385607885304
+    },
+    {
+      "time_s": 0.7058823529411765,
+      "theta_rad": -0.35979754803774283,
+      "theta_truth_rad": -0.34879874112721265
+    },
+    {
+      "time_s": 0.7647058823529411,
+      "theta_rad": -0.47952585182789104,
+      "theta_truth_rad": -0.4783794470524883
+    }
+  ]
+}

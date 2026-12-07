@@ -1,0 +1,22 @@
+{
+  "input": "1f0a01e40ca3b0e53b17cda5babebf6af82c49da99f97ba2013581d2a88e2b0f",
+  "frames": 145,
+  "arm": "C",
+  "width": 192,
+  "height": 144,
+  "max_width": null,
+  "wall_s": 1.5637490999652073,
+  "cpu_s": 0.125,
+  "peak_resident_mib": 92.48046875,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "caveat": "Profiling hooks add overhead. The peak includes loaded OpenCV, NumPy and SciPy."
+}

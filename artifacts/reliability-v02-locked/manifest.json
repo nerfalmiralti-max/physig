@@ -1,0 +1,72 @@
+{
+  "split": "locked",
+  "config": {
+    "dataset_id": "PHYSIQ-v02-trajectory-reliability-1",
+    "development_seed_start": 501000,
+    "locked_seed_start": 910000,
+    "models": [
+      "linear",
+      "ideal",
+      "damped"
+    ],
+    "noise_profiles": [
+      "white_low",
+      "white_high",
+      "correlated",
+      "heterogeneous_outliers"
+    ],
+    "duration_seconds": [
+      2.6,
+      5.8,
+      9.2
+    ],
+    "replicates_per_supported_cell": 5,
+    "unsupported_families": [
+      "forced",
+      "variable_length",
+      "quadratic_drag",
+      "moving_pivot",
+      "impulses",
+      "nonpendulum"
+    ],
+    "unsupported_replicates": 16,
+    "calibration_families": [
+      "clock_error",
+      "projection_error"
+    ],
+    "calibration_replicates": 12,
+    "clock_ratio_bounds": [
+      0.92,
+      1.08
+    ],
+    "targets": {
+      "accepted_k_coverage_min": 0.9,
+      "accepted_k_median_relative_interval_width_max": 0.1,
+      "supported_false_rejection_max": 0.1,
+      "unsupported_detection_min": 0.7,
+      "supported_median_future_rmse_rad_max": 0.08,
+      "median_assessment_seconds_max": 1.0
+    }
+  },
+  "frozen_signature": {
+    "experiments\\reliability_v02.py": "db09e62f2fc756cfc3e62ae448a8044843b3ca90d9aa1b76fcb33369d92923d6",
+    "physiq\\inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+    "physiq\\physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+    "physiq\\reliability.py": "209e8b42770adaffae5feb011d81fd1804bba2291344b9cea3a88bef9fde5fc4",
+    "physiq\\io.py": "e4b635092041e886967b7614d7c947c4a60ee6902875b98f9541e02f13854501",
+    "reporting.future_errors": "fe5ee28bc751cc201f707dd4b334e074f1d8ac5ab36b597abbdeb9e372d2c276",
+    "configuration": "f78ba43cf4e4262df8705cb800e6e8caed8b7f8f040f11d3a14c82063649e227"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "lock_source": "artifacts\\reliability-v02-development\\manifest.json",
+  "generator": "Independent analytic and RK45 trajectories with synthetic measurement errors"
+}

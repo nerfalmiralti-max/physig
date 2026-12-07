@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "source": "synthetic",
+    "profile": "short",
+    "seed": 41085,
+    "model": "damped",
+    "k_s^-2": 12.216956752722458,
+    "damping_s^-1": 0.20753988365541592,
+    "theta0_rad": 1.0056726114344707,
+    "velocity0_rad_s": 0.0,
+    "duration_s": 0.8,
+    "nominal_hz": 16,
+    "noise_sigma_rad": 0.006,
+    "reference": "analytic or split-step 2 ms maximum"
+  },
+  "score": {
+    "profile": "short",
+    "seed": 41085,
+    "true_model": "damped",
+    "true_k": 12.216956752722458,
+    "true_damping": 0.20753988365541592,
+    "status": "insufficient_data",
+    "selected": null,
+    "forecast_model": null,
+    "n": 13,
+    "missing": 0,
+    "fit_s": 4.199997056275606e-05,
+    "future_truth_count": 0,
+    "future_truth_rmse_rad": null,
+    "future_truth_mae_rad": null,
+    "early_future_truth_count": 0,
+    "early_future_truth_rmse_rad": null,
+    "early_future_truth_mae_rad": null,
+    "late_future_truth_count": 0,
+    "late_future_truth_rmse_rad": null,
+    "late_future_truth_mae_rad": null,
+    "k_absolute_error": null,
+    "k_covered": null,
+    "damping_absolute_error": null,
+    "damping_covered": null,
+    "relative_k_error": null
+  },
+  "fit": {
+    "status": "insufficient_data",
+    "selected_model": null,
+    "forecast_model": null,
+    "parameters": {},
+    "prediction": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "split_indices": [
+      7,
+      10
+    ],
+    "candidates": {},
+    "warnings": [
+      "At least 16 training and 5 validation observations are required."
+    ],
+    "reason": "At least 16 training and 5 validation observations are required.",
+    "admissible_models": [],
+    "comparison_complete": false,
+    "admissible_k_point_range": null,
+    "k_meaning": null,
+    "uncertainty": {
+      "method": "Approximate 95% conditional robust Wald interval, Bartlett HAC",
+      "k": null,
+      "damping": null,
+      "hac_lags": null,
+      "conditional_on_model": null
+    }
+  },
+  "observations": [
+    {
+      "time_s": 0.0,
+      "theta_rad": 1.012633662184166,
+      "theta_truth_rad": 1.0056726114344707
+    },
+    {
+      "time_s": 0.0625,
+      "theta_rad": 0.9919351907825723,
+      "theta_truth_rad": 0.9856509058633728
+    },
+    {
+      "time_s": 0.125,
+      "theta_rad": 0.9279145564560097,
+      "theta_truth_rad": 0.9264534999130695
+    },
+    {
+      "time_s": 0.1875,
+      "theta_rad": 0.8281702957630624,
+      "theta_truth_rad": 0.8302214076533923
+    },
+    {
+      "time_s": 0.25,
+      "theta_rad": 0.699895984171397,
+      "theta_truth_rad": 0.7003651917007131
+    },
+    {
+      "time_s": 0.3125,
+      "theta_rad": 0.5440933165482497,
+      "theta_truth_rad": 0.5417699324058858
+    },
+    {
+      "time_s": 0.375,
+      "theta_rad": 0.35887585161857116,
+      "theta_truth_rad": 0.36091100630240186
+    },
+    {
+      "time_s": 0.4375,
+      "theta_rad": 0.16260088030877956,
+      "theta_truth_rad": 0.16575101187105973
+    },
+    {
+      "time_s": 0.5,
+      "theta_rad": -0.02776146682851666,
+      "theta_truth_rad": -0.03466082628647674
+    },
+    {
+      "time_s": 0.5625,
+      "theta_rad": -0.24041259176425744,
+      "theta_truth_rad": -0.23085859462076466
+    },
+    {
+      "time_s": 0.625,
+      "theta_rad": -0.4136530673305151,
+      "theta_truth_rad": -0.4137530529035557
+    },
+    {
+      "time_s": 0.6875,
+      "theta_rad": -0.5728264743968103,
+      "theta_truth_rad": -0.5753438333759383
+    },
+    {
+      "time_s": 0.75,
+      "theta_rad": -0.7107797155484769,
+      "theta_truth_rad": -0.7091856401310234
+    }
+  ]
+}
