@@ -361,7 +361,7 @@ Originality: published work already couples visual representations, pendulum dyn
 
 The detailed category rules and deadlines have been reviewed. Competition acceptance, student ownership, user benefit and readiness remain open. [Organizer sources](docs/COMPETITION_REQUIREMENTS.md)
 
-On 2026-12-11 the complete local suite passed 103 Python tests and two browser workflows against the production build. For the 201-frame synthetic WebM, API and offline parameters, evaluation and decision matched. The conditional forecast scored 0.00295943 rad RMSE on 41 held-out tracked observations. The decision was ambiguous. One loopback HTTP request took 5.456 s and the separate local scientific process peaked at 152.1 MiB. These figures describe one 192 × 144 example. Public hosting, Linux image execution and real-camera validation remain open.
+On 2026-12-11 the complete local suite passed 103 Python tests and two browser workflows against the production build. For the 201-frame synthetic WebM, API and offline parameters, evaluation and decision matched. The conditional forecast scored 0.00295943 rad RMSE on 41 held-out tracked observations. The decision was ambiguous. One loopback HTTP request took 5.456 s and the separate local scientific process peaked at 152.1 MiB. These figures describe one 192 × 144 example. Vercel built commit c805fdb in 20 seconds and marked the [frontend preview](https://vercel.com/nerfalmiralti-5552s-projects/physig/2DDCUKYV4JrWoGJfqKeLSVSJcaJB) Ready. A public API origin, Linux image execution and real-camera validation remain open.
 
 ## 19. Final Objective
 

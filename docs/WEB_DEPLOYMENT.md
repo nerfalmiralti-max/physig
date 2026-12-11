@@ -45,3 +45,9 @@ The documented Hobby Function limits with Fluid Compute are 4.5 MB per request, 
 ## Verification
 
 Run `python -m pytest -q` in the scientific environment with the backend requirements installed. From `frontend`, run `npm run build` and `npm run typecheck`. With both services running and a compatible Playwright Chromium installed, run `npm run test:e2e`. Alternatively set `PHYSIQ_TEST_BROWSER` to an installed Chromium or Edge executable. This exercises submission, error recovery, pivot coordinates, model ambiguity, future scores, simulation playback and JSON export. Scientific trial calibration and manual reference annotations are documented in the [offline protocol](REAL_WORLD_PROTOCOL.md).
+
+## Verification record, 2026-12-11
+
+The scientific and HTTP suite passed 103 tests. Two Edge browser scenarios passed against the local production build, including a failed connection followed by a successful submission. The browser exported the full server report and every trajectory row. The same synthetic clip produced matching scientific decisions, evaluation and parameters through the API and directly through the worker. A single HTTP submission took 5.456 seconds for 201 frames. The standalone analysis process peaked at 152.1 MiB on this machine. The release branch is `preview/pendulum-lab`. Vercel marked the Next.js build of c805fdb Ready. Docker was unavailable on the verification machine. Public HTTPS API and production acceptance testing remain outstanding. [Preview build](https://vercel.com/nerfalmiralti-5552s-projects/physig/2DDCUKYV4JrWoGJfqKeLSVSJcaJB)
+
+Project workflows used: `vercel:deployments-cicd` for the preview and dashboard configuration, and `superpowers:verification-before-completion` for fresh build, test and deployment evidence.
