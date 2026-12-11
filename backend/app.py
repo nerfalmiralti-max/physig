@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 from starlette.applications import Starlette
 from starlette.exceptions import HTTPException
@@ -79,6 +80,7 @@ def typed_cell(value):
 
 
 def run_science(video, coordinates):
+    started = time.perf_counter()
     env = {**os.environ, "MPLBACKEND": "Agg", "OPENBLAS_NUM_THREADS": "1",
            "OPENCV_FFMPEG_CAPTURE_OPTIONS": "protocol_whitelist;file|format_whitelist;mov,avi,matroska,webm",
            "OPENCV_FFMPEG_THREADS": "1"}
@@ -96,6 +98,11 @@ def run_science(video, coordinates):
         raise HTTPException(500, "The analysis worker stopped unexpectedly. Try a shorter clip.")
     folder = video.parent / "result"
     report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+    memory = folder / "worker-peak-kib"
+    report["service_measurements"] = {
+        "worker_elapsed_s": time.perf_counter() - started,
+        "worker_peak_rss_mib": int(memory.read_text(encoding="ascii")) / 1024 if memory.exists() else None,
+    }
     with (folder / "trajectory.csv").open(encoding="utf-8", newline="") as stream:
         trajectory = [{key: typed_cell(value) for key, value in row.items()} for row in csv.DictReader(stream)]
     return {"report": report, "trajectory": trajectory}

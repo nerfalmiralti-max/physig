@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,12 @@ def test_real_upload_matches_scientific_engine():
     assert start["status"] == 200, payload
     data = json.loads(payload)
     report = data["report"]
+    assert report["service_measurements"]["worker_elapsed_s"] > 0
+    peak = report["service_measurements"]["worker_peak_rss_mib"]
+    if sys.platform.startswith("linux"):
+        assert peak > 0
+    else:
+        assert peak is None
     assert report["input"]["sha256"] == hashlib.sha256(media).hexdigest()
     assert report["input"]["pivot_px"] == pytest.approx([96, 19])
     assert report["input"]["method"] == "learned"

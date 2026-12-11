@@ -363,6 +363,10 @@ The detailed category rules and deadlines have been reviewed. Competition accept
 
 On 2026-12-11 the complete local suite passed 103 Python tests and two browser workflows against the production build. For the 201-frame synthetic WebM, API and offline parameters, evaluation and decision matched. The conditional forecast scored 0.00295943 rad RMSE on 41 held-out tracked observations. The decision was ambiguous. One loopback HTTP request took 5.456 s and the separate local scientific process peaked at 152.1 MiB. These figures describe one 192 × 144 example. Vercel built commit c805fdb in 20 seconds and marked the [frontend preview](https://vercel.com/nerfalmiralti-5552s-projects/physig/2DDCUKYV4JrWoGJfqKeLSVSJcaJB) Ready. A public API origin, Linux image execution and real-camera validation remain open.
 
+### Render deployment and online verification
+
+The first Render build used main at f9e27e5, which has no backend directory. Render failed before invoking the Dockerfile. The existing free Frankfurt service now follows preview/pendulum-lab with the repository root as context, backend/Dockerfile as the recipe and /health as the health check. Render reported a successful Linux deployment of 0fd6765 and Uvicorn listening on the assigned port 10000. The service URL is https://physiq-api-6eft.onrender.com. The Vercel Preview and Production build environments have NEXT_PUBLIC_API_URL set to that origin. Render reports a 512 MB memory limit and 0.15 CPU. The public API processes one video at a time. Each completed Linux request now records the analysis worker's elapsed time and peak resident memory separately from the scientific result. The browser production release remains gated on hosted end-to-end verification.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.
