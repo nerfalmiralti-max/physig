@@ -8,7 +8,7 @@
 - Project started: December 4, 2026
 - Internal development target supplied by the owner: January 4, 2027
 - Registration and submission deadlines: January 15, 2027 for international teams and January 31, 2027 for Kazakhstani teams, both at 23:59 Astana time. The team's category remains unconfirmed. See [competition requirements](docs/COMPETITION_REQUIREMENTS.md).
-- Current authorized milestone: v0.2 — Scientific Reliability, Real-World Intelligence & Experimental Validation (pendulum only)
+- Current authorized work: v0.2 scientific validation and the owner-requested pendulum web/API portion of v0.4. Other physical systems remain provisional.
 - Competition objective: Gold medal
 - Development approach: Evidence-driven research and engineering
 
@@ -136,7 +136,7 @@ The initial objective is to validate the fundamental scientific pipeline, not to
 
 Do not expand beyond the approved milestone without justification and authorization.
 
-On 2026-12-06 the owner supplied the [v0.2 execution specification](docs/V0.2_MASTER_PROMPT.md). The scope adds time and spatial calibration, uncertainty evaluation, unsupported dynamics, robust learned tracking and an offline recording workflow. A future web application and further physical systems remain roadmap items.
+On 2026-12-06 the owner supplied the [v0.2 execution specification](docs/V0.2_MASTER_PROMPT.md). The scope adds time and spatial calibration, uncertainty evaluation, unsupported dynamics, robust learned tracking and an offline recording workflow. The subsequent deployment request separately authorizes the web interface for this engine.
 
 ## 9. Development Roadmap
 
@@ -349,7 +349,9 @@ Follow-up audit, 2026-12-05: the tracker now checks positively classified patche
 
 The local CLI guards against overwriting the input with its own report and exposes future coverage independently of model-fit status. Physical fits identify the conditional hypothesis and admissible k values under ambiguity. The final full suite recorded 50 passes. [Test results](artifacts/pytest.xml)
 
-Milestone status: v0.1 scientific core implemented and exercised on synthetic inputs. Student-led replication, physical time/geometry calibration, independently measured footage and reliable uncertainty coverage remain open. The integrated web/API workflow described in the broader product brief is pending. Progression requires an owner decision.
+Milestone status: v0.1 scientific core implemented and exercised on synthetic inputs. The v0.2 locked synthetic evaluation issued 124 coefficient intervals on 180 supported trajectories, covering the generating value in 116. Student-led replication, physical calibration and independently measured footage remain open. [Uncertainty study](docs/UNCERTAINTY.md)
+
+The browser laboratory in `frontend/` submits video and a measured pivot directly to `backend/`. The server executes the same learned detector, calibrated row analysis and report writer as the offline workflow. Vercel project `physig` was previously configured for Python at the repository level and its last production build failed. The Next.js project root is `frontend` with Node 24. Public analysis requires a separate HTTPS backend. [Installation, configuration and verification](docs/WEB_DEPLOYMENT.md)
 
 Real-world validation: Not established.
 
@@ -358,6 +360,8 @@ Competition readiness: Not established.
 Originality: published work already couples visual representations, pendulum dynamics and uncertainty. A claim of scientific novelty or practical superiority requires independent comparison. [Prior art](RESEARCH.md)
 
 The detailed category rules and deadlines have been reviewed. Competition acceptance, student ownership, user benefit and readiness remain open. [Organizer sources](docs/COMPETITION_REQUIREMENTS.md)
+
+On 2026-12-11 the complete local suite passed 103 Python tests and two browser workflows against the production build. For the 201-frame synthetic WebM, API and offline parameters, evaluation and decision matched. The conditional forecast scored 0.00295943 rad RMSE on 41 held-out tracked observations. The decision was ambiguous. One loopback HTTP request took 5.456 s and the separate local scientific process peaked at 152.1 MiB. These figures describe one 192 × 144 example. Public hosting, Linux image execution and real-camera validation remain open.
 
 ## 19. Final Objective
 

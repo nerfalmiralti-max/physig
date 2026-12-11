@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!requirements-win-py314.txt
+!physiq/
+!physiq/*.py
+!physiq/models/
+!physiq/models/*.json
+!backend/
+!backend/*.py
+!backend/requirements.txt
