@@ -11,7 +11,8 @@ type Interval = [number, number] | null;
 export type Report = {
   scientific_decision: { model: string | null; forecast_available: boolean; model_status: string;
     physical_interpretation: string; reason: string; clock: string; geometry: string };
-  parameters: { k?: number; damping?: number };
+  input: { sha256: string; pivot_px: [number,number]; width: number; height: number; method: string };
+  parameters: { k?: number; damping?: number; theta0?: number; velocity0?: number };
   candidates: Record<string, { success?: boolean; validation_rmse?: number }>;
   forecast_model: string | null;
   reliability: { intervals: { k: Interval; damping: Interval }; warnings: string[] };

@@ -43,11 +43,15 @@ async function snapshot(page, name, fullPage = true) {
   const directory = process.env.PHYSIQ_TEST_SCREENSHOTS;
   if (!directory) return;
   await mkdir(directory, { recursive: true });
+  if (fullPage) await page.evaluate(()=>scrollTo({top:0, behavior:'instant'}));
+  await page.waitForTimeout(300);
   await page.screenshot({ path: join(directory, name + '.png'), fullPage });
 }
 
 test('phone viewport fits the upload and pivot workflow', async t => {
   const page = await openWorkspace(t, { width: 390, height: 844 });
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  await page.waitForURL('**/lab');
   await snapshot(page, 'mobile-workspace');
   await page.locator('input[type=file]').setInputFiles({
     name: 'empty.webm', mimeType: 'video/webm', buffer: Buffer.alloc(0),
@@ -65,6 +69,8 @@ test('phone viewport fits the upload and pivot workflow', async t => {
 
 test('uploaded video survives a connection failure and yields an exportable fitted simulation', { timeout: 180_000 }, async t => {
   const page = await openWorkspace(t, { width: 1280, height: 900 });
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  await page.waitForURL('**/lab');
   const submit = page.getByRole('button', { name: 'Run analysis' });
   const surface = page.getByTestId('pivot-surface');
   assert.equal(await submit.isDisabled(), true);
@@ -139,6 +145,67 @@ test('uploaded video survives a connection failure and yields an exportable fitt
   await page.setViewportSize({ width: 390, height: 844 });
   await fitsViewport(page);
   await snapshot(page, 'mobile-report');
+  t.diagnostic(JSON.stringify({ frames:trajectory.length, model:report.scientific_decision.model_status, parameters:report.parameters,
+    test:report.evaluation.future_observed_count, rmse:report.evaluation.future_observed_rmse_rad, resources:report.service_measurements }));
+  await page.setViewportSize({width:1366,height:900});
+  await page.getByRole('button',{name:'Save experiment',exact:true}).click();
+  await page.getByRole('button',{name:'Saved locally'}).waitFor();
+  await page.getByRole('link',{name:'Experiments',exact:true}).click();
+  await page.getByRole('button',{name:'Rename'}).click();
+  await page.getByLabel('Experiment name').fill('Swing A');
+  await page.getByLabel('Experiment name').press('Enter');
+  await page.getByRole('heading',{name:'Swing A',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Dismiss notice'}).click();
+  await snapshot(page,'library-saved',false);
+  await page.getByLabel('Search experiments').fill('no results here');
+  await page.getByRole('button',{name:'Clear filters'}).click();
+  await page.getByRole('button',{name:'Reopen report'}).click();
+  await page.getByRole('heading',{name:'Experimental report'}).waitFor();
+  await page.getByTestId('pivot-surface').waitFor();
+  await page.getByRole('slider',{name:'Simulation time'}).press('End');
+  await page.getByRole('link',{name:'Explore fitted model'}).click();
+  await page.getByRole('heading',{name:'Counterfactual simulation'}).waitFor();
+  await page.waitForURL('**/simulation');
+  await page.goBack();
+  await page.waitForURL('**/lab');
+  await page.getByTestId('pivot-surface').waitFor();
+  assert.equal(await page.getByLabel('Pivot y (px)').inputValue(),'19');
+  assert.equal(Number(await page.getByRole('slider',{name:'Simulation time'}).inputValue()),trajectory.length-1);
+  await page.reload();
+  await page.getByText('Source video unavailable',{exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Experimental report'}).waitFor();
+  const [redownload] = await Promise.all([
+    page.waitForEvent('download'), page.getByRole('button', { name: 'Export report' }).click(),
+  ]);
+  assert.deepEqual(JSON.parse(await readFile(await redownload.path(),'utf8')),exported);
+  await page.locator('input[type=file]').setInputFiles({name:'wrong.webm',mimeType:'video/webm',buffer:Buffer.from('different')});
+  await page.getByText(/differs from the analyzed recording/).waitFor();
+  await page.locator('input[type=file]').setInputFiles(sample);
+  await page.getByTestId('pivot-surface').waitFor();
+  await page.getByRole('link',{name:'Experiments',exact:true}).click();
+  await page.getByRole('button',{name:'Delete',exact:true}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'Cancel'}).click();
+  await page.getByRole('button',{name:'Delete',exact:true}).click();
+  await page.getByRole('dialog').getByRole('button',{name:/Delete/}).click();
+  await page.getByRole('heading',{name:'Swing A',exact:true}).waitFor({state:'detached'});
+});
+
+test('library compares two local analyses and flags repeated input', {timeout:90_000, skip:!baseURL.startsWith('http://127.0.0.1:')}, async t=>{
+  const page=await openWorkspace(t,{width:1366,height:900});
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  await page.getByRole('button',{name:'Load example'}).click();
+  await page.getByLabel('Pivot x (px)').fill('96');
+  await page.getByLabel('Pivot y (px)').fill('19');
+  for (const y of [19,20]) {
+    await page.getByLabel('Pivot y (px)').fill(String(y));
+    await page.getByRole('button',{name:'Run analysis'}).click();
+    await page.getByRole('button',{name:'Save experiment',exact:true}).click();
+    await page.getByRole('button',{name:'Saved locally'}).waitFor();
+  }
+  await page.getByRole('link',{name:'Experiments',exact:true}).click();
+  await page.getByLabel('Compare with').selectOption({index:1});
+  await page.getByRole('table',{name:'Experiment comparison'}).waitFor();
+  await page.getByText(/same video/).waitFor();
 });
 
 test('illustrative motion, keyboard commands, focus mode and mobile overview', async t => {
@@ -165,11 +232,13 @@ test('illustrative motion, keyboard commands, focus mode and mobile overview', a
   await page.getByRole('button',{name:'Exit focus'}).waitFor();
   assert.equal(await page.locator('#overview').isVisible(),false);
   await page.getByRole('button',{name:'Exit focus'}).click();
+  await page.getByRole('link',{name:'PHYSIQ overview'}).click();
+  await page.waitForURL(url=>url.pathname==='/');
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(()=>window.scrollTo(0,0));
   await fitsViewport(page);
   await snapshot(page,'overview-mobile',false);
-  await page.getByRole('link',{name:'Explore the method'}).click();
+  await page.locator('#method').scrollIntoViewIfNeeded();
   await page.getByRole('button',{name:/Perception/}).click();
   await page.getByRole('heading',{name:'Learned bob detection'}).waitFor();
 });
@@ -216,7 +285,8 @@ test('visible WebGL field draws, respects its pixel budget and sleeps outside th
   await page.waitForFunction(()=>window.fieldDraws>=3);
   const pixels=await canvas.evaluate(el=>el.width*el.height);
   assert.ok(pixels<=2003000);
-  await page.locator('#documentation').scrollIntoViewIfNeeded();
+  await page.setViewportSize({width:1280,height:315});
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await page.waitForFunction(()=>document.querySelector('.dot-field__canvas').getBoundingClientRect().bottom<0);
   const counts=await page.evaluate(async()=>{
     const frames=n=>new Promise(resolve=>{
@@ -230,4 +300,71 @@ test('visible WebGL field draws, respects its pixel budget and sleeps outside th
   });
   assert.equal(counts[0],counts[1]);
   t.diagnostic(`WebGL buffer ${pixels} pixels; offscreen draw count ${counts[0]} → ${counts[1]}`);
+});
+
+test('seven direct routes, responsive navigation and offline assets', {timeout:120_000}, async t=>{
+  const page=await openWorkspace(t,{width:1440,height:940});
+  const origin=new URL(page.url()).origin;
+  if(origin.startsWith('http://127.0.0.1')) {
+    await page.route('**/*', route=>{
+      const url=new URL(route.request().url());
+      if(url.hostname==='127.0.0.1'||url.hostname==='localhost')return route.continue();
+      return route.abort();
+    });
+  }
+  const titles=new Set();
+  for(const route of ['/', '/lab','/simulation','/experiments','/research','/hardware','/docs']) {
+    const response=await page.goto(origin+route);
+    assert.equal(response.status(),200);
+    await page.locator('main h1').first().waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const title=await page.title();
+    assert.match(title,/PHYSIQ/);
+    titles.add(title);
+    for(const [device,width,height] of [['desktop',1440,940],['mobile',390,844]]) {
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      await fitsViewport(page);
+      await snapshot(page,(route.slice(1)||'overview')+'-'+device,false);
+    }
+  }
+  assert.equal(titles.size,7);
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  await page.getByRole('link',{name:'Laboratory',exact:true}).click();
+  await page.waitForURL('**/lab');
+  await page.setViewportSize({width:1300,height:810});
+  await page.getByRole('button',{name:'Collapse sidebar'}).click();
+  await page.reload();
+  await page.getByRole('button',{name:'Expand sidebar'}).click();
+  await page.getByRole('link',{name:'Research',exact:true}).click();
+  await page.getByRole('button',{name:'HAC',exact:true}).click();
+  await page.getByRole('button',{name:'Next miss'}).click();
+  await page.getByRole('link',{name:'Lab-01',exact:true}).click();
+  await page.getByRole('button',{name:/M14 pendulum bob/i}).first().click();
+  await page.getByRole('link',{name:'Documentation',exact:true}).click();
+  await page.locator('main a[href$="#pivot"]').first().click();
+  await page.waitForURL('**/docs#pivot');
+});
+
+test('three-model simulator responds to inputs and persists across routes',async t=>{
+  const page=await openWorkspace(t,{width:1200,height:880});
+  await page.getByRole('link',{name:'Open simulator'}).click();
+  await page.getByRole('heading',{name:'Theoretical simulation'}).waitFor();
+  const angle=page.getByLabel('Initial angle value');
+  await angle.fill('23');
+  await angle.press('Tab');
+  await page.getByLabel('Playback speed').selectOption('2');
+  await page.getByRole('button',{name:'Velocity',exact:true}).click();
+  await page.getByRole('button',{name:'Difference',exact:true}).click();
+  await page.getByRole('button',{name:'Play simulation'}).click();
+  await page.waitForFunction(()=>Number(document.querySelector('[aria-label="Simulation time"]').value)>0);
+  await page.getByRole('button',{name:'Pause simulation'}).click();
+  await page.getByRole('button',{name:'Reset simulation'}).click();
+  await page.getByRole('slider',{name:'Simulation time'}).press('End');
+  await page.getByRole('link',{name:'Laboratory',exact:true}).click();
+  await page.waitForURL('**/lab');
+  await page.goBack();
+  await page.waitForURL('**/simulation');
+  await page.waitForFunction(()=>document.querySelector('[aria-label="Initial angle value"]')?.value==='23');
+  assert.equal(await page.getByLabel('Playback speed').inputValue(),'2');
 });

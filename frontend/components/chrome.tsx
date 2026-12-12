@@ -1,33 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Icon, Mark } from "./instruments";
+import { Icon } from "./instruments";
 import { apiOrigin } from "./analysis-client";
 
 export type Command = { label: string; icon: string; run: () => void };
-const destinations = [["overview","Overview"],["workspace","Laboratory"],["simulation","Simulation"],["method","Research"],["documentation","Docs"]] as const;
-
-export function Header({ open, focus, leaveFocus }: {open: () => void; focus: boolean; leaveFocus: () => void}) {
-  const [active, setActive] = useState("overview");
-  useEffect(() => {
-    function update() {
-      if (focus) {setActive("workspace"); return;}
-      const at = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 150;
-      const hash = location.hash.slice(1);
-      setActive(at("documentation") ? "documentation" : at("method") ? "method" : at("workspace") ? "workspace" :
-        hash === "simulation" && document.getElementById("simulation")!.getBoundingClientRect().bottom > 100 ? "simulation" : "overview");
-    }
-    update();
-    window.addEventListener("scroll",update,{passive:true});
-    window.addEventListener("hashchange",update);
-    return () => {window.removeEventListener("scroll",update);window.removeEventListener("hashchange",update);};
-  },[focus]);
-  return <header className="mast"><div className="mast-inner">
-    <a className="brand" href="#overview" onClick={leaveFocus} aria-label="PHYSIQ overview"><Mark/>PHYSIQ</a>
-    <nav aria-label="Main navigation">{destinations.map(([id,label])=><a key={id} href={"#"+id} onClick={leaveFocus} aria-current={active===id?"location":undefined}>{label}</a>)}</nav>
-    <button className="command-key" onClick={open} aria-label="Open command palette" title="Commands (Ctrl or Command + K)"><Icon name="command" size={15}/><kbd>K</kbd></button>
-  </div></header>;
-}
-
 export function Health() {
   const [attempt,setAttempt]=useState(0);
   const [state,setState]=useState<"checking"|"slow"|"online"|"offline">("checking");

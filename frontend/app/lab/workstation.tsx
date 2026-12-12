@@ -1,0 +1,146 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useExperiment } from "../../components/experiment-session";
+import { Icon, SetupDiagram } from "../../components/instruments";
+import Results, { ResultInspector } from "../../components/results";
+import { nearest } from "../../components/scientific-lens";
+import "./workspace.css";
+
+function RecordingControls() {
+  const exp = useExperiment();
+  const picker = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const {file, size, phase, error, coords, pivot, result, loading, synthetic} = exp;
+  const locked = Boolean(phase);
+  const detached = result && !file;
+  const hint = !file ? "Choose a video or load the example." :
+    !size ? "Waiting for the first video frame." :
+    coords.some(v=>!v) ? "Select the suspension point in the frame or enter both coordinates." :
+    !pivot ? `Use whole pixels. X ranges from 0 to ${size.width-1} and Y from 0 to ${size.height-1}.` :
+    `Pivot at (${pivot.x}, ${pivot.y}) px. Ready to analyze.`;
+
+  function select(recording: File) {
+    if (locked) return;
+    if (detached) void exp.reconnect(recording);
+    else exp.accept(recording);
+  }
+  return <section className="setup panel" aria-label="Experiment setup">
+    <div className="panel-heading"><h2><Icon name="scan"/>Experiment setup</h2></div>
+    <div className="controls">
+      <h3><span className="step">1</span>{detached ? "Source video" : "Recording"}</h3>
+      <input className="hidden" ref={picker} aria-label="Video recording" type="file"
+        accept="video/*,.mp4,.webm,.mov,.avi,.mkv" disabled={locked}
+        onChange={e=>{const pick=e.target.files?.[0];if(pick)select(pick);e.target.value="";}}/>
+      <button className={dragging?"drop drag":"drop"} disabled={locked} onClick={()=>picker.current?.click()}
+        onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={()=>setDragging(false)}
+        onDrop={e=>{e.preventDefault();setDragging(false);if(e.dataTransfer.files[0])select(e.dataTransfer.files[0]);}}>
+        <Icon name="upload" size={22}/><span>{file?.name ?? (detached?"Attach original video":"Choose a video")}
+          <small>{file ? (synthetic?"Synthetic example · replace":"Click to replace") : detached?"File verified by SHA-256":"Drop a file · 32 MiB / 30 s max"}</small></span>
+      </button>
+      <small className="file-note">{file ? [(file.size / 1048576).toFixed(2)+" MiB", exp.duration ? exp.duration.toFixed(2)+" s" : "",size ? size.width+" × "+size.height+" px":""].filter(Boolean).join(" · ") : detached?exp.sourceName:"Try H.264 MP4 or VP8 WebM"}</small>
+      {!detached && <button className="sample-link" disabled={loading || locked} onClick={exp.loadExample}>{loading?"Loading example…":"Load example"}<Icon name="arrow" size={14}/></button>}
+      <div className="pivot-control"><h3><span className="step">2</span>Fixed pivot</h3>
+        {synthetic && !detached && <p>Example pivot · (96, 19) px</p>}
+        <div className="coords">{["x","y"].map((axis,i)=><label key={axis}>{axis.toUpperCase()}
+          <input aria-label={`Pivot ${axis} (px)`} type="number" step="1" min="0" max={size?(i?size.height:size.width)-1:undefined}
+            placeholder="—" value={coords[i]} disabled={!file || !size || locked}
+            onChange={e=>exp.calibrate(coords.map((value,j)=>i===j?e.target.value:value))}/>px</label>)}</div>
+        <p id="run-hint">{detached?"Reattach the source video to recalibrate or repeat analysis.":hint}</p>
+      </div>
+      {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
+      {phase && <div className="job"><span role="status">{phase}</span><button onClick={exp.cancel}>Cancel</button></div>}
+      {error && <div className="error" role="alert">{error}</div>}
+      {result?.report.forecast_model && <Link className="sample-link" href="/simulation?source=fit">Explore fitted model <Icon name="arrow" size={14}/></Link>}
+    </div>
+  </section>;
+}
+
+function Viewport() {
+  const {src,size,time,setTime,duration,setDuration,setSize,pivot,calibrate,phase,result,setError,file} = useExperiment();
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing,setPlaying] = useState(false);
+  const rows = result?.trajectory ?? [];
+  const cursor = nearest(rows,time);
+  const point = rows[cursor];
+  const locked = Boolean(phase);
+  const detached = result && !src;
+  useEffect(()=>{
+    const v=video.current;
+    if(v && !playing && v.readyState>0 && Math.abs(v.currentTime-time)>.0005)v.currentTime=time;
+  },[time,playing,src]);
+  useEffect(()=>{
+    if (phase || result) { video.current?.pause();setPlaying(false); }
+  },[phase,result]);
+
+  function seek(t:number) {
+    video.current?.pause();
+    setPlaying(false);
+    setTime(rows.length?rows[nearest(rows,t)].time_s:t);
+  }
+  function pick(e:React.MouseEvent<HTMLDivElement>) {
+    if (!size || locked) return;
+    const box=e.currentTarget.getBoundingClientRect();
+    const clamp=(v:number,max:number)=>Math.min(max-1,Math.max(0,Math.floor(v*max)));
+    const x=clamp((e.clientX-box.left)/box.width,size.width);
+    const y=clamp((e.clientY-box.top)/box.height,size.height);
+    if (pivot?.x!==x || pivot.y!==y) calibrate([String(x),String(y)]);
+  }
+  const path = size ? rows.slice(Math.max(0,cursor-18),cursor+1) : [];
+  return <section className="field panel" aria-label="Observation field">
+    <div className="panel-heading"><h2><Icon name="scope"/>Observation field</h2><span className="screen-status">{detached?"Local report":file?point?"Tracking overlay":"Video input":"Setup schematic"}</span></div>
+    <div className="viewfinder">
+      {detached ? <div className="no-source"><Icon name="file" size={32}/><strong>Source video unavailable</strong><p>Attach the original recording to see video playback. The saved trajectory and simulation are available below.</p></div> :
+        !src ? <SetupDiagram/> :
+          <div className="video-frame" style={size ? {aspectRatio:`${size.width}/${size.height}`,width:`min(100%, calc(var(--field-height) * ${size.width/size.height}))`} : undefined}
+            data-testid="pivot-surface" onClick={pick}>
+            <video key={src} src={src} ref={video} preload="auto" muted playsInline
+              onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}
+              onTimeUpdate={e=>{if(!e.currentTarget.paused)setTime(e.currentTarget.currentTime);}}
+              onLoadedMetadata={e=>{
+                const v=e.currentTarget;
+                if (v.videoWidth<2 || v.videoHeight<2 || (Number.isFinite(v.duration) && v.duration>30.001)) {
+                  setSize(null);setError("Select a recording up to 30 seconds long with a valid image size.");return;
+                }
+                setSize({width:v.videoWidth,height:v.videoHeight});
+                setDuration(Number.isFinite(v.duration)?v.duration:0);
+                if(time>0)v.currentTime=time;
+              }}
+              onError={()=>{setSize(null);setError("This browser could not preview the video. Try H.264 MP4 or VP8 WebM.");}}/>
+            {size && point && <svg className="observation-path" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true">
+              {path.map((row,i)=>row.theta_rad!=null && row.x_px!=null && row.y_px!=null &&
+                <circle key={row.time_s} cx={row.x_px+.5} cy={row.y_px+.5} r={size.width/310} fill="#d1bbff" opacity={(i+1)/path.length}/>)}
+            </svg>}
+            {size && point?.theta_rad!=null && point.x_px!=null && point.y_px!=null && <i className="bob-marker" aria-label="Tracked bob" style={{left:`${(point.x_px+.5)/size.width*100}%`,top:`${(point.y_px+.5)/size.height*100}%`}}/>}
+            {pivot && size && <i className="crosshair" style={{left:`${(pivot.x+.5)/size.width*100}%`,top:`${(pivot.y+.5)/size.height*100}%`}}/>}
+          </div>}
+    </div>
+    <div className="field-foot">{size && src ? <>
+      {!result && <button title="Preview playback" aria-label={playing?"Pause recording":"Play recording"} onClick={()=>{const v=video.current;if(v)playing?v.pause():void v.play().catch(()=>setError("This recording cannot play in this browser."));}}><Icon name={playing?"pause":"play"} size={14}/></button>}
+      <span>{size.width} × {size.height} px</span>
+      <label>Inspect frame <input aria-label="Inspect recording time" type="range" min="0" max={duration} step=".001" value={time} disabled={!duration || locked} onChange={e=>seek(Number(e.target.value))}/></label>
+      <span>{time.toFixed(3)} s</span></> : <><span>{detached?"Report only":"Reference geometry"}</span><span>θ from downward vertical</span></>}</div>
+  </section>;
+}
+
+export default function Laboratory() {
+  const exp=useExperiment();
+  const [hidden,setHidden]=useState(false);
+  const [inspector,setInspector]=useState(true);
+  const state = exp.phase || (exp.result ? exp.result.report.scientific_decision.model_status.replaceAll("_"," ") :
+    exp.error?"Check recording":!exp.file?"No recording":!exp.size?"Reading video":exp.pivot?"Ready for analysis":"Select pivot");
+  return <section className={["lab-workspace", hidden?"hide-setup":"", inspector?"":"hide-inspector"].join(" ")}>
+    <div className="lab-heading"><h1>Pendulum laboratory</h1><span className="lab-status" role="status">{state}</span>
+      <div className="lab-tools">
+        <button className="subtle" aria-pressed={!hidden} onClick={()=>setHidden(!hidden)}><Icon name="panel" size={15}/>Setup</button>
+        <button className="subtle" aria-pressed={inspector} onClick={()=>setInspector(!inspector)}><Icon name="scope" size={15}/>Inspector</button>
+        {(exp.file || exp.result) && <button className="subtle" disabled={!!exp.phase} onClick={()=>{exp.newRecording();setHidden(false);}}><Icon name="reset" size={15}/>New experiment</button>}
+      </div></div>
+    <div className="workgrid">
+      <RecordingControls/>
+      <Viewport/>
+      <div className="inspector-slot"><ResultInspector data={exp.result}/></div>
+    </div>
+    {exp.result && <Results data={exp.result} name={exp.name} synthetic={exp.synthetic} time={exp.time} onSeek={exp.setTime}/>}
+  </section>;
+}

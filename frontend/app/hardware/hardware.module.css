@@ -1,0 +1,69 @@
+.hardware { max-width:1240px; margin:auto; container-type:inline-size }
+.hardware header { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:22px }
+.hardware h1 { font-size:clamp(26px,3cqi,34px); font-weight:530; letter-spacing:-.05em }
+.hardware h1 span,.hardware a { color:var(--lavender) }
+.hardware p { color:#b9b6c8; line-height:1.65; font-size:14px }
+.status { color:#efbf91; font:12px var(--mono) }
+.assembly { display:grid; grid-template-columns:minmax(0,1fr) minmax(268px,27%); border:1px solid var(--line); border-radius:7px; background:var(--panel); overflow:clip }
+.sheet {
+  display:flex;
+  flex-direction:column;
+  background-color:#100f19;
+  background-image:linear-gradient(#ab99f00b 1px,transparent 1px),linear-gradient(90deg,#ab99f00b 1px,transparent 1px);
+  background-size:23px 23px;
+  min-width:0;
+}
+.meta { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:16px 20px 0; font:11px var(--mono); color:#aba3c0; text-transform:uppercase; letter-spacing:.1em }
+.diagram { position:relative; width:100%; max-width:clamp(610px,70vh,780px); margin:auto; aspect-ratio:672/460; container-type:inline-size }
+.diagram svg { display:block; width:100%; height:auto }
+.component,.highlight { stroke:currentColor; transition:color .2s }
+.component { --face:#383647; --side:#201f2c; color:#ada7c3 }
+.highlight { --face:#8254eb; --side:#452773; color:#f7eeff; stroke-width:2 }
+.diagram button {
+  --diameter:clamp(19px,4.7cqi,31px);
+  position:absolute;
+  translate:-50% -50%;
+  display:grid;
+  place-content:center;
+  color:#d4cce7;
+  font:500 clamp(10px,2cqi,13px) var(--mono);
+  width:var(--diameter);
+  height:var(--diameter);
+  background:#211e30;
+  border:1px solid #756b90;
+  border-radius:50%;
+}
+.diagram button::before { content:""; position:absolute; left:50%; top:50%; translate:-50% -50%; width:clamp(26px,9cqi,44px); aspect-ratio:1 }
+.diagram button:hover { background:#4e3d77 }
+.diagram button[aria-pressed=true] { color:white; background:#7646eb; border-color:#dfd1ff; box-shadow:0 0 0 4px #a48bff22 }
+.caption { border-top:1px solid var(--line); background:#171523; padding:14px 20px; min-height:95px }
+.caption strong { color:#cebcff; font:500 13px var(--mono) }
+.caption p { margin-top:4px; font-size:13px }
+.index { border-left:1px solid var(--line); display:flex; flex-direction:column }
+.index h2 { font-size:16px; font-weight:540; letter-spacing:-.03em; padding:16px 20px }
+.index button { display:flex; gap:15px; padding:9px 18px; align-items:center; border-top:1px solid var(--line); font-size:14px; text-align:left; min-height:44px; flex:1; color:#ccc9d8 }
+.index button span { color:var(--muted); font:12px var(--mono) }
+.index button:hover { background:#1e1c29 }
+.index button[aria-pressed=true] { background:#29213d; color:var(--ink); box-shadow:inset 3px 0 var(--lavender) }
+.index button[aria-pressed=true] span { color:#d3c0ff }
+.index button:focus-visible { outline-offset:-3px }
+.protocol { display:grid; gap:24px; grid-template-columns:31% minmax(0,1fr); margin:26px 0 10px }
+.protocol h2 { font-size:21px; letter-spacing:-.04em; font-weight:540; margin:5px 0 14px }
+.protocol p { max-width:84ch; margin-bottom:10px }
+.protocol a { font-size:14px }
+.protocol a:hover { text-decoration:underline; text-underline-offset:4px }
+@container (max-width:760px) {
+  .assembly,.protocol { grid-template-columns:100% }
+  .index { display:grid; grid-template-columns:1fr 1fr; border:0; border-top:1px solid var(--line) }
+  .index h2 { grid-column:1/-1; padding:12px 14px }
+  .index button { padding:10px; font-size:13px; gap:9px }
+  .index button:nth-of-type(even) { border-left:1px solid var(--line) }
+  .protocol { gap:15px }
+}
+@container (max-width:480px) {
+  .meta { font-size:10px; padding:13px 12px 0; letter-spacing:.06em }
+  .index button { padding:9px; font-size:12px; gap:7px }
+  .index button span { font-size:11px }
+  .caption { padding:12px 14px; min-height:115px }
+  .diagram { margin-block:10px }
+}

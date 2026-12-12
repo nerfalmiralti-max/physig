@@ -1,0 +1,67 @@
+.guide {
+  margin:0 auto;
+  max-width:1130px;
+  display:grid;
+  gap:clamp(32px,5vw,76px);
+  grid-template-columns:minmax(0,1fr) 211px;
+  align-items:start;
+}
+.guide article { grid-area:1/1; min-width:0; overflow-wrap:anywhere }
+.guide header { padding-bottom:20px }
+.guide h1 { font-size:clamp(27px,3vw,38px); font-weight:520; letter-spacing:-.055em; line-height:1.18; margin:9px 0 }
+.guide header p { color:var(--muted); font-size:16px }
+.guide section { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); border-top:1px solid var(--line); padding:24px 0 28px; scroll-margin-top:14px }
+.guide h2 { font-size:23px; letter-spacing:-.04em; line-height:1.25; font-weight:535 }
+.guide article :is(p,li,dd) { color:#c4c1cf; line-height:1.75; max-width:79ch }
+.guide article strong { color:var(--ink); font-weight:570 }
+.guide article a { color:var(--lavender); font-weight:500; width:fit-content; font-size:14px }
+.guide article a:hover { text-underline-offset:4px; text-decoration:underline }
+.guide article .action { display:inline-flex; align-items:center; gap:9px; margin-top:10px; min-height:42px }
+.start { display:grid; grid-template-columns:1.24fr 1fr; align-items:center; gap:24px }
+.start ol { counter-reset:step; list-style:none; display:grid; gap:12px; padding:0; font-size:14px }
+.start li { display:block; position:relative; padding-left:30px }
+.start li::before { counter-increment:step; content:counter(step,decimal-leading-zero); font:12px/2 var(--mono); color:var(--lavender); position:absolute; left:0 }
+.figure { border:1px solid var(--line); background-color:#11111b; background-image:radial-gradient(#b1a6dc2b 1px, transparent 1px); background-size:14px 14px; border-radius:6px; overflow:clip }
+.figure svg { display:block; width:100%; height:auto }
+.figure figcaption { background:var(--raised); color:#b8b3c7; padding:10px 12px; border-top:1px solid var(--line); font:11px/1.5 var(--mono) }
+.contents { position:sticky; top:82px; grid-column:2; font-size:13px; z-index:3 }
+.contents strong { display:block; margin:5px 0 14px 16px; color:var(--muted); text-transform:uppercase; font:11px var(--mono); letter-spacing:.12em }
+.contents button { display:none }
+.contents div { max-height:calc(100dvh - 145px); overflow:auto }
+.contents a { display:flex; align-items:center; min-height:34px; padding:6px 14px; border-left:1px solid var(--line); color:#b4afc4 }
+.contents a:is(:hover,:focus-visible) { color:var(--ink); background:var(--panel); outline-offset:-3px }
+.contents a[aria-current] { background:#221c32; box-shadow:inset 2px 0 var(--lavender); color:#d5c5ff }
+.guide .formula,.guide .models { background:#151420; padding:16px 20px; border-left:2px solid var(--lavender) }
+.guide .formula,.guide .models dd { color:#dbd0fc; font:clamp(16px,1.8vw,20px)/1.55 var(--mono); letter-spacing:-.045em }
+.guide .models { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px 26px }
+.models dt { font-size:14px; color:#c9c4da }
+.split { display:grid; grid-template-columns:3fr 1fr 1fr; gap:3px; font:12px var(--mono); text-align:center }
+.split span { background:#312a47; color:#dcd3f4; padding:10px 4px }
+.split span:nth-child(2) { background:#242738; color:#c6d4fc }
+.split span:last-child { background:#342922; color:#efc69b }
+.fixes dt { font-weight:560; margin:14px 0 4px }
+.fixes dt:first-child { margin:0 }
+.guide pre { font:13px/1.75 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:#d7c8ff; background:var(--panel); border:1px solid var(--line); padding:16px; border-radius:5px }
+.guide code { font-family:var(--mono) }
+.guide p code { color:#d3c5f8; font-size:13px }
+@media (min-width:931px) and (max-width:1180px),(max-width:860px) {
+  .guide { grid-template-columns:minmax(0,1fr); gap:16px; max-width:810px }
+  .guide article,.contents { grid-area:auto }
+  .guide section { scroll-margin-top:40px }
+  .contents { top:54px; background:var(--paper); padding:6px 0 }
+  .contents strong,.contents[data-open=false] div { display:none }
+  .contents button { display:flex; align-items:center; width:100%; min-height:44px; gap:9px; padding:9px 12px; background:var(--panel); border:1px solid var(--line); border-radius:5px }
+  .contents button span { margin-left:auto; font-size:12px; color:var(--lavender) }
+  .contents div { position:absolute; top:calc(100% - 4px); left:0; right:0; background:var(--panel); border:1px solid var(--line); border-radius:5px; box-shadow:0 16px 28px #05050c8c }
+  .contents a { min-height:44px }
+}
+@media (max-width:650px) {
+  .start { grid-template-columns:1fr; gap:10px }
+  .figure { width:100%; max-width:360px }
+  .split { font-size:11px; grid-template-columns:2fr 1.2fr 1fr }
+  .guide .models { grid-template-columns:1fr; gap:5px }
+  .models dt:not(:first-child) { margin-top:11px }
+  .guide .formula { font-size:14px; padding:12px }
+  .guide pre { font-size:12px; padding:12px }
+  .guide h2 { font-size:22px }
+}

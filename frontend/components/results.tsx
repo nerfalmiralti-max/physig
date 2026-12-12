@@ -5,6 +5,8 @@ import type { Analysis, Report } from "./analysis-client";
 import { Icon } from "./instruments";
 import { human, measured, ScientificLens } from "./scientific-lens";
 import "./results.css";
+import { exportAnalysis } from "./report-export";
+import { useExperiment } from "./experiment-session";
 
 const models: Record<string, { name: string; equation: string }> = {
   linear: { name: "Small-angle", equation: "θ̈ = −kθ" },
@@ -19,19 +21,6 @@ const classes: Record<string, string> = {
 
 function allWarnings(report: Report) {
   return [...new Set([...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
-}
-
-export function exportAnalysis(data: Analysis, name: string, synthetic: boolean) {
-  const json = JSON.stringify({
-    ...data,
-    browser_input: { name, source: synthetic ? "synthetic_example" : "user_upload_unverified" },
-  }, null, 2);
-  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name.replace(/\.[^.]+$/, "") + "-physiq.json";
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 function ModelDecision({ report }: { report: Report }) {
@@ -66,7 +55,7 @@ export function ResultInspector({ data }: { data: Analysis | null }) {
   const warnings = data ? allWarnings(data.report) : [];
   return <aside className="sci-inspector sci-surface" aria-label="Scientific inspector">
     <div className="sci-inspector-bar"><Icon name="scope" size={16}/><h2>Scientific inspector</h2></div>
-    {data ? <div className="sci-inspector-body"><ModelDecision report={data.report}/><Equation report={data.report}/>
+    {data ? <div className="sci-inspector-body"><ModelDecision report={data.report}/><Equation report={data.report}/><FutureScore report={data.report}/>
       <Calibration report={data.report}/>
       <details className="sci-details"><summary>Diagnostics <span>{warnings.length}</span></summary>
         {warnings.length ? <ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul> : <p>The engine returned no diagnostic warnings.</p>}
@@ -120,7 +109,7 @@ function ScreenIcon() {
 export default function Results({ data, name, synthetic, onSeek, time }: {
   data: Analysis; name: string; synthetic: boolean; onSeek?: (time: number) => void; time?: number;
 }) {
-  const [presenting, setPresenting] = useState(false);
+  const {presenting, setPresenting, save, saving, savedId, sourceName} = useExperiment();
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
   const [localTime, setLocalTime] = useState(data.trajectory[0]?.time_s ?? 0);
@@ -153,8 +142,9 @@ export default function Results({ data, name, synthetic, onSeek, time }: {
   const lens = <ScientificLens rows={data.trajectory} time={activeTime} onSeek={seek} tall={presenting}/>;
   return <section id="results" className="sci-results sci-surface" tabIndex={-1} aria-label="Analysis results">
     <div className="sci-results-heading"><div className="sci-title"><div className="sci-kicker">{source}</div><h2>Experimental report</h2><span>{name}</span></div>
-      <div className="sci-actions"><button type="button" className="sci-button" onClick={event => { event.currentTarget.focus(); setFullscreenError(""); setPresenting(true); }}><ScreenIcon/>Presentation mode</button>
-        <button type="button" className="sci-button" onClick={() => exportAnalysis(data, name, synthetic)}><Icon name="down" size={15}/>Export report</button></div></div>
+      <div className="sci-actions"><button type="button" className="sci-button" disabled={saving || !!savedId} onClick={save}><Icon name="file" size={15}/>{saving ? "Saving…" : savedId ? "Saved locally" : "Save experiment"}</button>
+        <button type="button" className="sci-button" onClick={event => { event.currentTarget.focus(); setFullscreenError(""); setPresenting(true); }}><ScreenIcon/>Presentation mode</button>
+        <button type="button" className="sci-button" onClick={() => exportAnalysis(data, sourceName || name, synthetic)}><Icon name="down" size={15}/>Export report</button></div></div>
     {!presenting && lens}
     <div className="sci-report-data"><FutureScore report={data.report}/><Uncertainty report={data.report}/><Comparison report={data.report}/></div>
     <dialog ref={dialog} className="sci-dialog" aria-label="Presentation mode" onClose={() => setPresenting(false)}>

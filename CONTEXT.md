@@ -375,6 +375,10 @@ The local production build passed TypeScript and five Edge scenarios, including 
 
 On 2026-12-12 Vercel Preview at 2fd08e0 passed the same five browser scenarios in 55.31 s with the live Render API. The online upload, retry, report inspection and download scenario took 42.85 s. The production alias remained at 429de6e pending owner approval.
 
+### Motion workspace · 2026-12-13
+
+The owner authorized seven App Router pages and a subsequent reliability audit. Branch `codex/motion-workspace` preserves the Spatial Laboratory identity and science. [Workspace record and screenshots](docs/MOTION_WORKSPACE.md). Local checks passed 103 Python tests, four simulator tests, TypeScript, production build and eight browser tests. The 201-frame synthetic upload preserved the previous local RMSE of 0.0029594334 rad on 41 held-out observations. Saved reports live in IndexedDB, videos remain transient. No production promotion is authorized.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.

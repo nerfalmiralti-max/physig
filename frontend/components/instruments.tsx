@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
 const paths: Record<string, ReactNode> = {
+  home: <path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>,
+  menu: <path d="M3 6h18M3 12h18M3 18h18"/>,
+  panel: <><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></>,
+  library: <path d="M4 4v16m5-16v16m4-16 6 16"/>,
+  hardware: <><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></>,
   command: <path d="M8 8h8v8H8zm0 0H5a3 3 0 1 1 3-3zm8 0V5a3 3 0 1 1 3 3zm0 8h3a3 3 0 1 1-3 3zm-8 0v3a3 3 0 1 1-3-3z"/>,
   scan: <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M3 12h18"/>,
   equation: <path d="M18 5q-5-4-6 3l-2 9q-1 6-6 2M7 11h10"/>,

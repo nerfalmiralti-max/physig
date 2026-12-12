@@ -11,4 +11,6 @@ The owner authorized the pendulum web application and API alongside v0.2 experim
 | v0.5 · Independent benchmarking, provisional | Freeze a release, publish an evaluation protocol and compare with a reproducible external method and manual video analysis. | Independent reproduction on new sessions, documented compute cost and paired differences with uncertainty. |
 | v0.9–1.0 · Audit and competition release, provisional | Verify student authorship and disclosures, software and science, reproducibility, event requirements, submission documents and live demonstration. | An honestly attributed English PDF, accessible short demonstration and a team that can operate and defend the working system. [Competition rules and dates](docs/COMPETITION_REQUIREMENTS.md) |
 
+The authorized v0.4 work now includes the [multi-page laboratory](docs/MOTION_WORKSPACE.md) and a separate investigation of an external upload failure. Seven routes and local report persistence passed local browser checks. Production replacement requires owner approval.
+
 Real-world validation, student contributions, practical usefulness and competition readiness require their own evidence. Proposed milestones carry no completion dates or award forecasts.

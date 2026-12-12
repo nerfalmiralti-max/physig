@@ -39,7 +39,8 @@ function integrate(initial: State, length: number, seconds: number) {
 }
 
 function point(theta: number, radius = ARM) {
-  return { x: PIVOT_X + radius * Math.sin(theta), y: PIVOT_Y + radius * Math.cos(theta) };
+  // Stabilize SVG projection across server and browser math libraries.
+  return { x: +(PIVOT_X + radius * Math.sin(theta)).toFixed(5), y: +(PIVOT_Y + radius * Math.cos(theta)).toFixed(5) };
 }
 
 function arc(radius: number, start: number, end: number) {
@@ -275,7 +276,7 @@ export default function MotionPlate() {
     const animate = (now: number) => {
       if (now - lastPaint >= 1000 / 32) {
         lastPaint = now;
-        clock.current = Math.min(DURATION, from + (now - startTime) / 1000);
+        clock.current = Math.min(DURATION, from + Math.max(0, now - startTime) / 1000);
         setTime(clock.current);
       }
       if (clock.current < DURATION) frame = requestAnimationFrame(animate);

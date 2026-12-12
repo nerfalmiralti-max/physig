@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "./instruments";
 const stages = [
@@ -14,16 +15,10 @@ export default function Method() {
   const [label,title,description,equation]=stages[step];
   return <>
     <section id="method" className="method section-wrap" aria-labelledby="research-title">
-      <div className="section-intro"><div><span className="kicker"><i/>Research &amp; methodology</span><h2 id="research-title">Inside the method<span>.</span></h2></div></div>
+      <div className="section-intro"><div><span className="kicker"><i/>Research &amp; methodology</span><h2 id="research-title">Inside the method<span>.</span></h2></div><Link className="text-action" href="/research">View validation <Icon name="arrow" size={16}/></Link></div>
       <div className="method-tabs" aria-label="Scientific workflow">{stages.map(([name,,,,icon],i)=><button aria-pressed={step===i} key={name} onClick={()=>setStep(i)}><Icon name={icon}/>{name}<small>{String(i+1).padStart(2,"0")}</small></button>)}</div>
       <div className="method-read" key={step}><div className="method-math" aria-label={label+" notation"}>{equation}</div><article><h3>{title}</h3><p>{description}</p></article></div>
       <details className="evidence"><summary>Validation evidence and limitations</summary><p>On the locked synthetic evaluation, 124 of 180 supported trajectories received a restoring-coefficient interval. Of those intervals, 116 contained the generating value. The software tests check reproducibility and behavior. Accuracy on independently recorded physical experiments remains open.</p></details>
     </section>
-    <section id="documentation" className="documentation section-wrap" aria-labelledby="docs-title"><div><span className="kicker"><i/>Reference</span><h2 id="docs-title">Documentation<span>.</span></h2></div>
-    <div className="doc-list">{[
-      ["Recording protocol","Camera placement, timing and manual reference measurements.","REAL_WORLD_PROTOCOL.md"],
-      ["Pendulum equations","Model assumptions, identifiable parameters and units.","PHYSICS.md"],
-      ["Uncertainty study","Synthetic benchmark design, coverage and known failures.","UNCERTAINTY.md"]
-    ].map(([name,note,path])=><a key={path} href={"https://github.com/nerfalmiralti-max/physig/blob/main/docs/"+path}><Icon name="book"/><div><strong>{name}</strong><small>{note}</small></div><Icon name="external"/></a>)}</div></section>
   </>;
 }
