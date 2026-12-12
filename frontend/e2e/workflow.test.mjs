@@ -19,8 +19,9 @@ before(async () => {
 
 after(async () => { await browser?.close(); });
 
-async function openWorkspace(t, viewport) {
+async function openWorkspace(t, viewport, setup) {
   const page = await browser.newPage({ viewport, acceptDownloads: true });
+  if (setup) await setup(page);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   t.after(async () => {
@@ -38,11 +39,11 @@ async function fitsViewport(page) {
   assert.ok(overflow <= 1, `Horizontal overflow of ${overflow}px`);
 }
 
-async function snapshot(page, name) {
+async function snapshot(page, name, fullPage = true) {
   const directory = process.env.PHYSIQ_TEST_SCREENSHOTS;
   if (!directory) return;
   await mkdir(directory, { recursive: true });
-  await page.screenshot({ path: join(directory, name + '.png'), fullPage: true });
+  await page.screenshot({ path: join(directory, name + '.png'), fullPage });
 }
 
 test('phone viewport fits the upload and pivot workflow', async t => {
@@ -118,9 +119,115 @@ test('uploaded video survives a connection failure and yields an exportable fitt
   const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.deepEqual(exported.report, report);
   assert.deepEqual(exported.trajectory, trajectory);
+  await page.getByRole('button', { name: 'Residual', exact: true }).click();
+  const lens = page.getByRole('slider', {name: 'Inspect signed residuals'});
+  await lens.focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(Number(await lens.getAttribute('aria-valuenow')), 1);
+  assert.equal(await page.locator('.sci-readout dd').first().textContent(), trajectory[1].theta_rad.toFixed(4) + ' rad');
+  await page.waitForFunction(t => Math.abs(document.querySelector('video').currentTime - t) < .002, trajectory[1].time_s);
+  await page.getByLabel('Tracked bob').waitFor();
+  await page.getByRole('button',{name:'Presentation mode'}).click();
+  const presentation = page.getByRole('dialog',{name:'Presentation mode'});
+  await presentation.getByRole('heading',{name:'ambiguous models'}).waitFor();
+  await snapshot(page,'presentation',false);
+  await presentation.getByRole('button',{name:'Close presentation'}).click();
+  await page.getByRole('heading',{name:'Experimental report'}).scrollIntoViewIfNeeded();
   await fitsViewport(page);
   await snapshot(page, 'desktop-report');
   await page.setViewportSize({ width: 390, height: 844 });
   await fitsViewport(page);
   await snapshot(page, 'mobile-report');
+});
+
+test('illustrative motion, keyboard commands, focus mode and mobile overview', async t => {
+  const page = await openWorkspace(t, { width: 1440, height: 920 });
+  await page.getByRole('button',{name:'Reset pendulum'}).click();
+  const clock = page.getByRole('slider',{name:'Illustrative pendulum timeline'});
+  assert.equal(await clock.getAttribute('aria-valuenow'),'0');
+  await page.getByRole('button',{name:'Play pendulum'}).click();
+  await page.waitForFunction(()=>Number(document.querySelector('.mp-chart').getAttribute('aria-valuenow'))>.1);
+  await page.getByRole('button',{name:'Pause pendulum'}).click();
+  await page.getByRole('button',{name:'Length sensitivity'}).click();
+  assert.equal(await clock.getAttribute('aria-valuenow'),'5.6');
+  await page.getByLabel('Initial angle').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await clock.getAttribute('aria-valuenow'),'0');
+  assert.equal(await page.getByLabel('Initial angle').inputValue(),'41');
+  await page.getByRole('heading',{ level:1 }).click();
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await snapshot(page,'overview-desktop',false);
+  await page.keyboard.press('Control+k');
+  const search=page.getByRole('searchbox',{name:'Search commands'});
+  await search.fill('focus mode');
+  await search.press('Enter');
+  await page.getByRole('button',{name:'Exit focus'}).waitFor();
+  assert.equal(await page.locator('#overview').isVisible(),false);
+  await page.getByRole('button',{name:'Exit focus'}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await fitsViewport(page);
+  await snapshot(page,'overview-mobile',false);
+  await page.getByRole('link',{name:'Explore the method'}).click();
+  await page.getByRole('button',{name:/Perception/}).click();
+  await page.getByRole('heading',{name:'Learned bob detection'}).waitFor();
+});
+
+test('WebGL fallback and reduced motion keep the scientific controls usable', async t => {
+  const page = await openWorkspace(t,{width:660,height:840},async p=>{
+    await p.addInitScript(()=>{
+      const original=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        if(type==='webgl2') return null;
+        return original.call(this,type,...args);
+      };
+    });
+  });
+  await page.locator('.dot-field__canvas').waitFor();
+  const backdrop=page.locator('#overview > [aria-hidden=true]');
+  assert.match(await backdrop.evaluate(el=>getComputedStyle(el).backgroundImage),/radial-gradient/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('.dot-field__canvas').waitFor({state:'detached'});
+  await page.getByRole('button',{name:'Play pendulum'}).waitFor();
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  await page.getByRole('button',{name:'Load example'}).click();
+  await page.getByTestId('pivot-surface').waitFor();
+  await fitsViewport(page);
+});
+
+test('visible WebGL field draws, respects its pixel budget and sleeps outside the viewport', async t => {
+  const page=await openWorkspace(t,{width:1280,height:820},async p=>{
+    await p.addInitScript(()=>{
+      if(!window.WebGL2RenderingContext)return;
+      const draw=WebGL2RenderingContext.prototype.drawArraysInstanced;
+      window.fieldDraws=0;
+      WebGL2RenderingContext.prototype.drawArraysInstanced=function(...args){
+        if(this.canvas.classList.contains('dot-field__canvas'))window.fieldDraws++;
+        return draw.apply(this,args);
+      };
+    });
+  });
+  const canvas=page.locator('.dot-field__canvas');
+  await canvas.waitFor();
+  if(!await canvas.evaluate(el=>!!el.getContext('webgl2'))) {
+    t.skip('WebGL2 unavailable in this browser');return;
+  }
+  await page.waitForFunction(()=>window.fieldDraws>=3);
+  const pixels=await canvas.evaluate(el=>el.width*el.height);
+  assert.ok(pixels<=2003000);
+  await page.locator('#documentation').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('.dot-field__canvas').getBoundingClientRect().bottom<0);
+  const counts=await page.evaluate(async()=>{
+    const frames=n=>new Promise(resolve=>{
+      function frame(){if(--n===0)resolve();else requestAnimationFrame(frame);}
+      requestAnimationFrame(frame);
+    });
+    await frames(4);
+    const before=window.fieldDraws;
+    await frames(8);
+    return [before,window.fieldDraws];
+  });
+  assert.equal(counts[0],counts[1]);
+  t.diagnostic(`WebGL buffer ${pixels} pixels; offscreen draw count ${counts[0]} → ${counts[1]}`);
 });

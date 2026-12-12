@@ -3,6 +3,8 @@ export type Frame = {
   theta_rad: number | null;
   simulation_rad: number | null;
   segment: string;
+  x_px?: number | null;
+  y_px?: number | null;
 };
 
 type Interval = [number, number] | null;
@@ -22,9 +24,13 @@ export type Analysis = { report: Report; trajectory: Frame[] };
 export type Pivot = { x: number; y: number };
 export type Dimensions = { width: number; height: number };
 
+export function apiOrigin() {
+  return process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || (["localhost", "127.0.0.1"].includes(location.hostname) ? "http://127.0.0.1:8000" : "");
+}
+
 export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal: AbortSignal,
   progress: (phase: string) => void): Promise<Analysis> {
-  const base = process.env.NEXT_PUBLIC_API_URL || (["localhost", "127.0.0.1"].includes(location.hostname) ? "http://127.0.0.1:8000" : "");
+  const base = apiOrigin();
   if (!base) throw new Error("The analysis service is not connected to this installation.");
   const url = new URL(base.replace(/\/$/, "") + "/analyze");
   url.search = new URLSearchParams({ pivot_x: String(pivot.x / (dimensions.width - 1)),

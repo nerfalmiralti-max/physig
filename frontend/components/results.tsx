@@ -1,93 +1,172 @@
 "use client";
-import { useEffect, useState } from "react";
-import type { Analysis, Frame, Report } from "./analysis-client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Analysis, Report } from "./analysis-client";
 import { Icon } from "./instruments";
+import { human, measured, ScientificLens } from "./scientific-lens";
+import "./results.css";
 
-const models: Record<string, [string, string]> = {
-  linear: ["Small-angle", "θ̈ = −kθ"],
-  ideal: ["Nonlinear ideal", "θ̈ = −k sin θ"],
-  damped: ["Nonlinear damped", "θ̈ = −k sin θ − cθ̇"],
+const models: Record<string, { name: string; equation: string }> = {
+  linear: { name: "Small-angle", equation: "θ̈ = −kθ" },
+  ideal: { name: "Nonlinear ideal", equation: "θ̈ = −k sin θ" },
+  damped: { name: "Nonlinear damped", equation: "θ̈ = −k sin θ − cθ̇" },
 };
-const human = (value: string) => value.replaceAll("_", " ");
-const number = (value: number | null | undefined, digits = 3) =>
-  typeof value === "number" && Number.isFinite(value) ? value.toFixed(digits) : "Unavailable";
 
-function Trajectory({ rows, cursor }: { rows: Frame[]; cursor: number }) {
-  if (!rows.length) return <p>No trajectory was returned.</p>;
-  const values = rows.flatMap(r => [r.theta_rad, r.simulation_rad]).filter((v): v is number => typeof v === "number");
-  if (!values.length) return <p>No usable angles were recovered.</p>;
-  const max = Math.max(.01, ...values.map(Math.abs));
-  const start = rows[0].time_s, end = rows[rows.length - 1].time_s;
-  const x = (t: number) => 57 + 653 * (t - start) / (end - start || 1);
-  const y = (a: number) => 96 - 69 * a / max;
-  const future = rows.find(r => r.segment === "future");
-  let previous = false;
-  const line = rows.map(r => {
-    if (r.simulation_rad == null) { previous = false; return ""; }
-    const cmd = previous ? "L" : "M";
-    previous = true;
-    return `${cmd}${x(r.time_s).toFixed(2)},${y(r.simulation_rad).toFixed(2)}`;
-  }).join(" ");
-  return <div className="chart"><svg viewBox="0 0 748 204" role="img" aria-label="Angle in radians against time in seconds. Points are measurements and the line is the conditional simulation. The shaded region is the held-out future.">
-    {future && <rect x={x(future.time_s)} y="16" width={710 - x(future.time_s)} height="150" fill="#e9ebff"/>}
-    {[-max, 0, max].map(v => <g key={v}><path d={`M57 ${y(v)}h653`} stroke="#cbd2df" strokeDasharray="3 4"/><text x="48" y={y(v)+4} textAnchor="end">{v.toFixed(2)}</text></g>)}
-    {rows.map((r, i) => r.theta_rad == null ? null : <circle key={i} cx={x(r.time_s)} cy={y(r.theta_rad)} r="1.75" fill="#8c501a"/>)}
-    <path d={line} stroke="#254bd5" strokeWidth="1.6" fill="none"/>
-    <line x1={x(rows[cursor].time_s)} x2={x(rows[cursor].time_s)} y1="16" y2="166" stroke="#233650"/>
-    <text x="57" y="190">{number(start, 2)} s</text><text x="710" y="190" textAnchor="end">{number(end, 2)} s</text>
-  </svg><div className="legend"><span><b>●</b> Observed (rad)</span><span><i/> Simulation</span><span><em/> Held-out future</span></div></div>;
+const classes: Record<string, string> = {
+  ambiguous_models: "ambiguous", supported_model: "supported", conditional_fixed_model: "conditional",
+  insufficient_observations: "inconclusive", optimization_failure: "inconclusive", unsupported_dynamics_suspected: "suspect",
+};
+
+function allWarnings(report: Report) {
+  return [...new Set([...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
 }
 
-function IntervalPlot({ report, param, label }: { report: Report; param: "k" | "damping"; label: string }) {
-  const series = [["Single-model HAC", report.uncertainty[param]], ["Admissible model envelope", report.reliability.intervals[param]]] as const;
-  const values = series.flatMap(([,v]) => v ?? []);
-  const min = Math.min(...values), max = Math.max(...values);
-  return <div className="interval"><h4>{label}</h4>{series.map(([name, v]) =>
-    <div className="interval-item" key={name}><div><span>{name}</span><strong>{v ? `${number(v[0])} – ${number(v[1])}` : "Unavailable"}</strong></div>
-      {v && <div className="track"><b style={{left: `${max > min ? (v[0]-min)/(max-min)*98 : 49}%`,width: `${max > min ? (v[1]-v[0])/(max-min)*98 : 0}%`}}/></div>}
-    </div>)}</div>;
+export function exportAnalysis(data: Analysis, name: string, synthetic: boolean) {
+  const json = JSON.stringify({
+    ...data,
+    browser_input: { name, source: synthetic ? "synthetic_example" : "user_upload_unverified" },
+  }, null, 2);
+  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name.replace(/\.[^.]+$/, "") + "-physiq.json";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-function Playback({ rows, cursor, setCursor }: { rows: Frame[]; cursor: number; setCursor: (i: number) => void }) {
-  const [playing, play] = useState(false);
-  useEffect(() => {
-    if (!playing || cursor >= rows.length-1) return;
-    const next = cursor + 1;
-    const timer = setTimeout(() => {setCursor(next); if (next === rows.length-1) play(false);},
-      Math.max(1, (rows[next].time_s - rows[cursor].time_s) * 1000));
-    return () => clearTimeout(timer);
-  }, [cursor, playing, rows, setCursor]);
-  const point = rows[cursor];
-  if (!point || !rows.some(r => r.simulation_rad != null)) return <p>The engine withheld the simulation for this recording.</p>;
-  const angle = point.simulation_rad;
-  return <div className="playback"><svg viewBox="0 0 150 110" role="img" aria-label="Pendulum orientation from the numerical simulation, displayed at arbitrary length">
-    <path d="M75 8v93" stroke="#aec0cc" strokeDasharray="3 4"/>
-    {angle != null && <g transform={`rotate(${-angle*180/Math.PI} 75 10)`}><line x1="75" y1="10" x2="75" y2="87" stroke="#244de2" strokeWidth="2"/><circle cx="75" cy="87" r="7" fill="#c17548"/></g>}
-    <circle cx="75" cy="10" r="3" fill="#30496a"/></svg>
-    <div><button className="secondary" onClick={() => {if (cursor === rows.length-1) setCursor(0); play(!playing);}}><Icon size={14} name={playing?"pause":"play"}/>{playing?"Pause simulation":"Play simulation"}</button>
-      <label className="readout" htmlFor="playhead">{number(point.time_s, 2)} s · {human(point.segment)} · {number(angle)} rad</label>
-      <input id="playhead" aria-label="Simulation time" type="range" min="0" max={rows.length-1} value={cursor} onChange={e => {play(false);setCursor(Number(e.target.value));}}/></div>
+function ModelDecision({ report }: { report: Report }) {
+  const decision = report.scientific_decision;
+  const status = decision.model_status;
+  return <div className={`sci-decision ${classes[status] ?? "conditional"}`}>
+    <span className="sci-minor"><i/>Model decision</span>
+    <h3>{decision.model ? models[decision.model]?.name ?? human(decision.model) : human(status)}</h3>
+    <p>{decision.reason}</p>
   </div>;
 }
 
-export default function Results({ data, name, synthetic }: { data: Analysis; name: string; synthetic: boolean }) {
-  const [cursor, setCursor] = useState(0);
-  const { report, trajectory } = data, decision = report.scientific_decision;
-  const conditional = report.forecast_model && models[report.forecast_model];
-  function exportReport() {
-    const file = new Blob([JSON.stringify({ ...data, browser_input: {name, source: synthetic ? "synthetic_example" : "user_upload_unverified"} }, null, 2)], {type:"application/json"});
-    const url = URL.createObjectURL(file);
-    const a = document.createElement("a"); a.href = url; a.download = name.replace(/\.[^.]+$/, "") + "-physiq.json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+function Equation({ report }: { report: Report }) {
+  const id = report.forecast_model;
+  if (!id) return <p className="sci-note">The engine withheld the forecast for this recording.</p>;
+  return <div className="sci-equation">
+    <div className="sci-minor">Forecast equation</div>
+    <strong>{models[id]?.equation ?? human(id)}</strong>
+    <span>{models[id]?.name ?? human(id)} · conditional fit</span>
+    <dl><div><dt>k</dt><dd>{measured(report.parameters.k, 4, "s⁻²")}</dd></div>
+      {id === "damped" && <div><dt>c</dt><dd>{measured(report.parameters.damping, 4, "s⁻¹")}</dd></div>}</dl>
+  </div>;
+}
+
+function Calibration({ report }: { report: Report }) {
+  const { clock, geometry, physical_interpretation } = report.scientific_decision;
+  return <dl className="sci-calibration">{[["Clock", clock], ["Geometry", geometry], ["Physical interpretation", physical_interpretation]].map(([key, value]) =>
+    <div key={key}><dt>{key}</dt><dd>{human(value)}</dd></div>)}</dl>;
+}
+
+export function ResultInspector({ data }: { data: Analysis | null }) {
+  const warnings = data ? allWarnings(data.report) : [];
+  return <aside className="sci-inspector sci-surface" aria-label="Scientific inspector">
+    <div className="sci-inspector-bar"><Icon name="scope" size={16}/><h2>Scientific inspector</h2></div>
+    {data ? <div className="sci-inspector-body"><ModelDecision report={data.report}/><Equation report={data.report}/>
+      <Calibration report={data.report}/>
+      <details className="sci-details"><summary>Diagnostics <span>{warnings.length}</span></summary>
+        {warnings.length ? <ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul> : <p>The engine returned no diagnostic warnings.</p>}
+      </details>
+    </div> : <div className="sci-inspector-body sci-idle">
+      <div className="sci-minor"><i/>Awaiting analysis</div>
+      <p>Run the recording to compare the three pendulum equations.</p>
+      <div className="sci-library">{Object.entries(models).map(([id, model]) => <div key={id}><span>{model.name}</span><strong>{model.equation}</strong></div>)}</div>
+    </div>}
+  </aside>;
+}
+
+function Uncertainty({ report }: { report: Report }) {
+  return <section className="sci-uncertainty"><h3>Coefficient uncertainty</h3>
+    <p className="sci-note">These ranges depend on the fitted equations, camera geometry and recording clock. The engine issues no trajectory prediction band.</p>
+    <div className="sci-intervals">{(["k", "damping"] as const).map(key => {
+      const ranges = [["Single-model HAC", report.uncertainty[key]], ["Admissible-model envelope", report.reliability.intervals[key]]] as const;
+      const values = ranges.flatMap(([, pair]) => pair ?? []);
+      const min = Math.min(...values), max = Math.max(...values);
+      const offset = (v: number) => min === max ? 50 : (v - min) / (max - min) * 100;
+      return <div key={key}><h4>{key === "k" ? "Restoring coefficient" : "Damping coefficient"} <span>{key === "k" ? "s⁻²" : "s⁻¹"}</span></h4>
+        {ranges.map(([label, pair]) => <div key={label} className="sci-range"><div><span>{label}</span><strong>{pair ? `${measured(pair[0], 4)} – ${measured(pair[1], 4)}` : "Unavailable"}</strong></div>
+          {pair && <div aria-hidden="true" className="sci-track"><i style={{left: `${offset(pair[0])}%`, right: `${100 - offset(pair[1])}%`}}/></div>}</div>)}</div>;
+    })}</div>
+  </section>;
+}
+
+function Comparison({ report }: { report: Report }) {
+  const entries = Object.entries(report.candidates);
+  if (!entries.length) return <p className="sci-note">The engine returned no fitted candidate equations.</p>;
+  const reliability = report.reliability as Report["reliability"] & { admissible_models?: string[] };
+  return <details className="sci-details sci-comparison"><summary>Candidate comparison <span>{entries.length} equations</span></summary>
+    <div className="sci-candidates">{entries.map(([id, fit]) => <div key={id}>
+      <div><h4>{models[id]?.name ?? human(id)}</h4><strong>{models[id]?.equation ?? human(id)}</strong></div>
+      <div><span>Validation RMSE</span><b>{measured(fit.validation_rmse, 4, "rad")}</b></div>
+      <small>{fit.success === false ? "Fit unavailable" : reliability.admissible_models?.includes(id) ? "Admissible" : reliability.admissible_models ? "Outside admissible set" : ""}</small>
+    </div>)}</div>
+  </details>;
+}
+
+function FutureScore({ report }: { report: Report }) {
+  const { future_observed_rmse_rad: error, future_observed_count: count, future_frame_count: total } = report.evaluation;
+  return <div className="sci-score"><div><span className="sci-minor">Held-out RMSE</span><strong>{measured(error, 4, "rad")}</strong></div>
+    <p>{count} of {total} future frames have paired observed and predicted angles.</p></div>;
+}
+
+function ScreenIcon() {
+  return <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5"/><path d="M10 14v3m-3 0h6"/></svg>;
+}
+
+export default function Results({ data, name, synthetic, onSeek, time }: {
+  data: Analysis; name: string; synthetic: boolean; onSeek?: (time: number) => void; time?: number;
+}) {
+  const [presenting, setPresenting] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState("");
+  const [localTime, setLocalTime] = useState(data.trajectory[0]?.time_s ?? 0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const source = synthetic ? "Synthetic example" : "Uploaded recording";
+  const activeTime = time ?? localTime;
+  const seek = onSeek ?? setLocalTime;
+  useEffect(() => {
+    if (presenting && !dialog.current?.open) dialog.current?.showModal();
+    const update = () => setFullscreen(document.fullscreenElement === screen.current && !!screen.current);
+    document.addEventListener("fullscreenchange", update);
+    return () => document.removeEventListener("fullscreenchange", update);
+  }, [presenting]);
+  async function toggleFullscreen() {
+    setFullscreenError("");
+    try {
+      if (document.fullscreenElement === screen.current) await document.exitFullscreen();
+      else await screen.current?.requestFullscreen();
+    } catch {
+      setFullscreenError("This browser could not switch to fullscreen.");
+    }
   }
-  const warnings = [...new Set([...report.warnings,...report.evaluation_warnings,...report.reliability.warnings])];
-  return <section id="results" className="results panel" tabIndex={-1} aria-label="Analysis results">
-    <div className="panel-heading"><div><span className="eyebrow">{synthetic ? "Synthetic example" : "Uploaded recording"}</span><h2>Experimental report</h2></div><button className="secondary" onClick={exportReport}><Icon name="down"/>Export report</button></div>
-    <div className="result-body"><div className="decision"><span className="eyebrow">Equation identification</span><h3>{decision.model ? models[decision.model]?.[0] ?? decision.model : human(decision.model_status)}</h3><p>{decision.reason}</p><p>Physical interpretation · {human(decision.physical_interpretation)}. Clock · {human(decision.clock)}. Geometry · {human(decision.geometry)}.</p></div>
-      {conditional && <div className="parameters"><div><span>Forecast equation · {conditional[0]}</span><strong>{conditional[1]}</strong></div><div><span>Conditional k · s⁻²</span><strong>{number(report.parameters.k)}</strong></div>{report.forecast_model==="damped" && <div><span>Conditional c · s⁻¹</span><strong>{number(report.parameters.damping)}</strong></div>}</div>}
-      <h3>Angular trajectory</h3><Trajectory rows={trajectory} cursor={cursor}/><Playback rows={trajectory} cursor={cursor} setCursor={setCursor}/>
-      <div className="holdout"><b>Future error · {number(report.evaluation.future_observed_rmse_rad, 4)}{report.evaluation.future_observed_rmse_rad != null ? " rad" : ""}</b><span>RMSE against tracked angles across {report.evaluation.future_observed_count} of {report.evaluation.future_frame_count} future frames.</span></div>
-      <h3>Coefficient uncertainty</h3><p>Conditional ranges depend on the camera geometry, timing and admitted equations. The forecast has no prediction band.</p>
-      <div className="interval-grid"><IntervalPlot report={report} param="k" label="Restoring coefficient · s⁻²"/><IntervalPlot report={report} param="damping" label="Damping · s⁻¹"/></div>
-      <details><summary>Candidate equations and diagnostic warnings</summary><ul>{Object.entries(report.candidates).map(([id,c])=><li key={id}>{models[id]?.[0] ?? id} · validation RMSE {number(c.validation_rmse)}{c.validation_rmse != null ? " rad" : ""}</li>)}</ul>{warnings.map(w=><p key={w}>{w}</p>)}</details>
-    </div></section>;
+  async function closePresentation() {
+    if (document.fullscreenElement === screen.current && screen.current) {
+      try { await document.exitFullscreen(); } catch { /* The browser may have exited already. */ }
+    }
+    dialog.current?.close();
+  }
+  const lens = <ScientificLens rows={data.trajectory} time={activeTime} onSeek={seek} tall={presenting}/>;
+  return <section id="results" className="sci-results sci-surface" tabIndex={-1} aria-label="Analysis results">
+    <div className="sci-results-heading"><div className="sci-title"><div className="sci-kicker">{source}</div><h2>Experimental report</h2><span>{name}</span></div>
+      <div className="sci-actions"><button type="button" className="sci-button" onClick={event => { event.currentTarget.focus(); setFullscreenError(""); setPresenting(true); }}><ScreenIcon/>Presentation mode</button>
+        <button type="button" className="sci-button" onClick={() => exportAnalysis(data, name, synthetic)}><Icon name="down" size={15}/>Export report</button></div></div>
+    {!presenting && lens}
+    <div className="sci-report-data"><FutureScore report={data.report}/><Uncertainty report={data.report}/><Comparison report={data.report}/></div>
+    <dialog ref={dialog} className="sci-dialog" aria-label="Presentation mode" onClose={() => setPresenting(false)}>
+      {presenting && <div className="sci-presentation" ref={screen}><div className="sci-presentation-inner">
+        <div className="sci-present-bar"><div><strong>PHYSIQ</strong><span>Presentation mode</span></div><div className="sci-actions">
+          {typeof document !== "undefined" && document.fullscreenEnabled && <button type="button" className="sci-button" onClick={toggleFullscreen}><ScreenIcon/>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>}
+          <button type="button" className="sci-button" onClick={closePresentation}>Close presentation</button></div></div>
+        {fullscreenError && <p role="status" className="sci-note">{fullscreenError}</p>}
+        <div className="sci-present-title"><div className="sci-kicker">{source}</div><h2>{name}</h2></div>
+        <div className="sci-present-grid"><div>{lens}</div><aside><ModelDecision report={data.report}/><Equation report={data.report}/><FutureScore report={data.report}/><Calibration report={data.report}/></aside></div>
+        <Uncertainty report={data.report}/>
+      </div></div>}
+    </dialog>
+  </section>;
 }

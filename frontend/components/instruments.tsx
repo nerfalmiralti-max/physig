@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
 
 const paths: Record<string, ReactNode> = {
+  command: <path d="M8 8h8v8H8zm0 0H5a3 3 0 1 1 3-3zm8 0V5a3 3 0 1 1 3 3zm0 8h3a3 3 0 1 1-3 3zm-8 0v3a3 3 0 1 1-3-3z"/>,
+  scan: <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M3 12h18"/>,
+  equation: <path d="M18 5q-5-4-6 3l-2 9q-1 6-6 2M7 11h10"/>,
+  trend: <path d="M2 20V4m0 16h20M4 15c5 0 5-11 10-8s4 7 8 2"/>,
+  external: <path d="M5 19 19 5M6 5h13v13"/>,
+  focus: <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>,
+  reset: <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>,
   upload: <><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></>,
   wave: <path d="M1 12h4l3-9 5 18 3-13 2 4h5"/>,
   scope: <><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></>,
@@ -16,13 +23,13 @@ export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: num
 }
 
 export function Mark() {
-  return <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#244de2"/><g fill="none" stroke="#fff" strokeWidth="1.9"><ellipse cx="20" cy="20" rx="14" ry="6.6" transform="rotate(-48 20 20)"/><ellipse cx="20" cy="20" rx="14" ry="6.6" transform="rotate(48 20 20)"/></g><circle cx="20" cy="20" r="2.5" fill="white"/></svg>;
+  return <svg className="brand-mark" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 28a14 14 0 1 1 2-11" stroke="#b8a5ff" strokeWidth="3.2" strokeLinecap="round"/><path d="m17 9 10 19 7 6" stroke="#9975ff" strokeWidth="2.6" strokeLinecap="round"/><circle cx="17" cy="9" r="2.4" fill="#f3ecff"/><circle cx="27" cy="28" r="4.4" fill="#b8a5ff"/></svg>;
 }
 
 export function SetupDiagram() {
   return <svg className="setup-diagram" role="img" aria-label="Setup schematic. A pendulum bob swings around a fixed pivot. The angle is measured from downward vertical." viewBox="0 0 640 290">
     <defs>
-      <radialGradient id="bob" cx=".33" cy=".26" r=".85"><stop stopColor="#fff5d8"/><stop offset=".33" stopColor="#e5ad77"/><stop offset=".7" stopColor="#ab5a3d"/><stop offset="1" stopColor="#502f34"/></radialGradient>
+      <radialGradient id="bob" cx=".33" cy=".26" r=".85"><stop stopColor="#f8f1ff"/><stop offset=".33" stopColor="#c4b0f2"/><stop offset=".7" stopColor="#876da8"/><stop offset="1" stopColor="#383142"/></radialGradient>
       <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 7 7-7" stroke="#aabbcf" strokeWidth="1"/></pattern>
     </defs>
     <g fill="none" stroke="#88a4bd" strokeWidth="1.2">
@@ -30,10 +37,10 @@ export function SetupDiagram() {
       <path d="m320 53-143 135m143-135-75 182" strokeDasharray="4 6" opacity=".35"/>
       <circle cx="177" cy="188" r="10" opacity=".5"/><circle cx="245" cy="235" r="10" opacity=".35"/>
       <rect x="296" y="34" width="48" height="8" fill="url(#hatch)" stroke="none"/><path d="M295 43h50" stroke="#d4e5ee" strokeWidth="2"/>
-      <path d="M320 53l130 147" stroke="#e2d3b7" strokeWidth="2.5"/><circle cx="320" cy="52" r="5" fill="#c7dbe6"/>
-      <path d="M320 105q21 0 35-13" stroke="#ffb77d"/><path d="M343 52h48m76 149h43" stroke="#a8bac6"/>
-      <circle cx="450" cy="200" r="16" fill="url(#bob)" stroke="#d3a983"/>
+      <path d="M320 53l130 147" stroke="#dcd3ed" strokeWidth="2.5"/><circle cx="320" cy="52" r="5" fill="#c7dbe6"/>
+      <path d="M320 105q21 0 35-13" stroke="#c0a3f2"/><path d="M343 52h48m76 149h43" stroke="#a8bac6"/>
+      <circle cx="450" cy="200" r="16" fill="url(#bob)" stroke="#a699c6"/>
     </g>
-    <g fill="#cbd6e1" fontFamily="monospace" fontSize="13"><text x="399" y="56">Pivot</text><text x="518" y="205">Bob</text><text x="335" y="124" fill="#ffba85">θ</text><text x="328" y="266">Vertical</text></g>
+    <g fill="#cbd6e1" fontFamily="monospace" fontSize="13"><text x="399" y="56">Pivot</text><text x="518" y="205">Bob</text><text x="335" y="124" fill="#c0a3f2">θ</text><text x="328" y="266">Vertical</text></g>
   </svg>;
 }
