@@ -373,6 +373,8 @@ The owner authorized a frontend redesign on a separate branch, with visual appro
 
 The local production build passed TypeScript and five Edge scenarios, including video-to-JSON equality after a connection failure, mobile calibration, keyboard commands, an unavailable WebGL context, reduced motion and offscreen rendering. The Python suite passed 103 tests. At a 1280 × 820 viewport the WebGL buffer used 878,080 pixels. Offscreen the draw count stayed at 79 over eight display frames. This checks idle behavior on one machine. Desktop, mobile and presentation screenshots are in [the preview record](docs/SPATIAL_PREVIEW.md). Real-camera generalization and physical-device GPU measurements remain open.
 
+On 2026-12-12 Vercel Preview at 2fd08e0 passed the same five browser scenarios in 55.31 s with the live Render API. The online upload, retry, report inspection and download scenario took 42.85 s. The production alias remained at 429de6e pending owner approval.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.
