@@ -1,0 +1,82 @@
+[
+  {
+    "site": "https://physig.vercel.app",
+    "mobile": true,
+    "clip": "mp4-h264-720-30",
+    "slow": false,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "stage": "downloaded",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig.vercel.app",
+    "dimensions": [
+      1280,
+      720,
+      5
+    ],
+    "pivot": [
+      641,
+      97
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 66.68,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 200,
+    "origin": "https://physig.vercel.app",
+    "type": "video/mp4",
+    "allow": "https://physig.vercel.app",
+    "frames": 150,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "worker_elapsed_s": 47.80997605599987,
+      "worker_peak_rss_mib": 170.0859375
+    },
+    "rmse": 0.03038635908270731,
+    "pairs": 30,
+    "cursor": true
+  },
+  {
+    "site": "https://physig.vercel.app",
+    "mobile": true,
+    "clip": "mov-h264-rot90-720-30",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig.vercel.app",
+    "dimensions": [
+      720,
+      1280,
+      5
+    ],
+    "pivot": [
+      362,
+      448
+    ],
+    "display": [
+      137.8125,
+      245
+    ],
+    "seconds": 81.865,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 200,
+    "origin": "https://physig.vercel.app",
+    "type": "video/quicktime",
+    "allow": "https://physig.vercel.app",
+    "frames": 150,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "worker_elapsed_s": 80.64774567801214,
+      "worker_peak_rss_mib": 179.28125
+    },
+    "rmse": 0.030533644060629653,
+    "pairs": 30,
+    "cursor": true
+  }
+]

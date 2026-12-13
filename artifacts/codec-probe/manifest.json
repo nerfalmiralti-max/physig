@@ -1,0 +1,183 @@
+[
+  {
+    "id": "webm-vp8",
+    "path": "frontend/public/sample.webm",
+    "mime": "video/webm",
+    "width": 192,
+    "height": 144,
+    "x": 96,
+    "y": 19,
+    "codec": "vp8",
+    "bytes": 118485,
+    "signature": "1a45dfa39f4286810142f781",
+    "sha256": "92c44ae9a5731ff9d543690504088aa12762f147edf74af56ce8ef5c395c6e2e",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 20.0,
+    "frames": 201,
+    "last_pts_ms": 10000.0,
+    "steps_ms": [
+      50.0
+    ]
+  },
+  {
+    "id": "mp4-h264-720-30",
+    "path": "frontend/test-results/codecs/mp4-h264-720-30.mp4",
+    "mime": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "x": 642.0,
+    "y": 97.0,
+    "codec": "h264",
+    "bytes": 502690,
+    "signature": "000000206674797069736f6d",
+    "sha256": "e52d6f1061f314de1718b859c2a75391cdb5bb1b4620692b5a110f1cda72d51f",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 30.0,
+    "frames": 150,
+    "last_pts_ms": 4966.666666666667,
+    "steps_ms": [
+      33.33333
+    ]
+  },
+  {
+    "id": "mov-h264-rot90-720-30",
+    "path": "frontend/test-results/codecs/mov-h264-rot90-720-30.mov",
+    "mime": "video/quicktime",
+    "width": 720,
+    "height": 1280,
+    "x": 361.3333333333333,
+    "y": 447.0,
+    "codec": "h264",
+    "bytes": 374827,
+    "signature": "000000146674797071742020",
+    "sha256": "723c99704f6c4378d7a2c04dfeb88f52b2650103180555ef406eb906b326ddee",
+    "rotation_opencv_deg": 270.0,
+    "fps_opencv": 30.0,
+    "frames": 150,
+    "last_pts_ms": 4966.666666666667,
+    "steps_ms": [
+      33.33333
+    ]
+  },
+  {
+    "id": "mp4-hevc-720-24",
+    "path": "frontend/test-results/codecs/mp4-hevc-720-24.mp4",
+    "mime": "video/mp4",
+    "width": 1280,
+    "height": 720,
+    "x": 642.0,
+    "y": 97.0,
+    "codec": "hevc",
+    "bytes": 87883,
+    "signature": "0000001c6674797069736f6d",
+    "sha256": "3847d0dbec6be38e8d96530313f4c7d2263382304803892ff4ba9608dd80d447",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 24.0,
+    "frames": 120,
+    "last_pts_ms": 4958.333333333333,
+    "steps_ms": [
+      41.66667
+    ]
+  },
+  {
+    "id": "mp4-h264-vfr",
+    "path": "frontend/test-results/codecs/mp4-h264-vfr.mp4",
+    "mime": "video/mp4",
+    "width": 640,
+    "height": 360,
+    "x": 320.75,
+    "y": 48.25,
+    "codec": "h264",
+    "bytes": 245207,
+    "signature": "000000206674797069736f6d",
+    "sha256": "bda849e2bfbf5fc426b62658f0c182754d9590e95238347a0b28a92aeff17a07",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 15.0,
+    "frames": 120,
+    "last_pts_ms": 7950.0,
+    "steps_ms": [
+      50.0,
+      100.0
+    ]
+  },
+  {
+    "id": "mp4-h264-portrait",
+    "path": "frontend/test-results/codecs/mp4-h264-portrait.mp4",
+    "mime": "video/mp4",
+    "width": 720,
+    "height": 1280,
+    "x": 361.3333333333333,
+    "y": 447.0,
+    "codec": "h264",
+    "bytes": 367196,
+    "signature": "000000206674797069736f6d",
+    "sha256": "8b9b738f5120e6f75e7e0c3a58c114d8bd4420995227cc6b9b31c3291ebed3a4",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 30.0,
+    "frames": 150,
+    "last_pts_ms": 4966.666666666667,
+    "steps_ms": [
+      33.33333
+    ]
+  },
+  {
+    "id": "mp4-h264-portrait-long",
+    "path": "frontend/test-results/codecs/mp4-h264-portrait-long.mp4",
+    "mime": "video/mp4",
+    "width": 720,
+    "height": 1280,
+    "x": 361.3333333333333,
+    "y": 447.0,
+    "codec": "h264",
+    "bytes": 745491,
+    "signature": "000000206674797069736f6d",
+    "sha256": "f06bbe1311de82f7644751eed791653a13e11d9f1ff02be3cc82c123ee98ddb5",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 30.0,
+    "frames": 300,
+    "last_pts_ms": 9966.666666666666,
+    "steps_ms": [
+      33.33333
+    ]
+  },
+  {
+    "id": "mp4-h264-1080-60",
+    "path": "frontend/test-results/codecs/mp4-h264-1080-60.mp4",
+    "mime": "video/mp4",
+    "width": 1920,
+    "height": 1080,
+    "x": 963.25,
+    "y": 145.75,
+    "codec": "h264",
+    "bytes": 927440,
+    "signature": "000000206674797069736f6d",
+    "sha256": "857a3b3173611b5a9e45b11f7c755721f06afdd4ebeecd5e9ee18249a78469ff",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 60.0,
+    "frames": 300,
+    "last_pts_ms": 4983.333333333333,
+    "steps_ms": [
+      16.66667
+    ]
+  },
+  {
+    "id": "mp4-h264-2160-24",
+    "path": "frontend/test-results/codecs/mp4-h264-2160-24.mp4",
+    "mime": "video/mp4",
+    "width": 3840,
+    "height": 2160,
+    "x": 1927.0,
+    "y": 292.0,
+    "codec": "h264",
+    "bytes": 463787,
+    "signature": "000000206674797069736f6d",
+    "sha256": "d4974437d88b069395436ac660720fe1164c362ad620167b0afebc880f79e850",
+    "rotation_opencv_deg": 0.0,
+    "fps_opencv": 24.0,
+    "frames": 24,
+    "last_pts_ms": 958.3333333333333,
+    "steps_ms": [
+      41.66667
+    ]
+  }
+]

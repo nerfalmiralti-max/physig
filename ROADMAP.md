@@ -13,4 +13,6 @@ The owner authorized the pendulum web application and API alongside v0.2 experim
 
 The authorized v0.4 work now includes the [multi-page laboratory](docs/MOTION_WORKSPACE.md) and a separate investigation of an external upload failure. Seven routes and local report persistence passed local browser checks. Production replacement requires owner approval.
 
+The [incident evidence](artifacts/codec-probe/) includes a public 120-second worker timeout on a 10-second portrait clip, short public uploads, clean-browser checks and container results. Before release, retest the revised service on the intended host and collect independent mobile recordings. A 30-second input ceiling is not a runtime guarantee.
+
 Real-world validation, student contributions, practical usefulness and competition readiness require their own evidence. Proposed milestones carry no completion dates or award forecasts.

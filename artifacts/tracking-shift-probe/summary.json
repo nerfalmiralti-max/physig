@@ -1,0 +1,103 @@
+{
+  "scope": "Exploratory synthetic probes. One scene per condition, dependent frames. No real footage.",
+  "protocol": "Both methods share reliability checks. Stable denominators exclude hidden and moved frames.",
+  "scoring": "Angle RMSE uses accepted visible frames. Future truth RMSE includes every forecast timestamp.",
+  "diagnostics": "Miss replay excludes hidden and camera-rejected frames. Only proposal centers within tolerance count.",
+  "dimensions": [
+    224,
+    164
+  ],
+  "frames_per_clip": 101,
+  "fps": 20,
+  "codec": "MJPG",
+  "true_k_s_minus_2": 9,
+  "tolerance_px": 4,
+  "methods": {
+    "learned": {
+      "stable_visible": 1935,
+      "stable_correct": 1567,
+      "partial_visible": 13,
+      "partial_localized": 8,
+      "hidden": 15,
+      "accepted_hidden": 0,
+      "moved": 70,
+      "moved_rejected": 35,
+      "moved_accepted": 35,
+      "decisions": {
+        "ambiguous_models": 13,
+        "insufficient_observations": 4,
+        "unsupported_dynamics_suspected": 2,
+        "supported_model": 1
+      }
+    },
+    "classical": {
+      "stable_visible": 1935,
+      "stable_correct": 876,
+      "partial_visible": 13,
+      "partial_localized": 0,
+      "hidden": 15,
+      "accepted_hidden": 0,
+      "moved": 70,
+      "moved_rejected": 35,
+      "moved_accepted": 35,
+      "decisions": {
+        "ambiguous_models": 9,
+        "insufficient_observations": 9,
+        "unsupported_dynamics_suspected": 2
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+  "source_sha256": {
+    "tracking_shift_probe.py": "0b74ac936ed8c89ca8e0e50f52d4f86db4c82ae170e40e70c107b501f875e542",
+    "vision_v02.py": "70146da900fe0d31cb478b80168e29672434407f479d586ba76994b9fcb7476a",
+    "__init__.py": "bcb0e977fa227e0e93e18ff651751511c5784d68e50b71a2ad9ad20ba5a7186b",
+    "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "analysis.py": "e32de69a036851ea901472e5ede60936e82a638efc8c4ac561219acab7a66455",
+    "benchmark.py": "abde19b0cb6f932c5cf0f91fc527cf5b6d2bb0a4327a018b66393aced8e4f447",
+    "calibration.py": "02b596631f6dc9a045a4e778facbf5cea465e83116d80d84717c60536ccaf9ed",
+    "cli.py": "22a27f056f93ac0c0932e4d979c612b4537cef30cd78da4359a0c765f74065ea",
+    "inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+    "io.py": "e4b635092041e886967b7614d7c947c4a60ee6902875b98f9541e02f13854501",
+    "physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+    "recordings.py": "62406b3241240d60849a828bacb6d002032f654d8c84865297cac88a66e3a4df",
+    "reliability.py": "209e8b42770adaffae5feb011d81fd1804bba2291344b9cea3a88bef9fde5fc4",
+    "reporting.py": "68849700da7e65cec16ab706736d776dd92e569abf09e28733790056259cabec",
+    "scene_quality.py": "739e71aafd39d67fcf1b908c6c3062b0c2f81c59ce81cd869b75a2fdacf78787",
+    "synthetic.py": "d6cf78d39925a839606d7170e9cceea93061d5f7ae87c0fd8190e7362061ad4e",
+    "tracker.py": "cf7760e7c196986da4f9d3c6ec414198c8967434709e2324dead4c241c1c0192",
+    "vision.py": "86867a4dd4482f90a3e09a16fa0963584b3f631109e52554767f1dd42053e934"
+  },
+  "clip_sha256": {
+    "dark_disk": "791a4bbb2596d818e72a2f15457eb12732f9909598aa7a5419253b2c634a07ff",
+    "bright_on_dark": "c80a1d4787601c93afcad1b97fec5bc7a6ffa6e78dd2c96e8005772647cc5780",
+    "weak_contrast": "becb630aa6fb4687061e2b53dd0c7603df102980348db81455d59ba301315f03",
+    "plain_wall": "386bde88749d96b6c3aefc05a42d3adb5f250d217fa7a06e4e2ee13592ee44ad",
+    "clutter": "e04a9247bf39b539f93963d4a2d6ca185f356919403dd81e3d43aab98cb1a6b4",
+    "uneven_light": "34e4fcec20dbf843aa6a008749e3cba5de31dbe25cdbd872eefee74edaddc661",
+    "motion_blur": "b07c2430a9abfa53f2d093a20121e3ddcf54ff0934fbb58a643477e089b86384",
+    "partial": "3052f404a5afeb6395dbebdfd93a21e34d2b70510b323a288d7093f4dec05f09",
+    "hidden": "9cc2cfb2820039a0fe0443585268fc29b2ed9b7482c262bdbed57106d244c65f",
+    "camera_step": "129e0a2de83d90eab2c08935759deabdbdfe981951be40a13c58ca49b23cffd0",
+    "camera_step_plain": "e268d14af7fdc62d191f6c0906d03779c17138edfa669523426b625bee196e9a",
+    "small_angle": "cba648e175b632df9a08e9778384f1ac21e0ef0d7bdd88091e6f99191f6127a1",
+    "large_angle": "a4305b41982fa647d2c5eaa473124c72a16cb7a4e4cafe99fa74f8401f83b662",
+    "tiny_disk": "b6c964408676ac3beb109ef87203b43e814a61b646a9736a324243735b007253",
+    "large_disk": "cd1adefa2b45e23f4fc7f58a6e1616a9a0ebe3e5b7a9154fcf9c5c9b3fc7d675",
+    "solid_hex": "660a57cf8cb80c62498e37d7e25377bb0387191b547b8a152ce00c63313a03c3",
+    "hollow_hex": "58ec3a0ba386d338bf537ae44b2f20e101b483ae492a36c0dd4f3d49e073560f",
+    "metal_nut_proxy": "09b23a6ce59893f6b0b69f8a9464bf45cfd88f224d0d5843269d82d8f6e0cc35",
+    "pivot_offset": "791a4bbb2596d818e72a2f15457eb12732f9909598aa7a5419253b2c634a07ff",
+    "foreshortened": "67e669e1ef4454718bd626c1e5809dc5996b47fdbc1fb0e582774ef53c235284"
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "site": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": true,
+    "clip": "mp4-h264-portrait-long",
+    "slow": false,
+    "errors": [
+      "/analyze HTTP 504",
+      "Failed to load resource: the server responded with a status of 504 ()"
+    ],
+    "stage": "upload",
+    "health": [
+      "https://physiq-api-6eft.onrender.com",
+      200,
+      "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "dimensions": [
+      720,
+      1280,
+      10
+    ],
+    "pivot": [
+      362,
+      446
+    ],
+    "display": [
+      154.734375,
+      275.078125
+    ],
+    "seconds": 121.321,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 504,
+    "origin": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "type": "video/mp4",
+    "allow": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "error": "Analysis exceeded 120 seconds. Trim or downsize the clip."
+  }
+]

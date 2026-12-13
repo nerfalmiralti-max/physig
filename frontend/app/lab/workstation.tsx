@@ -7,6 +7,20 @@ import Results, { ResultInspector } from "../../components/results";
 import { nearest } from "../../components/scientific-lens";
 import "./workspace.css";
 
+function Recovery({message}:{message:string}) {
+  const {file,diagnostics}=useExperiment();
+  const [feedback,setFeedback]=useState("");
+  const details=diagnostics || JSON.stringify({app:"PHYSIQ",stage:"selection or preview",bytes:file?.size??null,
+    mime:file?.type.match(/^video\/[a-z0-9.+-]+$/i)?.[0]??null});
+  return <div className="error" role="alert">{message}
+    <div className="recovery"><button onClick={async ()=>{
+      try {await navigator.clipboard.writeText(details);setFeedback("Copied");}
+      catch {setFeedback("manual");}
+    }}>Copy diagnostics</button><Link href="/docs#troubleshooting">Help</Link></div>
+    {feedback==="manual"?<textarea aria-label="Diagnostic details" readOnly onFocus={e=>e.target.select()} value={details}/>:feedback}
+  </div>;
+}
+
 function RecordingControls() {
   const exp = useExperiment();
   const picker = useRef<HTMLInputElement>(null);
@@ -14,8 +28,14 @@ function RecordingControls() {
   const {file, size, phase, error, coords, pivot, result, loading, synthetic} = exp;
   const locked = Boolean(phase);
   const detached = result && !file;
+  const [elapsed,setElapsed]=useState(0);
+  useEffect(()=>{
+    if(!locked){setElapsed(0);return;}
+    const start=Date.now(), timer=window.setInterval(()=>setElapsed(Math.floor((Date.now()-start)/1000)),1000);
+    return ()=>clearInterval(timer);
+  },[locked]);
   const hint = !file ? "Choose a video or load the example." :
-    !size ? "Waiting for the first video frame." :
+    !size ? error?"Choose a playable video to continue.":"Waiting for the first video frame." :
     coords.some(v=>!v) ? "Select the suspension point in the frame or enter both coordinates." :
     !pivot ? `Use whole pixels. X ranges from 0 to ${size.width-1} and Y from 0 to ${size.height-1}.` :
     `Pivot at (${pivot.x}, ${pivot.y}) px. Ready to analyze.`;
@@ -49,8 +69,11 @@ function RecordingControls() {
         <p id="run-hint">{detached?"Reattach the source video to recalibrate or repeat analysis.":hint}</p>
       </div>
       {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
-      {phase && <div className="job"><span role="status">{phase}</span><button onClick={exp.cancel}>Cancel</button></div>}
-      {error && <div className="error" role="alert">{error}</div>}
+      {file && size && !result && !phase && exp.duration>5 && size.height>=720 &&
+        <p className="budget-note">Long or high-resolution clips can exceed the hosted time limit. For a first test, try a 5-second copy. Keep the original for offline analysis.</p>}
+      {phase && <div className="job"><span role="status">{phase}</span><span>{elapsed} s</span><button onClick={exp.cancel}>Cancel</button></div>}
+      {phase && elapsed>15 && <p className="budget-note">The server may take a minute to start. Processing has a separate 120-second limit.</p>}
+      {error && <Recovery key={error} message={error}/>}
       {result?.report.forecast_model && <Link className="sample-link" href="/simulation?source=fit">Explore fitted model <Icon name="arrow" size={14}/></Link>}
     </div>
   </section>;
@@ -65,6 +88,14 @@ function Viewport() {
   const point = rows[cursor];
   const locked = Boolean(phase);
   const detached = result && !src;
+  useEffect(()=>{
+    if(!src || size)return;
+    const timer=window.setTimeout(()=>{
+      if(video.current && !video.current.error && video.current.readyState<2)
+        setError("The preview did not load. Try a shorter H.264 MP4 clip or a different browser.");
+    },20000);
+    return ()=>window.clearTimeout(timer);
+  },[src,size,setError]);
   useEffect(()=>{
     const v=video.current;
     if(v && !playing && v.readyState>0 && Math.abs(v.currentTime-time)>.0005)v.currentTime=time;
@@ -97,8 +128,11 @@ function Viewport() {
             <video key={src} src={src} ref={video} preload="auto" muted playsInline
               onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}
               onTimeUpdate={e=>{if(!e.currentTarget.paused)setTime(e.currentTarget.currentTime);}}
-              onLoadedMetadata={e=>{
+              onLoadedData={e=>{
                 const v=e.currentTarget;
+                if (v.videoWidth*v.videoHeight>4096*2304 || Math.max(v.videoWidth,v.videoHeight)>8192) {
+                  setSize(null);setError("The image exceeds the decoder limit. Export a smaller copy and select the pivot again.");return;
+                }
                 if (v.videoWidth<2 || v.videoHeight<2 || (Number.isFinite(v.duration) && v.duration>30.001)) {
                   setSize(null);setError("Select a recording up to 30 seconds long with a valid image size.");return;
                 }
@@ -128,7 +162,7 @@ export default function Laboratory() {
   const [hidden,setHidden]=useState(false);
   const [inspector,setInspector]=useState(true);
   const state = exp.phase || (exp.result ? exp.result.report.scientific_decision.model_status.replaceAll("_"," ") :
-    exp.error?"Check recording":!exp.file?"No recording":!exp.size?"Reading video":exp.pivot?"Ready for analysis":"Select pivot");
+    exp.error?exp.diagnostics?"Analysis interrupted":"Check recording":!exp.file?"No recording":!exp.size?"Reading video":exp.pivot?"Ready for analysis":"Select pivot");
   return <section className={["lab-workspace", hidden?"hide-setup":"", inspector?"":"hide-inspector"].join(" ")}>
     <div className="lab-heading"><h1>Pendulum laboratory</h1><span className="lab-status" role="status">{state}</span>
       <div className="lab-tools">

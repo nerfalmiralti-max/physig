@@ -11,7 +11,8 @@ type Interval = [number, number] | null;
 export type Report = {
   scientific_decision: { model: string | null; forecast_available: boolean; model_status: string;
     physical_interpretation: string; reason: string; clock: string; geometry: string };
-  input: { sha256: string; pivot_px: [number,number]; width: number; height: number; method: string };
+  input: { sha256: string; pivot_px: [number,number]; width: number; height: number; method: string;
+    camera_state_counts?: Record<string,number>; warnings?:string[] };
   parameters: { k?: number; damping?: number; theta0?: number; velocity0?: number };
   candidates: Record<string, { success?: boolean; validation_rmse?: number }>;
   forecast_model: string | null;
@@ -24,6 +25,28 @@ export type Report = {
 export type Analysis = { report: Report; trajectory: Frame[] };
 export type Pivot = { x: number; y: number };
 export type Dimensions = { width: number; height: number };
+
+export class ServiceError extends Error {
+  constructor(message: string, readonly stage: string, readonly status = 0, readonly id: string | null = null) {
+    super(message);
+  }
+}
+
+function failure(status: number, detail: unknown) {
+  const advice: Record<number,string> = {
+    403:"This site cannot submit recordings. Open the approved PHYSIQ site or use the offline lab.",
+    408:"Upload timed out. Check your connection or trim a copy of the recording.",
+    413:"The server rejected the file size. Trim a copy to 32 MiB or less.",
+    415:"Unrecognized recording. Export a copy as H.264 MP4 and select the pivot again.",
+    429:"The server is processing another recording. Wait a moment, then run the analysis again.",
+    500:"The scientific worker failed. Retry once or copy the diagnostics for support.",
+    502:"The service is unavailable. Wait for it to start, then retry.",
+    503:"The service is busy or starting. Wait a minute, then retry.",
+    504:"Analysis exceeded the server time limit. Try a shorter copy (about 5 seconds) or use the offline lab for the full clip.",
+  };
+  if (status===422 && typeof detail==="string") return detail;
+  return advice[status] ?? "Analysis failed (HTTP "+status+"). Retry or copy the diagnostics.";
+}
 
 export function apiOrigin() {
   return process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || (["localhost", "127.0.0.1"].includes(location.hostname) ? "http://127.0.0.1:8000" : "");
@@ -46,17 +69,23 @@ export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal
     const cancel = () => request.abort();
     signal.addEventListener("abort", cancel, { once: true });
     request.onloadend = () => signal.removeEventListener("abort", cancel);
-    request.upload.onprogress = e => progress(e.lengthComputable ? `Uploading · ${Math.round(100 * e.loaded / e.total)}%` : "Uploading recording");
-    request.upload.onload = () => progress("Tracking motion and fitting equations");
+    let stage = "upload";
+    request.upload.onprogress = e => progress(e.lengthComputable && e.total ? `Uploading · ${Math.round(100 * e.loaded / e.total)}%` : "Uploading recording");
+    request.upload.onload = () => {stage="response";progress("Upload sent · waiting for analysis");};
     request.onabort = () => reject(new DOMException("Analysis cancelled.", "AbortError"));
-    request.onerror = () => reject(new Error("Could not reach the analysis service. Check the connection and retry."));
-    request.ontimeout = () => reject(new Error("The service took too long. Retry with a shorter recording."));
+    request.onerror = () => reject(new ServiceError("Could not reach the analysis service. Check your connection, wait for the service to start and retry.",stage));
+    request.ontimeout = () => reject(new ServiceError("No response after four minutes. Check the connection and retry with a shorter recording.",stage));
     request.onload = () => {
       const data = request.response;
+      const id = request.getResponseHeader("X-Request-ID");
+      const requestId = id && /^[a-f0-9-]{32,36}$/i.test(id) ? id : null;
       if (request.status !== 200) {
-        reject(new Error(typeof data?.detail === "string" ? data.detail : `Analysis failed (HTTP ${request.status}).`));
-      } else if (!data?.report?.scientific_decision || !Array.isArray(data.trajectory)) {
-        reject(new Error("The service returned an incomplete report. Retry the analysis."));
+        reject(new ServiceError(failure(request.status, data?.detail),stage,request.status,requestId));
+      } else if (!data?.report?.scientific_decision || !data.report.reliability?.intervals ||
+        !data.report.input?.sha256 || !Array.isArray(data.trajectory) || !data.trajectory.length ||
+        data.trajectory.length!==data.report.input.decoded_frame_count ||
+        data.trajectory.some((f:Frame,i:number)=>!Number.isFinite(f?.time_s)||(i>0&&f.time_s<=data.trajectory[i-1].time_s))) {
+        reject(new ServiceError("The service returned an incomplete report. Retry the analysis.","report",200,requestId));
       } else resolve(data);
     };
     request.send(file);

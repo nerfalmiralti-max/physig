@@ -1,4 +1,8 @@
 .lab-workspace{--field-height:clamp(260px,37dvh,420px)}
+.recovery{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.recovery button,.recovery a{color:var(--lavender);text-decoration:underline;padding:9px 0}
+.error textarea{display:block;width:100%;font:12px var(--mono);height:90px;overflow-wrap:anywhere}
+.budget-note{font-size:12px;line-height:1.45;color:#e9c990;margin-top:10px}
 .lab-heading,.lab-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lab-heading{margin-bottom:15px}.lab-heading h1{font-weight:540;letter-spacing:-.05em;font-size:clamp(24px,2.1vw,33px)}.lab-tools{margin-left:auto;gap:6px}
 .lab-status{font:11px var(--mono);color:var(--lavender);text-transform:capitalize}

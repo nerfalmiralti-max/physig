@@ -1,6 +1,6 @@
 # Motion workspace · 2026-12-13
 
-Branch `codex/motion-workspace` extends the Spatial Laboratory. Production approval is separate. The [Preview alias](https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app/) is already on the scientific API allowlist. Access may require Vercel authentication.
+Branch `codex/motion-workspace` extends the Spatial Laboratory. Production approval is separate. The [Preview alias](https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app/) is on the scientific API allowlist. Two independent clean browser contexts reached it without credentials.
 
 ## Screens and architecture
 
@@ -29,6 +29,7 @@ A shared timestamp aligns the video, available tracked samples, conditional simu
 - The 201-frame WebM at pivot (96, 19) retained 41 paired future frames, ambiguous models, k = 11.1567367 s⁻² and RMSE = 0.0029594334 rad locally. This is a software regression check on synthetic input.
 - Run `node --test frontend/app/simulation/dynamics.test.mjs` for four numerical and input checks. Run `python experiments/check_research_plot.py` to compare 124 plotted cases with the locked CSV. See [local setup](WEB_DEPLOYMENT.md). Set PHYSIQ_TEST_SCREENSHOTS before running the browser suite to save captures.
 - Lab-01 assembly and physical trials remain unverified. Panels collapse to enlarge the video. Their widths follow the viewport. No manual splitters or raw-video storage.
+- Vercel built 5bfd667. Seven applicable Edge scenarios passed on the live Preview in 90.99 s with the Render service at 429de6e. The comparison scenario runs only on loopback. The sample returned 201 rows, 41 held-out observations and RMSE 0.0029594266 rad. The worker took 32.66 s and peaked at 165.38 MiB RSS. This acceptance run used Vercel sharing. Separate public access checks and the external incident investigation are documented in the audit.
 
 ## Implementation record
 

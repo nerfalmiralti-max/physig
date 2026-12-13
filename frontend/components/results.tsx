@@ -20,7 +20,7 @@ const classes: Record<string, string> = {
 };
 
 function allWarnings(report: Report) {
-  return [...new Set([...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
+  return [...new Set([...(report.input.warnings??[]), ...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
 }
 
 function ModelDecision({ report }: { report: Report }) {
@@ -30,6 +30,9 @@ function ModelDecision({ report }: { report: Report }) {
     <span className="sci-minor"><i/>Model decision</span>
     <h3>{decision.model ? models[decision.model]?.name ?? human(decision.model) : human(status)}</h3>
     <p>{decision.reason}</p>
+    {status==="insufficient_observations" && <p>Use a clearly visible, contrasting bob and a fixed camera. Inspect missing points and record several uninterrupted swings.</p>}
+    {status==="unsupported_dynamics_suspected" && <p>Check the pivot and camera angle. Avoid interpreting the fit as a physical measurement.</p>}
+    {!!report.input.camera_state_counts?.background_unobservable && <p className="budget-note">Camera stability could not be checked throughout. Use a tripod and a background with fixed details.</p>}
   </div>;
 }
 

@@ -74,6 +74,9 @@ export default function Documentation() {
         <h2>Video requirements</h2>
         <p>The browser workflow accepts a non-empty clip up to <strong>32 MiB, 30 seconds and 3,600 frames</strong>.
           All three limits apply. Try H.264 MP4 or VP8 WebM. Playback and analysis both require a compatible decoder.</p>
+        <p>For an online trial, start with a 5-second copy at 720p and 30 frames per second. Preserve the original timing.
+          The server allows 60 seconds to upload and 120 seconds to compute. A 10-second vertical clip timed out in a controlled test.
+          Use the offline lab for longer trials. Splitting a recording changes the data available for fitting and testing.</p>
         <p>The service processes video at up to 480 pixels wide. Keep the bob distinct at that scale.
           If the browser and service disagree about dimensions, export a copy with rotation applied to the pixels.</p>
       </section>
@@ -129,7 +132,7 @@ export default function Documentation() {
         <h2>Troubleshooting</h2>
         <dl className={s.fixes}>
           <dt>Run analysis is unavailable</dt><dd>Wait for the video to load. Check both pivot coordinates against the decoded frame bounds.</dd>
-          <dt>Analysis is busy or times out</dt><dd>Check the service status, wait for the current job to finish and retry. A shorter clip may help. For local analysis check both processes below.</dd>
+          <dt>Analysis is busy or times out</dt><dd>One recording can run at a time. Wait until the service responds, then run analysis again. If the worker times out, trim a copy or use the offline setup below. Copy diagnostics to share the error stage and request ID when available. The copy excludes the file name and video.</dd>
           <dt>Tracking jumps or disappears</dt><dd>Inspect frames near each gap. Check for moving shadows, blur, an obscured bob, similar objects or a moving camera.</dd>
           <dt>Saved report has no video</dt><dd>Attach the original file for playback. Saved measurements and available simulations remain accessible separately.</dd>
         </dl>

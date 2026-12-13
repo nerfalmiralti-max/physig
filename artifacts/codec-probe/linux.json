@@ -1,0 +1,92 @@
+{
+  "run": "https://github.com/nerfalmiralti-max/physig/actions/runs/49073433842",
+  "source": "f89e9f0",
+  "cpu": 0.15,
+  "memoryMiB": 512,
+  "requests": [
+    {
+      "label": "webm",
+      "status": 200,
+      "seconds": 16.39,
+      "size": 118485,
+      "frames": 201,
+      "decision": "ambiguous_models",
+      "rmse": 0.002959433494915261,
+      "runtime": {
+        "input_and_tracking": 7.095198926999984,
+        "calibration_fit_assessment": 1.9036512859999846
+      },
+      "resources": {
+        "parent_sampled_peak_rss_mib": 37.691,
+        "worker_sampled_peak_rss_mib": 132.43,
+        "combined_sampled_peak_rss_mib": 170.121,
+        "cgroup_sampled_peak_mib": 97.625,
+        "worker_elapsed_s": 16.376278967000005,
+        "worker_peak_rss_mib": 132.30859375
+      }
+    },
+    {
+      "label": "portrait-5",
+      "status": 200,
+      "seconds": 59.09,
+      "size": 367182,
+      "frames": 150,
+      "decision": "ambiguous_models",
+      "rmse": 0.030368972382098985,
+      "runtime": {
+        "input_and_tracking": 50.89989552200001,
+        "calibration_fit_assessment": 0.7984540189999905
+      },
+      "resources": {
+        "parent_sampled_peak_rss_mib": 38.16,
+        "worker_sampled_peak_rss_mib": 166.902,
+        "combined_sampled_peak_rss_mib": 205.062,
+        "cgroup_sampled_peak_mib": 135.359,
+        "worker_elapsed_s": 59.081478868999994,
+        "worker_peak_rss_mib": 166.80078125
+      }
+    },
+    {
+      "label": "portrait-10",
+      "status": 200,
+      "seconds": 108.902,
+      "size": 745477,
+      "frames": 300,
+      "decision": "ambiguous_models",
+      "rmse": 0.030365283713890478,
+      "runtime": {
+        "input_and_tracking": 100.09989116599999,
+        "calibration_fit_assessment": 1.4916183049999745
+      },
+      "resources": {
+        "parent_sampled_peak_rss_mib": 38.172,
+        "worker_sampled_peak_rss_mib": 168.273,
+        "combined_sampled_peak_rss_mib": 206.445,
+        "cgroup_sampled_peak_mib": 136.898,
+        "worker_elapsed_s": 108.88823984300001,
+        "worker_peak_rss_mib": 167.890625
+      }
+    },
+    {
+      "label": "recovery",
+      "status": 200,
+      "seconds": 16.3,
+      "size": 118485,
+      "frames": 201,
+      "decision": "ambiguous_models",
+      "rmse": 0.002959433494915261,
+      "runtime": {
+        "input_and_tracking": 7.099243501999979,
+        "calibration_fit_assessment": 1.993545695000023
+      },
+      "resources": {
+        "parent_sampled_peak_rss_mib": 38.324,
+        "worker_sampled_peak_rss_mib": 131.234,
+        "combined_sampled_peak_rss_mib": 169.559,
+        "cgroup_sampled_peak_mib": 98.023,
+        "worker_elapsed_s": 16.290380491000008,
+        "worker_peak_rss_mib": 131.10546875
+      }
+    }
+  ]
+}

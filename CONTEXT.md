@@ -379,6 +379,14 @@ On 2026-12-12 Vercel Preview at 2fd08e0 passed the same five browser scenarios i
 
 The owner authorized seven App Router pages and a subsequent reliability audit. Branch `codex/motion-workspace` preserves the Spatial Laboratory identity and science. [Workspace record and screenshots](docs/MOTION_WORKSPACE.md). Local checks passed 103 Python tests, four simulator tests, TypeScript, production build and eight browser tests. The 201-frame synthetic upload preserved the previous local RMSE of 0.0029594334 rad on 41 held-out observations. Saved reports live in IndexedDB, videos remain transient. No production promotion is authorized.
 
+### External incident audit · 2026-12-13
+
+Preview 5bfd667 passed seven hosted browser checks, with comparison restricted to loopback. Production and the Render Docker service both remain at 429de6e. Vercel uses frontend, Next.js and the Render URL in Preview and Production. A fresh browser could open both sites without a Vercel account. [Public HTTP evidence](artifacts/codec-probe/public.json).
+
+Controlled synthetic portrait 720 × 1280, 30 FPS, 10 s gave HTTP 504 at 121.321 s on Render. The complainant's specific failure is unresolved. Five-second landscape MP4 and rotated MOV reached export on Production. No independent camera recording was supplied. Render showed 0.15 CPU and 512 MB. Hosted RSS of the full service is unavailable on this plan. No paid changes or production redeploy.
+
+The isolated backend at f89e9f0 added request IDs, failure-stage logs, worker cancellation and RSS sampling. API-only runs omit unused PNG rendering. Scientific output and trajectory equality and offline PNG generation are tested. All 108 Python tests passed. [Linux Docker run](https://github.com/nerfalmiralti-max/physig/actions/runs/49073433842) at 0.15 CPU and 512 MiB returned all 300 frames in 108.902 s for the controlled 10-second portrait equivalent. Hosted verification of the new worker requires a separate rollout. [Nine loopback browser uploads](artifacts/codec-probe/local.json) reached export. The single-second 4K recording had insufficient evidence. [Exploratory tracking probe](artifacts/tracking-shift-probe/summary.json) has 20 synthetic scenes and no weight updates. Avoid claims of reliable tracking on actual nuts or moving cameras.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.

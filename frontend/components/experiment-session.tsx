@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { analyze, type Analysis, type Dimensions, type Pivot } from "./analysis-client";
+import { analyze, ServiceError, type Analysis, type Dimensions, type Pivot } from "./analysis-client";
 import type { SavedExperiment } from "./experiment-store";
 
 const SESSION = "physiq.open-report";
@@ -27,6 +27,7 @@ function useSession() {
   const [result, setResult] = useState<Analysis | null>(null);
   const [time, setTime] = useState(0);
   const [error, setError] = useState("");
+  const [diagnostics, setDiagnostics] = useState("");
   const [phase, setPhase] = useState("");
   const [notice, setNotice] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
@@ -81,12 +82,14 @@ function useSession() {
     setPresenting(false);
     setNotice("");
     setError("");
+    setDiagnostics("");
     persistSelection(null);
   }
 
   function newRecording() {
     if (controller.current) return;
     pendingSample.current?.abort();
+    pendingSample.current=null;
     discardReport();
     setFile(null); setSrc(""); setName(""); setSourceName(""); setSynthetic(false);
     setLoading(false); setSize(null); setCoords(["",""]); setDuration(0); setTime(0);
@@ -94,6 +97,8 @@ function useSession() {
 
   function accept(recording: File, example = false) {
     if (controller.current) return;
+    // Never leave an old video armed after a failed replacement.
+    newRecording();
     if (!recording.size || recording.size > LIMIT) {
       setError("Choose a non-empty recording of up to 32 MiB. Trim a copy of the original clip and retry.");
       return;
@@ -102,7 +107,6 @@ function useSession() {
       setError("Choose a video. For best compatibility try H.264 MP4 or VP8 WebM.");
       return;
     }
-    newRecording();
     setFile(recording); setName(recording.name); setSourceName(recording.name); setSynthetic(example);
   }
 
@@ -113,14 +117,16 @@ function useSession() {
     pendingSample.current = request;
     revision.current++;
     setLoading(true); setError("");
+    const timeout = window.setTimeout(()=>request.abort(),30000);
     try {
       const response = await fetch("/sample.webm", { signal: request.signal });
       if (!response.ok) throw new Error();
       const bytes = await response.blob();
       if (!request.signal.aborted) accept(new File([bytes],"sample.webm",{type:"video/webm"}),true);
     } catch {
-      if (!request.signal.aborted) setError("Could not load the example. Retry or choose a local recording.");
+      if (request===pendingSample.current && !controller.current) setError("Could not load the example. Retry or choose a local recording.");
     } finally {
+      window.clearTimeout(timeout);
       if (pendingSample.current === request) { pendingSample.current = null; setLoading(false); }
     }
   }
@@ -145,7 +151,13 @@ function useSession() {
       }
     } catch (e) {
       if (request.signal.aborted) setNotice("Analysis cancelled. Your recording and pivot are still available.");
-      else setError(e instanceof Error ? e.message : "Analysis failed. Retry the recording.");
+      else {
+        const info=e instanceof ServiceError ? e : null;
+        setDiagnostics(JSON.stringify({app:"PHYSIQ",at:new Date().toISOString(),stage:info?.stage??"submit",
+          status:info?.status||null,requestId:info?.id??null,bytes:file.size,width:size.width,height:size.height,
+          durationSeconds:duration||null}));
+        setError(e instanceof Error ? e.message : "Analysis failed. Retry the recording.");
+      }
     } finally {
       controller.current = null;
       setPhase("");
@@ -205,7 +217,7 @@ function useSession() {
   }
 
   return { file, name, sourceName, src, synthetic, size, setSize, duration, setDuration, coords, pivot,
-    result, time, setTime, phase, error, setError, notice, setNotice, savedId, saving, loading,
+    result, time, setTime, phase, error, setError, diagnostics, notice, setNotice, savedId, saving, loading,
     presenting, setPresenting, focus, setFocus, newRecording, accept, loadExample, calibrate,
     run, cancel: () => controller.current?.abort(), save, reopen, reconnect, syncLibraryName, forgetLibraryId };
 }

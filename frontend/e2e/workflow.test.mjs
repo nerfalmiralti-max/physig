@@ -67,6 +67,29 @@ test('phone viewport fits the upload and pivot workflow', async t => {
   await fitsViewport(page);
 });
 
+test('invalid replacement cannot submit the preceding recording and diagnostics exclude file names', async t=>{
+  const page=await openWorkspace(t,{width:360,height:800});
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  const file=page.locator('input[type=file]');
+  const run=page.getByRole('button',{name:'Run analysis'});
+  await file.setInputFiles(sample);
+  await page.getByLabel('Pivot x (px)').fill('96');
+  await page.getByLabel('Pivot y (px)').fill('19');
+  assert.ok(await run.isEnabled());
+  await file.setInputFiles({name:'private-name.mov',mimeType:'video/quicktime',buffer:Buffer.alloc(0)});
+  await page.getByRole('alert').filter({hasText:/non-empty recording/}).waitFor();
+  assert.ok(await run.isDisabled());
+  await file.setInputFiles({name:'private-name.mov',mimeType:'video/quicktime',buffer:Buffer.from('broken')});
+  await page.getByRole('alert').filter({hasText:/preview/}).waitFor();
+  await page.getByRole('button',{name:'Copy diagnostics'}).click();
+  assert.doesNotMatch(await page.getByRole('alert').filter({hasText:/preview/}).innerText(),/private-name/);
+  assert.ok(await run.isDisabled());
+  await file.setInputFiles(sample);
+  await page.getByLabel('Pivot x (px)').fill('96');
+  await page.getByLabel('Pivot y (px)').fill('19');
+  assert.ok(await run.isEnabled());
+});
+
 test('uploaded video survives a connection failure and yields an exportable fitted simulation', { timeout: 180_000 }, async t => {
   const page = await openWorkspace(t, { width: 1280, height: 900 });
   await page.getByRole('link',{name:'Launch laboratory'}).click();

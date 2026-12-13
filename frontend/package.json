@@ -10,7 +10,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node --test e2e/workflow.test.mjs"
+    "test:e2e": "node --test e2e/workflow.test.mjs",
+    "test:recovery": "node --test e2e/recovery.test.mjs",
+    "test:simulation": "node --test app/simulation/dynamics.test.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

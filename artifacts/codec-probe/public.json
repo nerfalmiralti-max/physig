@@ -1,0 +1,142 @@
+[
+  {
+    "site": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": false,
+    "clip": "sample",
+    "slow": false,
+    "errors": [
+      "net::ERR_ABORTED"
+    ],
+    "stage": "calibrated",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "health": [
+      "https://physiq-api-6eft.onrender.com",
+      200,
+      "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "dimensions": [
+      192,
+      144,
+      10.05
+    ],
+    "pivot": [
+      96,
+      19
+    ],
+    "display": [
+      444,
+      333
+    ]
+  },
+  {
+    "site": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": true,
+    "clip": "sample",
+    "slow": false,
+    "errors": [],
+    "stage": "calibrated",
+    "health": [
+      "https://physiq-api-6eft.onrender.com",
+      200,
+      "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "dimensions": [
+      192,
+      144,
+      10.05
+    ],
+    "pivot": [
+      96,
+      19
+    ],
+    "display": [
+      359,
+      269.25
+    ]
+  },
+  {
+    "site": "https://physig.vercel.app",
+    "mobile": false,
+    "clip": "sample",
+    "slow": false,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "stage": "downloaded",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig.vercel.app",
+    "dimensions": [
+      192,
+      144,
+      10.05
+    ],
+    "pivot": [
+      96,
+      19
+    ],
+    "display": [
+      491.75,
+      368.8125
+    ],
+    "seconds": 33.399,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 200,
+    "origin": "https://physig.vercel.app",
+    "type": "video/webm",
+    "allow": "https://physig.vercel.app",
+    "frames": 201,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "worker_elapsed_s": 32.60295868400135,
+      "worker_peak_rss_mib": 161.5078125
+    },
+    "rmse": 0.0029594266260342733,
+    "pairs": 41,
+    "cursor": true
+  },
+  {
+    "site": "https://physig.vercel.app",
+    "mobile": true,
+    "clip": "sample",
+    "slow": true,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig.vercel.app",
+    "dimensions": [
+      192,
+      144,
+      10.05
+    ],
+    "pivot": [
+      96,
+      19
+    ],
+    "display": [
+      326.65625,
+      244.984375
+    ],
+    "seconds": 33.954,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 200,
+    "origin": "https://physig.vercel.app",
+    "type": "video/webm",
+    "allow": "https://physig.vercel.app",
+    "frames": 201,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "worker_elapsed_s": 31.493701786006568,
+      "worker_peak_rss_mib": 161.23828125
+    },
+    "rmse": 0.0029594266260342733,
+    "pairs": 41,
+    "cursor": true
+  }
+]
