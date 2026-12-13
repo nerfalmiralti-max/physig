@@ -1,0 +1,41 @@
+{
+  "scope": "Synthetic development detector only. No decoder, camera monitor, fitting or network.",
+  "frames": 101,
+  "width": 480,
+  "height": 853,
+  "detector": "nut-v1",
+  "threads": 1,
+  "runs": [
+    {
+      "wall_s": 6.797822300344706,
+      "cpu_s": 3.3125,
+      "accepted": 101,
+      "within_4px": 98
+    },
+    {
+      "wall_s": 6.552860099938698,
+      "cpu_s": 3.796875,
+      "accepted": 101,
+      "within_4px": 98
+    },
+    {
+      "wall_s": 9.18693969969172,
+      "cpu_s": 5.5,
+      "accepted": 101,
+      "within_4px": 98
+    }
+  ],
+  "median_ms_per_frame": 67.30517129054164,
+  "model_sha256": "6ce8a4097e278f6a62d5787ce3f900730d47dbdbd11056ae90b7cbe19c48fa36",
+  "source_sha256": "9dccfc18f13aaee2dc7bda3d14cb33492d771d0663aa0e067973c998e848baa1",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

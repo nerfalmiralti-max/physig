@@ -1,0 +1,324 @@
+{
+  "scope": "Synthetic repeated frames. No camera recordings. Accepted visible frames for angle RMSE.",
+  "split": "development",
+  "protocol": {
+    "version": "nut-v1",
+    "source_sha256": {
+      "nut_probe.py": "aad6dafba9ab2773e7a555ced09a9dc95c223e98f6ea4ac8122435d9dd9cd4a9",
+      "nut_train.py": "78d16b998ed329052a85a1dd595deb133c2190cb05484a7bf2f4b8bb1cbba723",
+      "tracking_shift_probe.py": "0b74ac936ed8c89ca8e0e50f52d4f86db4c82ae170e40e70c107b501f875e542",
+      "vision_v02.py": "70146da900fe0d31cb478b80168e29672434407f479d586ba76994b9fcb7476a",
+      "tracker.py": "cf7760e7c196986da4f9d3c6ec414198c8967434709e2324dead4c241c1c0192",
+      "vision.py": "2ba362624429c74d6e1c9c6e3b285297f66ec51f0841539c0c39d3066a7e047b",
+      "scene_quality.py": "497d3b9bd292163c58b0e261d273a160897177750e2b9d9f4db688f832f780a7",
+      "nut.py": "ebe102cc55f841791b26ada2d0f84cf9f75019c64c3430daa774f419d377b961",
+      "bob_svm.json": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "nut_v1.json": "6ce8a4097e278f6a62d5787ce3f900730d47dbdbd11056ae90b7cbe19c48fa36"
+    },
+    "methods": [
+      "learned",
+      "nut",
+      "classical"
+    ],
+    "profiles": [
+      "rotating",
+      "dark_tilt",
+      "blur",
+      "small",
+      "weak",
+      "occlusion",
+      "distractor"
+    ],
+    "seeds": {
+      "development": 402400,
+      "locked": 908500
+    },
+    "tolerance_px": 4
+  },
+  "freeze_sha256": null,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "clip_sha256": {
+    "metal_nut_proxy": "09b23a6ce59893f6b0b69f8a9464bf45cfd88f224d0d5843269d82d8f6e0cc35",
+    "hollow_hex": "58ec3a0ba386d338bf537ae44b2f20e101b483ae492a36c0dd4f3d49e073560f",
+    "rotating": "8b165b6357ed393c9a27328e71a5fda3b62faf3dcd3b75f1fc16b9a0c708f150",
+    "dark_tilt": "ff92414bf6f9245d71b61eee8677bc1ec28db64cc935e90d8fe06cc752433847",
+    "blur": "246d24f2b8ada888e1957ab27ff163193f2da5cf7418044e1ceb58fb6cdb58d1",
+    "small": "f050783508904f218309fcdf4db0b27f79628d34009727cfadaf60ac2525115b",
+    "weak": "0fa88e87df7a50c9cd7e5d63e822ec7e73a0b814870ecc1721713c45372a16d7",
+    "occlusion": "5847f70f7d85e813ec663e209e8a30f5c4077cf48542f68bbb0525200233f1ea",
+    "distractor": "84f3047da05a02d8f45121a50033bc3ea1f6e226caf06aa1c1aee5efa9ff2d92"
+  },
+  "statuses": {
+    "metal_nut_proxy": {
+      "learned": {
+        "ambiguous": 1,
+        "ok": 35,
+        "unconfirmed_motion": 55,
+        "radial_outlier": 10
+      },
+      "nut": {
+        "ok": 101
+      },
+      "classical": {
+        "ok": 96,
+        "missing": 5
+      }
+    },
+    "hollow_hex": {
+      "learned": {
+        "ok": 50,
+        "unconfirmed_motion": 43,
+        "appearance_mismatch": 3,
+        "ambiguous": 1,
+        "radial_outlier": 4
+      },
+      "nut": {
+        "ok": 101
+      },
+      "classical": {
+        "ok": 84,
+        "radial_outlier": 17
+      }
+    },
+    "rotating": {
+      "learned": {
+        "ambiguous": 1,
+        "unconfirmed_motion": 45,
+        "ok": 5,
+        "appearance_mismatch": 30
+      },
+      "nut": {
+        "ok": 81
+      },
+      "classical": {
+        "missing": 77,
+        "ok": 4
+      }
+    },
+    "dark_tilt": {
+      "learned": {
+        "ambiguous": 1,
+        "ok": 42,
+        "appearance_mismatch": 3,
+        "unconfirmed_motion": 34,
+        "radial_outlier": 1
+      },
+      "nut": {
+        "ok": 74,
+        "unreliable": 7
+      },
+      "classical": {
+        "ok": 25,
+        "missing": 49,
+        "radial_outlier": 7
+      }
+    },
+    "blur": {
+      "learned": {
+        "ok": 57,
+        "angular_outlier": 1,
+        "appearance_mismatch": 11,
+        "unconfirmed_motion": 12
+      },
+      "nut": {
+        "ok": 67,
+        "unreliable": 14
+      },
+      "classical": {
+        "ok": 40,
+        "missing": 28,
+        "radial_outlier": 13
+      }
+    },
+    "small": {
+      "learned": {
+        "ambiguous": 1,
+        "unconfirmed_motion": 51,
+        "ok": 29
+      },
+      "nut": {
+        "unreliable": 6,
+        "ok": 75
+      },
+      "classical": {
+        "ok": 76,
+        "missing": 5
+      }
+    },
+    "weak": {
+      "learned": {
+        "ambiguous": 1,
+        "unconfirmed_motion": 74,
+        "ok": 5,
+        "radial_outlier": 1
+      },
+      "nut": {
+        "unreliable": 81
+      },
+      "classical": {
+        "ok": 71,
+        "radial_outlier": 5,
+        "missing": 5
+      }
+    },
+    "occlusion": {
+      "learned": {
+        "ambiguous": 40,
+        "unconfirmed_motion": 33,
+        "ok": 4,
+        "unreliable": 3,
+        "appearance_mismatch": 1
+      },
+      "nut": {
+        "ok": 65,
+        "unreliable": 16
+      },
+      "classical": {
+        "ok": 3,
+        "missing": 63,
+        "radial_outlier": 15
+      }
+    },
+    "distractor": {
+      "learned": {
+        "ok": 3,
+        "unconfirmed_motion": 23,
+        "radial_outlier": 55
+      },
+      "nut": {
+        "ok": 4,
+        "angular_outlier": 2,
+        "unconfirmed_motion": 6,
+        "radial_outlier": 69
+      },
+      "classical": {
+        "missing": 81
+      }
+    }
+  },
+  "original_misses": {
+    "metal_nut_proxy": {
+      "misses_replayed": 95,
+      "truth_patch_positive": 12,
+      "positive_but_missed": 86,
+      "downstream_ambiguous": 1,
+      "downstream_ok": 28,
+      "no_near_positive": 9,
+      "downstream_unconfirmed_motion": 48,
+      "downstream_radial_outlier": 9
+    },
+    "hollow_hex": {
+      "misses_replayed": 51,
+      "truth_patch_positive": 23,
+      "positive_but_missed": 51,
+      "downstream_unconfirmed_motion": 43,
+      "downstream_appearance_mismatch": 3,
+      "downstream_ambiguous": 1,
+      "downstream_radial_outlier": 4
+    }
+  },
+  "methods": {
+    "learned": {
+      "frames": 769,
+      "visible": 760,
+      "hidden": 9,
+      "accepted": 230,
+      "accepted_visible": 228,
+      "accepted_hidden": 2,
+      "correct_within_tolerance": 98,
+      "false_positive": 132,
+      "false_negative": 662,
+      "localization_precision": 0.4260869565217391,
+      "localization_recall": 0.12894736842105264,
+      "incorrect_or_missing_visible_fraction": 0.8710526315789474,
+      "accepted_frame_coverage": 0.29908972691807545,
+      "visible_coverage": 0.3,
+      "stable_visible": 760,
+      "stable_correct": 98,
+      "stable_visible_recall": 0.12894736842105264,
+      "partial_visible": 5,
+      "partial_localized": 0,
+      "hidden_false_detection_fraction": 0.2222222222222222,
+      "moved": 0,
+      "moved_rejected": 0,
+      "camera_motion_rejection": null,
+      "incorrectly_camera_rejected": 0,
+      "accepted_position_mean_px": 8.108388209162849,
+      "accepted_position_p50_px": 7.3877274533913635,
+      "accepted_position_p90_px": 9.39524765558389,
+      "accepted_position_p95_px": 9.56932913173326,
+      "accepted_position_p99_px": 82.64653663456961
+    },
+    "nut": {
+      "frames": 769,
+      "visible": 760,
+      "hidden": 9,
+      "accepted": 568,
+      "accepted_visible": 568,
+      "accepted_hidden": 0,
+      "correct_within_tolerance": 564,
+      "false_positive": 4,
+      "false_negative": 196,
+      "localization_precision": 0.9929577464788732,
+      "localization_recall": 0.7421052631578947,
+      "incorrect_or_missing_visible_fraction": 0.2578947368421053,
+      "accepted_frame_coverage": 0.7386215864759428,
+      "visible_coverage": 0.7473684210526316,
+      "stable_visible": 760,
+      "stable_correct": 564,
+      "stable_visible_recall": 0.7421052631578947,
+      "partial_visible": 5,
+      "partial_localized": 0,
+      "hidden_false_detection_fraction": 0.0,
+      "moved": 0,
+      "moved_rejected": 0,
+      "camera_motion_rejection": null,
+      "incorrectly_camera_rejected": 0,
+      "accepted_position_mean_px": 1.280071432170433,
+      "accepted_position_p50_px": 0.7113894201158473,
+      "accepted_position_p90_px": 1.5482166327719675,
+      "accepted_position_p95_px": 1.738194544570167,
+      "accepted_position_p99_px": 2.9826604325495083
+    },
+    "classical": {
+      "frames": 769,
+      "visible": 760,
+      "hidden": 9,
+      "accepted": 399,
+      "accepted_visible": 399,
+      "accepted_hidden": 0,
+      "correct_within_tolerance": 0,
+      "false_positive": 399,
+      "false_negative": 760,
+      "localization_precision": 0.0,
+      "localization_recall": 0.0,
+      "incorrect_or_missing_visible_fraction": 1.0,
+      "accepted_frame_coverage": 0.5188556566970091,
+      "visible_coverage": 0.525,
+      "stable_visible": 760,
+      "stable_correct": 0,
+      "stable_visible_recall": 0.0,
+      "partial_visible": 5,
+      "partial_localized": 0,
+      "hidden_false_detection_fraction": 0.0,
+      "moved": 0,
+      "moved_rejected": 0,
+      "camera_motion_rejection": null,
+      "incorrectly_camera_rejected": 0,
+      "accepted_position_mean_px": 68.00297532113593,
+      "accepted_position_p50_px": 72.36816374641678,
+      "accepted_position_p90_px": 107.24788307023599,
+      "accepted_position_p95_px": 112.42519113264399,
+      "accepted_position_p99_px": 114.14537833879102
+    }
+  }
+}

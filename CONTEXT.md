@@ -397,6 +397,10 @@ Local build and typecheck passed with 10 workflow tests and four numerical simul
 
 The current verified Preview is `08c2c01` on the existing [public laboratory alias](https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app/lab). Nine applicable hosted scenarios passed in 64.62 s including exact WebM export and reopen. A separate [mobile-emulated MP4](artifacts/codec-probe/preview-mobile.json) reached HTTP 200 in 82.309 s and a verified JSON download with no console error. The ambiguous decision and 0.03055281 rad RMSE matched the earlier run. Final regression checks passed 108 Python tests in 42.65 s, the 124-case research plot check and five consecutive offline exports of the same report. The public API still runs 429de6e. No production release or scientific milestone advancement.
 
+### Scientific engine upgrade · 2026-12-13
+
+The authorized follow-up freezes cosmetic work. At caa567f the baseline passed 108 Python, 10 browser, one recovery and four simulator checks. A new isolated Render Free service, manual deploys only, reproduced HTTP 504 on the same 745491-byte portrait input after 121.258 s. The live API also timed out. The 5 s staging upload took 82.725 s. [Initial measurements](artifacts/engine-v3/stage-before.jsonl). The new hybrid search uses measured patches at every timestamp, periodic global checks and immediate retry after a weak or missing candidate. The separate optional nut classifier is synthetic only. Compare the [model evidence](docs/NUT_TRACKING.md) with physical trials before deployment. Production remains unchanged.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.

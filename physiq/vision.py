@@ -140,8 +140,8 @@ def track_video(path: str | Path, pivot: tuple[float, float], *, method: str = "
     if path.stat().st_size > MAX_FILE_BYTES:
         raise ValueError("Input exceeds the local file size limit of 256 MiB. Export a shorter clip "
                          "or reduce the encoded bitrate while preserving timestamps.")
-    if method not in {"learned", "classical"}:
-        raise ValueError("method must be 'learned' or 'classical'.")
+    if method not in {"learned", "classical", "nut"}:
+        raise ValueError("method must be 'learned', 'nut' or 'classical'.")
     if max_width is not None and (isinstance(max_width, bool) or not isinstance(max_width, int)
                                   or max_width < 16):
         raise ValueError("max_width must be an integer of at least 16 processing pixels.")
@@ -149,7 +149,16 @@ def track_video(path: str | Path, pivot: tuple[float, float], *, method: str = "
     if tracking_options and not reliability:
         raise ValueError("Enable reliability before supplying v0.2 tracking options.")
     options = (tracking_options or TrackingOptions()) if reliability else None
-    detector = BobDetector(options=options) if method == "learned" else ClassicalDetector()
+    model_path = None
+    if method == "nut":
+        from .nut import NUT_MODEL_PATH, NutDetector
+        detector = NutDetector(options=options)
+        model_path = NUT_MODEL_PATH
+    elif method == "learned":
+        detector = BobDetector(options=options)
+        model_path = MODEL_PATH
+    else:
+        detector = ClassicalDetector()
     camera = CameraMonitor() if reliability else None
     camera_states: Counter[str] = Counter()
     consecutive = 0
@@ -200,9 +209,9 @@ def track_video(path: str | Path, pivot: tuple[float, float], *, method: str = "
                 camera_states[camera_state] += 1
             if camera and options.quality_filter and camera_state == "camera_motion":
                 result = Detection(None, None, 0., "camera_motion")
-                if isinstance(detector, BobDetector):
+                if model_path:
                     detector.previous = None
-            elif options and isinstance(detector, BobDetector):
+            elif options and model_path:
                 result = detector.detect(scaled, scaled_pivot, time_s)
             else:
                 result = detector.detect(scaled, scaled_pivot)
@@ -216,7 +225,7 @@ def track_video(path: str | Path, pivot: tuple[float, float], *, method: str = "
                            camera_displacement_px=None if displacement is None else displacement/sx,
                            background_support_points=support, consecutive_accepted_frames=consecutive,
                            svm_margin=(result.quality/(1-result.quality)
-                                       if method == "learned" and result.status == "ok" else None),
+                                       if model_path and result.status == "ok" else None),
                            observation_state=("accepted" if row["status"] == "ok" else
                                               "missing_or_occluded" if result.status in
                                               {"missing", "unconfirmed_motion", "unreliable"} else row["status"]))
@@ -254,8 +263,10 @@ def track_video(path: str | Path, pivot: tuple[float, float], *, method: str = "
                 time_source_counts=dict(time_counts), status_counts=dict(status_counts),
                 pivot_px=[float(v) for v in pivot], meters_per_pixel=meters_per_pixel,
                 smoothing_window=smoothing, warnings=warnings, observed_radius=radius_summary,
-                model_sha256=hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
-                if method == "learned" else None)
+                model_sha256=hashlib.sha256(model_path.read_bytes()).hexdigest() if model_path else None)
+    if method == "learned" and options and options.hybrid_search:
+        meta["search"] = dict(mode="hybrid-v1", global_frames=detector.full_searches,
+                              local_attempts=detector.local_searches, recoveries=detector.recoveries)
     if camera:
         meta.update(observation_reliability_version="v0.2", camera_state_counts=dict(camera_states),
                     localization_uncertainty="No calibrated per-observation pixel uncertainty available.")

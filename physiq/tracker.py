@@ -134,11 +134,11 @@ def train_model(output: Path, seed: int = 47011, count: int = 4800) -> None:
     output.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def _candidates(frame: np.ndarray, pivot: tuple[float, float]) -> np.ndarray:
+def _candidates(frame: np.ndarray, pivot: tuple[float, float], radii=RADII) -> np.ndarray:
     """Difference-of-Gaussians extrema propose locations; the SVM decides bob likeness."""
     h, w = frame.shape[:2]
     result = []
-    for radius in RADII:
+    for radius in radii:
         ratio = 4/radius
         sw, sh = round(w*ratio), round(h*ratio)
         if min(sw, sh) < 16:
@@ -252,18 +252,63 @@ class BobDetector:
         self.velocity: np.ndarray | None = None
         self.last_time: float | None = None
         self.contrasts: deque[np.ndarray] = deque(maxlen=9)
+        self.radius = None
+        self.local_searches = self.full_searches = self.recoveries = 0
+
+    def _local(self, frame, pivot, time_s):
+        """Search around an image-space prediction. Every proposed patch is scored on the full image."""
+        dt = time_s - self.last_time
+        cx, cy = np.asarray(self.previous) + self.velocity * dt
+        radius = self.radius
+        half = max(48, int(4 * radius))
+        h, w = frame.shape[:2]
+        x0, x1 = max(0, round(cx)-half), min(w, round(cx)+half)
+        y0, y1 = max(0, round(cy)-half), min(h, round(cy)+half)
+        if x1-x0 < half or y1-y0 < half:
+            return None
+        scales = tuple(r for r in RADII if .61 * radius <= r <= 1.56 * radius)
+        proposals = _candidates(frame[y0:y1, x0:x1], (pivot[0]-x0, pivot[1]-y0), scales)
+        if not len(proposals):
+            return None
+        proposals[:, 0] += x0
+        proposals[:, 1] += y0
+        # Reject peaks near the crop boundary where truncated support can shift a maximum.
+        inner = np.maximum(abs(proposals[:, 0]-cx), abs(proposals[:, 1]-cy)) < half*.55
+        if not inner.any():
+            return None
+        return self._select(frame, proposals[inner], time_s, local=True)
+
+    def _score(self, features):
+        return features @ self.weights + self.bias
 
     def detect(self, frame: np.ndarray, pivot: tuple[float, float], time_s: float | None = None) -> Detection:
         self.scene.begin(frame)
+        if (self.options and self.options.hybrid_search and self.options.temporal_ranking
+                and frame.shape[0] * frame.shape[1] >= 100_000
+                and self.scene.frames > 3 and self.scene.frames % 24 != 0
+                and self.previous is not None and self.velocity is not None
+                and time_s is not None and 0 < time_s-self.last_time <= .10):
+            self.local_searches += 1
+            previous = self.previous
+            local = self._local(frame, pivot, time_s)
+            if local is not None and local.status == "ok":
+                return local
+            # Recheck the very same frame with the original global detector and history.
+            self.previous = previous
+            self.recoveries += 1
+        self.full_searches += 1
         proposals = _candidates(frame, pivot)
         if self.options and self.scene.frames > 1:
             extra = motion_proposals(frame, self.scene.first, pivot)
             proposals = np.vstack((proposals.reshape(-1, 3), extra))
+        return self._select(frame, proposals, time_s, local=False)
+
+    def _select(self, frame, proposals, time_s, *, local):
         if not len(proposals):
             self.previous = None
             return Detection(None, None, 0., "missing")
         patches = _patches(frame, proposals)
-        margins = _patch_features(patches) @ self.weights + self.bias
+        margins = self._score(_patch_features(patches))
         allowed = margins > 0
         contrast = None
         if self.options and self.options.quality_filter:
@@ -308,7 +353,10 @@ class BobDetector:
         if rank[idx] - rival < .25:
             self.previous = None
             return Detection(None, None, 0., "ambiguous")
+        if local and margins[idx] < .25:
+            return None
         pos = _refine(frame, proposals[idx])
+        self.radius = float(proposals[idx, 2])
         if contrast is not None and self.scene.frames > 3:
             self.contrasts.append(contrast[idx])
         if self.options:

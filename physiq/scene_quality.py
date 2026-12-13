@@ -13,6 +13,7 @@ class TrackingOptions:
     temporal_ranking: bool = True
     background_rejection: bool = True
     quality_filter: bool = True
+    hybrid_search: bool = False
 
 
 class CameraMonitor:
@@ -23,6 +24,9 @@ class CameraMonitor:
         self.corners = None
 
     def observe(self, frame: np.ndarray) -> tuple[str, float | None, int]:
+        # The reference corner set is fixed. New images cannot add missing reference points.
+        if self.reference is not None and (self.corners is None or len(self.corners) < 8):
+            return "background_unobservable", None, 0
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         h, w = gray.shape
         scale = min(1., 288 / max(w, h))
@@ -33,8 +37,6 @@ class CameraMonitor:
             self.reference = gray
             self.corners = cv2.goodFeaturesToTrack(gray, 80, .035, 6, blockSize=5)
             return "reference_frame", None, 0
-        if self.corners is None or len(self.corners) < 8:
-            return "background_unobservable", None, 0
         options = dict(winSize=(15, 15), maxLevel=2)
         forward, good, _ = cv2.calcOpticalFlowPyrLK(self.reference, gray, self.corners, None, **options)
         backward, back_good, _ = cv2.calcOpticalFlowPyrLK(gray, self.reference, forward, None, **options)

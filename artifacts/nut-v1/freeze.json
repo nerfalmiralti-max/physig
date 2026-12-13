@@ -1,0 +1,34 @@
+{
+  "version": "nut-v1",
+  "source_sha256": {
+    "nut_probe.py": "aad6dafba9ab2773e7a555ced09a9dc95c223e98f6ea4ac8122435d9dd9cd4a9",
+    "nut_train.py": "78d16b998ed329052a85a1dd595deb133c2190cb05484a7bf2f4b8bb1cbba723",
+    "tracking_shift_probe.py": "0b74ac936ed8c89ca8e0e50f52d4f86db4c82ae170e40e70c107b501f875e542",
+    "vision_v02.py": "70146da900fe0d31cb478b80168e29672434407f479d586ba76994b9fcb7476a",
+    "tracker.py": "cf7760e7c196986da4f9d3c6ec414198c8967434709e2324dead4c241c1c0192",
+    "vision.py": "2ba362624429c74d6e1c9c6e3b285297f66ec51f0841539c0c39d3066a7e047b",
+    "scene_quality.py": "497d3b9bd292163c58b0e261d273a160897177750e2b9d9f4db688f832f780a7",
+    "nut.py": "ebe102cc55f841791b26ada2d0f84cf9f75019c64c3430daa774f419d377b961",
+    "bob_svm.json": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+    "nut_v1.json": "6ce8a4097e278f6a62d5787ce3f900730d47dbdbd11056ae90b7cbe19c48fa36"
+  },
+  "methods": [
+    "learned",
+    "nut",
+    "classical"
+  ],
+  "profiles": [
+    "rotating",
+    "dark_tilt",
+    "blur",
+    "small",
+    "weak",
+    "occlusion",
+    "distractor"
+  ],
+  "seeds": {
+    "development": 402400,
+    "locked": 908500
+  },
+  "tolerance_px": 4
+}

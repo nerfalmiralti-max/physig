@@ -32,7 +32,7 @@ def parser() -> argparse.ArgumentParser:
     trial.add_argument("--annotations", type=Path, help="Independent frame labels, scored after fitting")
     for cmd in (track, trial):
         cmd.add_argument("--pivot", type=float, nargs=2, metavar=("X", "Y"), help="Override decoded pixel pivot")
-        cmd.add_argument("--method", choices=("learned", "classical"), default="learned")
+        cmd.add_argument("--method", choices=("learned", "nut", "classical"), default="learned")
         cmd.add_argument("--max-width", type=int)
         cmd.add_argument("--meters-per-pixel", type=float)
         cmd.add_argument("--smoothing", type=int, default=1)

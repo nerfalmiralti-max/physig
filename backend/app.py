@@ -2,17 +2,20 @@
 
 import asyncio
 import csv
+import hashlib
 import json
 import logging
 import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import time
 from uuid import uuid4
 
+from .measurements import HEADER, parse_measurements
 from .resources import sample
 
 from starlette.applications import Starlette
@@ -25,7 +28,9 @@ from starlette.routing import Route
 MAX_BYTES = 32 * 1024**2
 UPLOAD_SECONDS = 60
 PROCESS_SECONDS = 120
+WORKER_RSS_MIB = 384
 ROOT = Path(__file__).resolve().parents[1]
+MODELS = {"learned": "bob_svm.json", "nut": "nut_v1.json"}
 ORIGINS = [url.strip() for url in os.getenv(
     "PHYSIQ_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",") if url.strip()]
@@ -33,9 +38,31 @@ slot = asyncio.Lock()
 log = logging.getLogger("uvicorn.error.physiq")
 
 
+def revision() -> str | None:
+    for key in ("RENDER_GIT_COMMIT", "PHYSIQ_REVISION"):
+        value = os.getenv(key, "")
+        if re.fullmatch(r"[a-fA-F0-9]{7,12}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64}", value):
+            return value.lower()
+    return None
+
+
+def model_hash(method: str) -> str | None:
+    # Keep the HTTP process independent of native vision and numerical imports.
+    try:
+        return hashlib.sha256((ROOT / "physiq/models" / MODELS[method]).read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def search_mode() -> str:
+    return "hybrid" if os.getenv("PHYSIQ_SEARCH", "hybrid") == "hybrid" else "global"
+
+
 def coordinates(request):
     params = request.query_params
     try:
+        if any(len(params.getlist(k)) > 1 for k in ("pivot_x", "pivot_y", "expected_width", "expected_height")):
+            raise ValueError
         point = [float(params[k]) for k in ("pivot_x", "pivot_y")]
         if not all(0 <= value <= 1 for value in point):
             raise ValueError
@@ -87,7 +114,13 @@ def typed_cell(value):
 
 async def run_science(video, coordinates, request, trace):
     started = time.perf_counter()
-    env = {**os.environ, "MPLBACKEND": "Agg", "OPENBLAS_NUM_THREADS": "1",
+    trace["worker_stage"] = "startup"
+    inherited = {name: os.environ[name] for name in
+                 ("PATH", "SYSTEMROOT", "WINDIR", "LANG", "LD_LIBRARY_PATH") if name in os.environ}
+    env = {**inherited, "MPLBACKEND": "Agg", "OPENBLAS_NUM_THREADS": "1",
+           "PHYSIQ_SEARCH": search_mode(), "PHYSIQ_METHOD": trace["method"],
+           "TMPDIR": str(video.parent), "TEMP": str(video.parent), "TMP": str(video.parent),
+           "PYTHONDONTWRITEBYTECODE": "1",
            "OPENCV_FFMPEG_CAPTURE_OPTIONS": "protocol_whitelist;file|format_whitelist;mov,avi,matroska,webm",
            "OPENCV_FFMPEG_THREADS": "1"}
     python = sys.executable
@@ -107,6 +140,8 @@ async def run_science(video, coordinates, request, trace):
                 if await request.is_disconnected():
                     raise HTTPException(400, "Connection interrupted. Reconnect and retry.")
                 sample(peaks, result.pid)
+                if peaks.get("worker_sampled_peak_rss_mib", 0) > WORKER_RSS_MIB:
+                    raise HTTPException(503, "Analysis exceeded the memory budget. Reduce the video resolution.")
                 await asyncio.sleep(.1)
     except TimeoutError:
         raise HTTPException(504, "Analysis exceeded 120 seconds. Trim or downsize the clip.") from None
@@ -122,7 +157,10 @@ async def run_science(video, coordinates, request, trace):
         if info.is_file():
             try:
                 details = json.loads(info.read_text(encoding="utf-8"))
-                trace.update({k: details.get(k) for k in ("width", "height", "fps", "rotation")})
+                fields = ("width", "height", "fps", "rotation", "worker_stage", "stage_wall_s",
+                          "stage_cpu_s", "model_sha256", "decoded_frame_count", "tracking_coverage",
+                          "timing_source", "time_source_counts")
+                trace.update({key: details[key] for key in fields if key in details})
             except (OSError, ValueError):
                 pass
     if result.returncode:
@@ -139,6 +177,8 @@ def read_result(folder, trace, peaks):
     memory = folder / "worker-peak-kib"
     report["service_measurements"] = {
         **peaks, "worker_elapsed_s": trace["worker_elapsed_s"],
+        **{k: trace[k] for k in ("backend_revision", "model_sha256", "stage_wall_s", "stage_cpu_s",
+                                 "tracking_coverage", "worker_exit", "bytes_received", "upload_s") if k in trace},
         "worker_peak_rss_mib": int(memory.read_text(encoding="ascii")) / 1024 if memory.exists() else None,
     }
     with (folder / "trajectory.csv").open(encoding="utf-8", newline="") as stream:
@@ -151,14 +191,15 @@ def read_result(folder, trace, peaks):
 
 async def analyze(request: Request):
     started = time.perf_counter()
-    trace = dict(request_id=uuid4().hex, stage="validation", bytes_received=0, outcome="interrupted")
+    trace = dict(request_id=uuid4().hex, stage="validation", bytes_received=0, outcome="interrupted",
+                 backend_revision=revision())
     try:
         response = await process(request, trace)
         trace["outcome"] = "report"
     except HTTPException as exc:
         trace["outcome"] = {400:"interrupted", 403:"origin", 408:"upload_timeout", 413:"too_large",
                             415:"invalid_video", 422:"invalid_input", 429:"busy",
-                            504:"worker_timeout"}.get(exc.status_code, "worker_error")
+                            503:"memory_limit", 504:"worker_timeout"}.get(exc.status_code, "worker_error")
         response = await error_response(request, exc)
     except Exception as exc:
         trace.update(outcome="internal_error", failure_type=type(exc).__name__)
@@ -176,6 +217,15 @@ async def process(request, trace):
     if request.headers.get("origin") is not None and request.headers["origin"] not in ORIGINS:
         raise HTTPException(403, "This website is not configured to submit recordings.")
     point = coordinates(request)
+    method = request.query_params.get("method", "learned")
+    if method not in MODELS or len(request.query_params.getlist("method")) > 1:
+        raise HTTPException(422, "Use a single tracking method, learned or nut.")
+    calibration_headers = request.headers.getlist(HEADER)
+    try:
+        measurements = parse_measurements(calibration_headers)
+    except (ValueError, RecursionError, OverflowError):
+        raise HTTPException(422, "Invalid X-Physiq-Calibration. Check measurement fields, units and bounds.") from None
+    trace.update(method=method, model_sha256=model_hash(method))
     media = request.headers.get("content-type", "").split(";")[0].lower()
     if not media.startswith("video/") and media != "application/octet-stream":
         raise HTTPException(415, "Send the video as the request body.")
@@ -191,11 +241,15 @@ async def process(request, trace):
         with tempfile.TemporaryDirectory(prefix="physiq-") as tmp:
             try:
                 trace["stage"] = "upload"
+                start = time.perf_counter()
                 video = await store_video(request, Path(tmp), trace)
+                trace["upload_s"] = time.perf_counter() - start
             except TimeoutError:
                 raise HTTPException(408, "Upload timed out. Try a shorter clip.") from None
             except ClientDisconnect:
                 raise HTTPException(400, "The video upload was interrupted.") from None
+            if measurements:
+                (video.parent / "measurements.json").write_text(calibration_headers[0], encoding="ascii")
             trace["stage"] = "worker"
             log.info("%s", json.dumps({"request_id":trace["request_id"], "stage":"worker",
                                       "bytes_received":trace["bytes_received"]}))
@@ -204,7 +258,10 @@ async def process(request, trace):
 
 
 async def health(request):
-    return JSONResponse({"status": "ok", "max_upload_bytes": MAX_BYTES})
+    return JSONResponse({"status": "ok", "max_upload_bytes": MAX_BYTES, "busy": slot.locked(),
+                         "backend_revision": revision(), "search": search_mode(),
+                         "model_sha256": {method: model_hash(method) for method in MODELS}},
+                        headers={"Cache-Control": "no-store"})
 
 
 async def error_response(request, exc):
@@ -213,5 +270,5 @@ async def error_response(request, exc):
 
 app = CORSMiddleware(Starlette(routes=[Route("/health", health), Route("/analyze", analyze, methods=["POST"])],
                                 exception_handlers={HTTPException: error_response}),
-                     allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                     allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type", HEADER],
                      expose_headers=["X-Request-ID", "Retry-After"])

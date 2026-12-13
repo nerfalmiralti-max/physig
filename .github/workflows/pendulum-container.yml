@@ -6,6 +6,8 @@ on:
       - 'backend/**'
       - 'physiq/**'
       - 'experiments/service_probe.py'
+      - 'experiments/engine_probe.py'
+      - 'experiments/profile_engine.py'
       - '.github/workflows/pendulum-container.yml'
 
 permissions:
@@ -15,28 +17,29 @@ jobs:
   smoke:
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Build the unprivileged API container
         run: docker build -t physiq-check -f backend/Dockerfile .
-      - name: Prepare controlled portrait clips
-        run: |
-          if ! command -v ffmpeg; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          mkdir -p frontend/test-results/codecs
-          for seconds in 5 10; do
-            ffmpeg -loglevel error -i frontend/public/sample.webm -t "$seconds" -an -vf "fps=30,scale=704:528,pad=720:1280:8:376,setsar=1" -c:v libx264 -threads 2 -preset ultrafast -pix_fmt yuv420p -crf 20 "frontend/test-results/codecs/p$seconds.mp4"
-          done
       - name: Check real HTTP responses under a 512 MiB and 0.15 CPU budget
         run: |
-          docker run --name lab -d --cpus 0.15 --memory 512m --memory-swap 512m -p 127.0.0.1:8000:8000 physiq-check
+          docker run --name lab -d --cpus 0.15 --memory 512m --memory-swap 512m --pids-limit 128 --cap-drop=ALL --security-opt=no-new-privileges -e PHYSIQ_REVISION="$GITHUB_SHA" -p 127.0.0.1:8000:8000 physiq-check
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
+          mkdir -p frontend/test-results/codecs
+          cp artifacts/engine-v3/clips/p{5,10}.mp4 frontend/test-results/codecs/
           python3 experiments/service_probe.py --container
+          python3 experiments/engine_probe.py 10 20 30
+      - name: Instrument identical bytes under the same limits
+        if: always()
+        run: |
+          for mode in global hybrid; do
+            args=()
+            if [ "$mode" = hybrid ]; then args+=(--hybrid); fi
+            docker run --rm --cpus 0.15 --memory 512m --memory-swap 512m --network none --cap-drop=ALL -v "$PWD/experiments:/app/experiments:ro" -v "$PWD/artifacts/engine-v3/clips:/app/artifacts/engine-v3/clips:ro" physiq-check python -m experiments.profile_engine "${args[@]}"
+          done
       - name: Report worker and container outcomes
         if: always()
         run: docker logs lab
