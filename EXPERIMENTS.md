@@ -1,5 +1,7 @@
 # PHYSIQ v0.1 experiments
 
+For the subsequent pendulum studies, see the [paired search comparison](docs/ENGINE_UPGRADE.md), [nut-v1 experiment](docs/NUT_TRACKING.md), [abstention protocol](docs/ABSTENTION_PROTOCOL.md) and [2026-12-14 report](artifacts/engine-v3/REPORT_RU.md). The historical results below retain their original versions.
+
 All data on this page are synthetic. No independent smartphone recording was supplied. The [evaluation configuration](configs/evaluation.json) fixes the seeds, cases, comparator and engineering targets. The evaluation videos and trajectory labels are inaccessible to the fitting routines. A tracking unit test and a development clip use separate seeds from the benchmark.
 
 ## Design fixed before the benchmark

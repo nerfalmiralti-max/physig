@@ -1,0 +1,143 @@
+{
+  "hybrid": false,
+  "sha256": "f06bbe1311de82f7644751eed791653a13e11d9f1ff02be3cc82c123ee98ddb5",
+  "frames": 300,
+  "search": null,
+  "decision": "ambiguous_models",
+  "rmse": 0.030470425922229722,
+  "final_rss_mib": 108.78,
+  "wall": 21.776836099976208,
+  "cpu": 9.578125,
+  "stages": {
+    "scientific_imports": {
+      "calls": 1,
+      "wall": 1.866239,
+      "cpu": 0.34375
+    },
+    "open_container": {
+      "calls": 2,
+      "wall": 0.052709,
+      "cpu": 0.0
+    },
+    "probe": {
+      "calls": 1,
+      "wall": 0.049409,
+      "cpu": 0.0
+    },
+    "svm_load": {
+      "calls": 1,
+      "wall": 0.000556,
+      "cpu": 0.0
+    },
+    "decode": {
+      "calls": 301,
+      "wall": 0.618939,
+      "cpu": 0.25
+    },
+    "all_resizes": {
+      "calls": 2998,
+      "wall": 5.430814,
+      "cpu": 2.21875
+    },
+    "color": {
+      "calls": 300,
+      "wall": 0.042694,
+      "cpu": 0.0
+    },
+    "camera": {
+      "calls": 300,
+      "wall": 0.42083,
+      "cpu": 0.046875
+    },
+    "gaussian": {
+      "calls": 3600,
+      "wall": 6.300704,
+      "cpu": 3.40625
+    },
+    "pyramid_dog": {
+      "calls": 300,
+      "wall": 13.991927,
+      "cpu": 7.21875
+    },
+    "features": {
+      "calls": 300,
+      "wall": 0.505273,
+      "cpu": 0.21875
+    },
+    "refine": {
+      "calls": 300,
+      "wall": 0.126123,
+      "cpu": 0.046875
+    },
+    "detect": {
+      "calls": 300,
+      "wall": 16.567704,
+      "cpu": 8.375
+    },
+    "angular_history": {
+      "calls": 300,
+      "wall": 0.017309,
+      "cpu": 0.0
+    },
+    "motion_proposals": {
+      "calls": 299,
+      "wall": 1.461186,
+      "cpu": 0.765625
+    },
+    "motion_check": {
+      "calls": 299,
+      "wall": 0.223119,
+      "cpu": 0.0625
+    },
+    "track": {
+      "calls": 1,
+      "wall": 19.308594,
+      "cpu": 9.078125
+    },
+    "fit_intervals": {
+      "calls": 3,
+      "wall": 0.001253,
+      "cpu": 0.0
+    },
+    "fit": {
+      "calls": 1,
+      "wall": 0.192499,
+      "cpu": 0.046875
+    },
+    "jackknife": {
+      "calls": 2,
+      "wall": 0.075732,
+      "cpu": 0.015625
+    },
+    "adequacy": {
+      "calls": 1,
+      "wall": 0.081422,
+      "cpu": 0.015625
+    },
+    "analysis": {
+      "calls": 1,
+      "wall": 0.276325,
+      "cpu": 0.0625
+    },
+    "write_csv": {
+      "calls": 1,
+      "wall": 0.011563,
+      "cpu": 0.0
+    },
+    "write_json": {
+      "calls": 1,
+      "wall": 0.007643,
+      "cpu": 0.0
+    },
+    "json_response": {
+      "calls": 1,
+      "wall": 0.000232,
+      "cpu": 0.0
+    },
+    "report_and_temporary_directory": {
+      "calls": 1,
+      "wall": 0.142528,
+      "cpu": 0.03125
+    }
+  }
+}

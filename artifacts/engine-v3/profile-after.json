@@ -1,0 +1,163 @@
+{
+  "hybrid": true,
+  "sha256": "f06bbe1311de82f7644751eed791653a13e11d9f1ff02be3cc82c123ee98ddb5",
+  "frames": 300,
+  "search": {
+    "mode": "hybrid-v1",
+    "global_frames": 15,
+    "local_attempts": 285,
+    "recoveries": 0
+  },
+  "decision": "ambiguous_models",
+  "rmse": 0.03047049947186041,
+  "final_rss_mib": 108.8,
+  "wall": 6.652105599991046,
+  "cpu": 2.390625,
+  "stages": {
+    "empty_python_wall_only": {
+      "calls": 1,
+      "wall": 0.186406,
+      "cpu": 0.0
+    },
+    "scientific_imports": {
+      "calls": 1,
+      "wall": 1.660539,
+      "cpu": 0.359375
+    },
+    "open_container": {
+      "calls": 2,
+      "wall": 0.038735,
+      "cpu": 0.0
+    },
+    "probe": {
+      "calls": 1,
+      "wall": 0.038143,
+      "cpu": 0.0
+    },
+    "svm_load": {
+      "calls": 1,
+      "wall": 0.000419,
+      "cpu": 0.0
+    },
+    "decode": {
+      "calls": 301,
+      "wall": 0.608198,
+      "cpu": 0.40625
+    },
+    "all_resizes": {
+      "calls": 1564,
+      "wall": 1.862171,
+      "cpu": 0.640625
+    },
+    "color": {
+      "calls": 300,
+      "wall": 0.038477,
+      "cpu": 0.015625
+    },
+    "camera": {
+      "calls": 300,
+      "wall": 0.403494,
+      "cpu": 0.15625
+    },
+    "gaussian": {
+      "calls": 1872,
+      "wall": 0.356519,
+      "cpu": 0.28125
+    },
+    "pyramid_dog": {
+      "calls": 300,
+      "wall": 0.929883,
+      "cpu": 0.59375
+    },
+    "features": {
+      "calls": 300,
+      "wall": 0.209371,
+      "cpu": 0.015625
+    },
+    "svm_score": {
+      "calls": 300,
+      "wall": 0.004969,
+      "cpu": 0.0
+    },
+    "refine": {
+      "calls": 300,
+      "wall": 0.120734,
+      "cpu": 0.03125
+    },
+    "detect": {
+      "calls": 300,
+      "wall": 1.640088,
+      "cpu": 0.71875
+    },
+    "angular_history": {
+      "calls": 300,
+      "wall": 0.015773,
+      "cpu": 0.0
+    },
+    "motion_proposals": {
+      "calls": 14,
+      "wall": 0.062176,
+      "cpu": 0.0
+    },
+    "motion_check": {
+      "calls": 299,
+      "wall": 0.174945,
+      "cpu": 0.046875
+    },
+    "local_search": {
+      "calls": 285,
+      "wall": 0.864234,
+      "cpu": 0.1875
+    },
+    "track": {
+      "calls": 1,
+      "wall": 4.210885,
+      "cpu": 1.78125
+    },
+    "fit_intervals": {
+      "calls": 3,
+      "wall": 0.001664,
+      "cpu": 0.0
+    },
+    "fit": {
+      "calls": 1,
+      "wall": 0.157015,
+      "cpu": 0.078125
+    },
+    "jackknife": {
+      "calls": 2,
+      "wall": 0.068682,
+      "cpu": 0.046875
+    },
+    "adequacy": {
+      "calls": 1,
+      "wall": 0.073313,
+      "cpu": 0.046875
+    },
+    "analysis": {
+      "calls": 1,
+      "wall": 0.232244,
+      "cpu": 0.125
+    },
+    "write_csv": {
+      "calls": 1,
+      "wall": 0.012734,
+      "cpu": 0.0
+    },
+    "write_json": {
+      "calls": 1,
+      "wall": 0.009026,
+      "cpu": 0.0
+    },
+    "json_response": {
+      "calls": 1,
+      "wall": 0.000397,
+      "cpu": 0.0
+    },
+    "report_and_temporary_directory": {
+      "calls": 1,
+      "wall": 0.19352,
+      "cpu": 0.03125
+    }
+  }
+}

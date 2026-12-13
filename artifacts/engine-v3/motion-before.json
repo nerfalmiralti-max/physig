@@ -1,0 +1,35 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "pixels": 1075680,
+    "rgbaBytes": 4302720,
+    "svgNodes": 238,
+    "idleDraws": 159,
+    "intervalMs": 1105,
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "pixels": 709605,
+    "rgbaBytes": 2838420,
+    "svgNodes": 238,
+    "idleDraws": 159,
+    "intervalMs": 1103,
+    "overflow": 0
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "deviceScaleFactor": 2,
+    "pixels": 629280,
+    "rgbaBytes": 2517120,
+    "svgNodes": 238,
+    "idleDraws": 159,
+    "intervalMs": 1105,
+    "overflow": 0
+  }
+]

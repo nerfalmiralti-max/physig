@@ -1,0 +1,127 @@
+{
+  "historical": {
+    "csv_sha256": "7d0b20471fd29e2297e9cc4d0364f0c3e58ce235ee761a52975188135b71ad29",
+    "model": {
+      "calibration": {
+        "n": 4,
+        "accept": 0,
+        "ambiguous": 4,
+        "reject": 0,
+        "forecasts": {
+          "accept": 0,
+          "ambiguous": 4,
+          "reject": 0
+        },
+        "correct_equation": 0,
+        "states": {
+          "ambiguous_models": 4
+        }
+      },
+      "supported": {
+        "n": 36,
+        "accept": 6,
+        "ambiguous": 19,
+        "reject": 11,
+        "forecasts": {
+          "accept": 6,
+          "ambiguous": 19,
+          "reject": 0
+        },
+        "correct_equation": 6,
+        "states": {
+          "ambiguous_models": 19,
+          "insufficient_observations": 10,
+          "unsupported_dynamics_suspected": 1,
+          "supported_model": 6
+        }
+      },
+      "unsupported": {
+        "n": 12,
+        "accept": 1,
+        "ambiguous": 2,
+        "reject": 9,
+        "forecasts": {
+          "accept": 1,
+          "ambiguous": 2,
+          "reject": 3
+        },
+        "correct_equation": 0,
+        "states": {
+          "unsupported_dynamics_suspected": 9,
+          "ambiguous_models": 2,
+          "supported_model": 1
+        }
+      }
+    }
+  },
+  "model": {
+    "supported": {
+      "n": 3,
+      "accept": 0,
+      "ambiguous": 2,
+      "reject": 1,
+      "forecasts": {
+        "accept": 0,
+        "ambiguous": 2,
+        "reject": 0
+      },
+      "correct_equation": 0,
+      "states": {
+        "ambiguous_models": 2,
+        "insufficient_observations": 1
+      }
+    },
+    "unsafe": {
+      "n": 4,
+      "accept": 0,
+      "ambiguous": 2,
+      "reject": 2,
+      "forecasts": {
+        "accept": 0,
+        "ambiguous": 2,
+        "reject": 0
+      },
+      "correct_equation": 0,
+      "states": {
+        "insufficient_observations": 1,
+        "ambiguous_models": 2,
+        "unsupported_dynamics_suspected": 1
+      }
+    }
+  },
+  "physical": {
+    "supported": {
+      "n": 3,
+      "accept": 0,
+      "ambiguous": 2,
+      "reject": 1,
+      "forecasts": {
+        "accept": 0,
+        "ambiguous": 2,
+        "reject": 0
+      },
+      "correct_equation": 0,
+      "states": {
+        "ambiguous_models": 2,
+        "insufficient_observations": 1
+      }
+    },
+    "unsafe": {
+      "n": 4,
+      "accept": 0,
+      "ambiguous": 2,
+      "reject": 2,
+      "forecasts": {
+        "accept": 0,
+        "ambiguous": 2,
+        "reject": 0
+      },
+      "correct_equation": 0,
+      "states": {
+        "insufficient_observations": 1,
+        "ambiguous_models": 2,
+        "unsupported_dynamics_suspected": 1
+      }
+    }
+  }
+}

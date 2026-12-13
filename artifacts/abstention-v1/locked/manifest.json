@@ -1,0 +1,32 @@
+{
+  "split": "locked",
+  "signature": {
+    "docs/ABSTENTION_PROTOCOL.md": "a80ed0e827e4fffc148dd4884b8d242f12b16e1aa09670bdaa2233d0e5cca2dc",
+    "experiments/abstention.py": "0495f3cf3a240909d6e40cefb59f7de96807795f7bf851017fc7fd0fa20d2127",
+    "experiments/vision_v02.py": "70146da900fe0d31cb478b80168e29672434407f479d586ba76994b9fcb7476a",
+    "configs/vision_v02.json": "5b9e261a109eca7085b28c5f965c5b96c4b7929f83e4d01bf0dd7ed20f5904a7",
+    "physiq/models/bob_svm.json": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+    "physiq/analysis.py": "e32de69a036851ea901472e5ede60936e82a638efc8c4ac561219acab7a66455",
+    "physiq/calibration.py": "02b596631f6dc9a045a4e778facbf5cea465e83116d80d84717c60536ccaf9ed",
+    "physiq/physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+    "physiq/inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+    "physiq/reliability.py": "209e8b42770adaffae5feb011d81fd1804bba2291344b9cea3a88bef9fde5fc4",
+    "physiq/vision.py": "39da63f6b0f0827cf68ae86c626d4b5c41719383b93f52c980ac2807519d2030",
+    "physiq/tracker.py": "32eb397c458cf6fed9f469ec68ff995b59bcc41f97804c8e975385c6cfb2f04a",
+    "physiq/scene_quality.py": "1c843fd4fbece892e94865ff7af202cef206f7b5cd872c558eb1a3d50db43dff",
+    "physiq/reporting.py": "7aca62322f167d99048385a1fb85203294222f9423a860d571236c029f20fa77",
+    "physiq/io.py": "e4b635092041e886967b7614d7c947c4a60ee6902875b98f9541e02f13854501"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "development_sha256": "e7c079b50ea0dededbff87ef2fcff5840b45db7e460814c18b1b46ebfbbb1ada",
+  "cases_sha256": "c85795da60ec99f835dd1df6294b7e93952148da5c4fbbaaa09bb70bfedf39ec"
+}

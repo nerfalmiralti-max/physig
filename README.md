@@ -1,5 +1,7 @@
 # PHYSIQ · pendulum identification
 
+[Engine and browser verification](docs/ENGINE_UPGRADE.md) · [Staging measurements and limitations](artifacts/engine-v3/REPORT_RU.md) · [Blind recording protocol](docs/REAL_WORLD_PROTOCOL.md)
+
 ## Browser laboratory
 
 Open the Next.js application to select a pivot on a recording, track the bob, inspect the fitted equations and replay the simulated motion. The frontend sends video directly to a separate scientific API. The local CLI and its calibration workflow remain available. [Run locally or configure Vercel](docs/WEB_DEPLOYMENT.md)

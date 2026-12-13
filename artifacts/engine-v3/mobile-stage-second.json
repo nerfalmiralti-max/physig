@@ -1,0 +1,39 @@
+[
+  {
+    "site": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": true,
+    "clip": "mp4-h264-portrait-long",
+    "slow": false,
+    "errors": [],
+    "stage": "export",
+    "testTarget": "https://physiq-engine-stage.onrender.com",
+    "health": [
+      "https://physiq-engine-stage.onrender.com",
+      200,
+      "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "dimensions": [
+      720,
+      1280,
+      10
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "seconds": 46.992,
+    "api": "https://physiq-engine-stage.onrender.com",
+    "status": 200,
+    "origin": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "type": "video/mp4",
+    "allow": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "failure": "Expected values to be strictly deep-equal:"
+  }
+]

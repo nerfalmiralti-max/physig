@@ -1,5 +1,13 @@
 # Running the pendulum laboratory
 
+## Isolated engine verification · 2026-12-14
+
+Vercel uses Root Directory `frontend` and Application Preset `Next.js`. Production remains separate at [physig.vercel.app](https://physig.vercel.app/) with `NEXT_PUBLIC_API_URL=https://physiq-api-6eft.onrender.com`. No production setting changed. The independently deployed [test service](https://physiq-engine-stage.onrender.com/health) uses Render Free, repository root, `backend/Dockerfile`, a single server process and manual deploys from `codex/motion-workspace`. Its `PHYSIQ_ORIGINS` contains the exact comma-separated origins `https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app,https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app`.
+
+The [browser test](../artifacts/engine-v3/mobile-stage.json) used the existing public Preview with a test-only URL override for HTTPS health and analysis. The client sent a real file, parsed the response and exported identical data. Run from frontend with the matching synthetic codec fixtures and `PHYSIQ_EXPECT_REVISION=5a5bb0abba3c910f999782fa41f4386a3d5a7da7` using `node e2e/incident.mjs stage mp4-h264-portrait-long`. Test after other jobs finish. The test preserves the browser origin and never substitutes scientific responses.
+
+The [branch Preview](https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app/) has a branch-specific `NEXT_PUBLIC_API_URL=https://physiq-engine-stage.onrender.com` override for `codex/motion-workspace`. Run `node e2e/incident.mjs branch mp4-h264-portrait-long` with the same revision and fixture to test its configured destination without URL rewriting. The [direct test](../artifacts/engine-v3/mobile-branch.json) at `d9e6eab` passed with HTTP 200 and identical response and downloaded data. Do not broaden production CORS. Check the actual health revision, the POST response revision and a report download. A dashboard status alone was insufficient during this deployment. The [operating limits](../backend/README.md) and [results](../artifacts/engine-v3/REPORT_RU.md) apply to the measured service. Free services share a workspace allowance and may sleep after 15 minutes of inactivity under [Render's free instance terms](https://render.com/docs/free).
+
 ## Local demonstration
 
 Use the repository's scientific environment and Node 24. The two processes can run on the same computer. From the repository root start the service in one terminal.

@@ -1,0 +1,153 @@
+{
+  "hybrid": false,
+  "sha256": "f06bbe1311de82f7644751eed791653a13e11d9f1ff02be3cc82c123ee98ddb5",
+  "frames": 300,
+  "search": null,
+  "decision": "ambiguous_models",
+  "rmse": 0.030470425922229722,
+  "final_rss_mib": 108.45,
+  "wall": 20.83032790001016,
+  "cpu": 11.421875,
+  "stages": {
+    "empty_python_wall_only": {
+      "calls": 1,
+      "wall": 0.190312,
+      "cpu": 0.0
+    },
+    "scientific_imports": {
+      "calls": 1,
+      "wall": 1.559539,
+      "cpu": 0.546875
+    },
+    "open_container": {
+      "calls": 2,
+      "wall": 0.030825,
+      "cpu": 0.03125
+    },
+    "probe": {
+      "calls": 1,
+      "wall": 0.030301,
+      "cpu": 0.015625
+    },
+    "svm_load": {
+      "calls": 1,
+      "wall": 0.000373,
+      "cpu": 0.0
+    },
+    "decode": {
+      "calls": 301,
+      "wall": 0.694264,
+      "cpu": 0.28125
+    },
+    "all_resizes": {
+      "calls": 2998,
+      "wall": 5.222766,
+      "cpu": 2.625
+    },
+    "color": {
+      "calls": 300,
+      "wall": 0.044761,
+      "cpu": 0.015625
+    },
+    "camera": {
+      "calls": 300,
+      "wall": 0.43095,
+      "cpu": 0.03125
+    },
+    "gaussian": {
+      "calls": 3600,
+      "wall": 6.054973,
+      "cpu": 4.265625
+    },
+    "pyramid_dog": {
+      "calls": 300,
+      "wall": 13.241804,
+      "cpu": 8.265625
+    },
+    "features": {
+      "calls": 300,
+      "wall": 0.480073,
+      "cpu": 0.234375
+    },
+    "svm_score": {
+      "calls": 300,
+      "wall": 0.006372,
+      "cpu": 0.015625
+    },
+    "refine": {
+      "calls": 300,
+      "wall": 0.118904,
+      "cpu": 0.09375
+    },
+    "detect": {
+      "calls": 300,
+      "wall": 15.670623,
+      "cpu": 9.84375
+    },
+    "angular_history": {
+      "calls": 300,
+      "wall": 0.01832,
+      "cpu": 0.0
+    },
+    "motion_proposals": {
+      "calls": 299,
+      "wall": 1.368023,
+      "cpu": 0.921875
+    },
+    "motion_check": {
+      "calls": 299,
+      "wall": 0.205665,
+      "cpu": 0.109375
+    },
+    "track": {
+      "calls": 1,
+      "wall": 18.500683,
+      "cpu": 10.5
+    },
+    "fit_intervals": {
+      "calls": 3,
+      "wall": 0.001102,
+      "cpu": 0.0
+    },
+    "fit": {
+      "calls": 1,
+      "wall": 0.149452,
+      "cpu": 0.140625
+    },
+    "jackknife": {
+      "calls": 2,
+      "wall": 0.066516,
+      "cpu": 0.0625
+    },
+    "adequacy": {
+      "calls": 1,
+      "wall": 0.071169,
+      "cpu": 0.0625
+    },
+    "analysis": {
+      "calls": 1,
+      "wall": 0.223425,
+      "cpu": 0.21875
+    },
+    "write_csv": {
+      "calls": 1,
+      "wall": 0.011809,
+      "cpu": 0.0
+    },
+    "write_json": {
+      "calls": 1,
+      "wall": 0.008484,
+      "cpu": 0.0
+    },
+    "json_response": {
+      "calls": 1,
+      "wall": 0.000319,
+      "cpu": 0.0
+    },
+    "report_and_temporary_directory": {
+      "calls": 1,
+      "wall": 0.184872,
+      "cpu": 0.03125
+    }
+  }
+}

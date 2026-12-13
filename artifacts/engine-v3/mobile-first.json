@@ -1,0 +1,649 @@
+[
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "webm-vp8",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      192,
+      144,
+      10.05
+    ],
+    "pivot": [
+      96,
+      19
+    ],
+    "display": [
+      345.828125,
+      259.359375
+    ],
+    "seconds": 3.861,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/webm",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 201,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 43.191,
+      "worker_sampled_peak_rss_mib": 105.547,
+      "combined_sampled_peak_rss_mib": 148.738,
+      "worker_elapsed_s": 3.799075500050094,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.5046838999842294,
+        "measurements": 0.0075517999939620495,
+        "probe": 0.03462829999625683,
+        "tracking": 1.1888096000184305,
+        "input_digest": 0.008104000007733703,
+        "calibration_fit_assessment": 0.3443044999730773,
+        "export": 0.22009299998171628
+      },
+      "stage_cpu_s": {
+        "imports": 0.375,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 0.71875,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.109375,
+        "export": 0.015625
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 118485,
+      "upload_s": 0.00517980003496632,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 1.1888096000184305,
+      "calibration_fit_assessment": 0.3443044999730773
+    },
+    "timing": "decoder_timestamp",
+    "observed": 201,
+    "requestId": "f6fe19486c264580a0fee47878255189",
+    "rmse": 0.0029594334026690223,
+    "pairs": 41,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-720-30",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      1280,
+      720,
+      5
+    ],
+    "pivot": [
+      641,
+      96
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 3.211,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 150,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 43.223,
+      "worker_sampled_peak_rss_mib": 120.234,
+      "combined_sampled_peak_rss_mib": 163.457,
+      "worker_elapsed_s": 3.1365108999889344,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.2968120999867097,
+        "measurements": 0.005374400003347546,
+        "probe": 0.036504500021692365,
+        "tracking": 1.176394700014498,
+        "input_digest": 0.006557399989105761,
+        "calibration_fit_assessment": 0.13010309997480363,
+        "export": 0.13959089998388663
+      },
+      "stage_cpu_s": {
+        "imports": 0.671875,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 0.890625,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.125,
+        "export": 0.015625
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 502690,
+      "upload_s": 0.01556719996733591,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 1.176394700014498,
+      "calibration_fit_assessment": 0.13010309997480363
+    },
+    "timing": "decoder_timestamp",
+    "observed": 150,
+    "requestId": "c64cca9b93bb4720ab77e1e894a8f0b8",
+    "rmse": 0.03032640404338411,
+    "pairs": 30,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mov-h264-rot90-720-30",
+    "slow": false,
+    "errors": [
+      "Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
+    ],
+    "stage": "upload",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      720,
+      1280,
+      5
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "failure": "page.waitForResponse: Timeout 245000ms exceeded while waiting for event \"response\""
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-hevc-720-24",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      1280,
+      720,
+      5
+    ],
+    "pivot": [
+      641,
+      96
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 3.669,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 120,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 43.625,
+      "worker_sampled_peak_rss_mib": 127.41,
+      "combined_sampled_peak_rss_mib": 171.035,
+      "worker_elapsed_s": 3.5762520999996923,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.4991720999823883,
+        "measurements": 0.00790590001270175,
+        "probe": 0.04940449999412522,
+        "tracking": 1.2510799000156112,
+        "input_digest": 0.009096199995838106,
+        "calibration_fit_assessment": 0.15632589999586344,
+        "export": 0.20524350000778213
+      },
+      "stage_cpu_s": {
+        "imports": 0.5625,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 0.890625,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.109375,
+        "export": 0.03125
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 87883,
+      "upload_s": 0.017431400017812848,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 1.2510799000156112,
+      "calibration_fit_assessment": 0.15632589999586344
+    },
+    "timing": "decoder_timestamp",
+    "observed": 120,
+    "requestId": "8c0eccb3c1504277ba8fb2f635ac2c72",
+    "rmse": 0.03148308397438391,
+    "pairs": 24,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-vfr",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      640,
+      360,
+      8
+    ],
+    "pivot": [
+      320,
+      48
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 3.192,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 120,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 43.688,
+      "worker_sampled_peak_rss_mib": 113.609,
+      "combined_sampled_peak_rss_mib": 157.297,
+      "worker_elapsed_s": 3.0948889999999665,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.3630530000082217,
+        "measurements": 0.005538200028240681,
+        "probe": 0.036510400008410215,
+        "tracking": 0.9424237000057474,
+        "input_digest": 0.006538399960845709,
+        "calibration_fit_assessment": 0.24623370001791045,
+        "export": 0.1113978999783285
+      },
+      "stage_cpu_s": {
+        "imports": 0.40625,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 0.53125,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.15625,
+        "export": 0.03125
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 245207,
+      "upload_s": 0.0282467000070028,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 0.9424237000057474,
+      "calibration_fit_assessment": 0.24623370001791045
+    },
+    "timing": "decoder_timestamp",
+    "observed": 120,
+    "requestId": "a4770dba98284f32864aa089baf790f5",
+    "rmse": 0.0038873863740631655,
+    "pairs": 24,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-portrait",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      720,
+      1280,
+      5
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "seconds": 4.583,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 150,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 43.688,
+      "worker_sampled_peak_rss_mib": 130.398,
+      "combined_sampled_peak_rss_mib": 174.086,
+      "worker_elapsed_s": 4.492671699961647,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.5072738000308163,
+        "measurements": 0.007883699960075319,
+        "probe": 0.04358240001602098,
+        "tracking": 2.277716499986127,
+        "input_digest": 0.007758499996270984,
+        "calibration_fit_assessment": 0.15812209999421611,
+        "export": 0.12773980002384633
+      },
+      "stage_cpu_s": {
+        "imports": 0.671875,
+        "measurements": 0,
+        "probe": 0.015625,
+        "tracking": 1.46875,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.125,
+        "export": 0.0625
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 367196,
+      "upload_s": 0.017778500041458756,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 2.277716499986127,
+      "calibration_fit_assessment": 0.15812209999421611
+    },
+    "timing": "decoder_timestamp",
+    "observed": 150,
+    "requestId": "d8b6b67d90f042029439449d34e6d224",
+    "rmse": 0.030552787373055355,
+    "pairs": 30,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-portrait-long",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      720,
+      1280,
+      10
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "seconds": 6.619,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 300,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 44.07,
+      "worker_sampled_peak_rss_mib": 138.039,
+      "combined_sampled_peak_rss_mib": 182.109,
+      "worker_elapsed_s": 6.521762899996247,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.3125279999803752,
+        "measurements": 0.006086700013838708,
+        "probe": 0.04011050000553951,
+        "tracking": 4.282510099990759,
+        "input_digest": 0.007811199990101159,
+        "calibration_fit_assessment": 0.25024670001585037,
+        "export": 0.18576459999894723
+      },
+      "stage_cpu_s": {
+        "imports": 0.59375,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 2.234375,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.1875,
+        "export": 0.03125
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 745491,
+      "upload_s": 0.016446900030132383,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 4.282510099990759,
+      "calibration_fit_assessment": 0.25024670001585037
+    },
+    "timing": "decoder_timestamp",
+    "observed": 300,
+    "requestId": "c4d60c718f244c9c977847cb49b6e4b8",
+    "rmse": 0.03047049947186041,
+    "pairs": 60,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-1080-60",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      1920,
+      1080,
+      5
+    ],
+    "pivot": [
+      962,
+      144
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 6.398,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 300,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 44.074,
+      "worker_sampled_peak_rss_mib": 138.988,
+      "combined_sampled_peak_rss_mib": 183.062,
+      "worker_elapsed_s": 6.315270199964289,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.3485546999727376,
+        "measurements": 0.005617000046186149,
+        "probe": 0.03556429996388033,
+        "tracking": 3.4572066999971867,
+        "input_digest": 0.0072895000339485705,
+        "calibration_fit_assessment": 0.1665087000001222,
+        "export": 0.838838699972257
+      },
+      "stage_cpu_s": {
+        "imports": 0.359375,
+        "measurements": 0,
+        "probe": 0,
+        "tracking": 1.828125,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0.046875,
+        "export": 0.046875
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 927440,
+      "upload_s": 0.016349300043657422,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 3.4572066999971867,
+      "calibration_fit_assessment": 0.1665087000001222
+    },
+    "timing": "decoder_timestamp",
+    "observed": 300,
+    "requestId": "f4c61fd56e5f42bcbbf80aa2d827a51b",
+    "rmse": 0.030272560650489173,
+    "pairs": 60,
+    "cursor": true
+  },
+  {
+    "site": "http://127.0.0.1:3000",
+    "mobile": true,
+    "clip": "mp4-h264-2160-24",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "page": 200,
+    "destination": "http://127.0.0.1:3000",
+    "health": [
+      "http://127.0.0.1:8000",
+      200,
+      "http://127.0.0.1:3000"
+    ],
+    "dimensions": [
+      3840,
+      2160,
+      1
+    ],
+    "pivot": [
+      1925,
+      289
+    ],
+    "display": [
+      359,
+      201.9375
+    ],
+    "seconds": 3.283,
+    "api": "http://127.0.0.1:8000",
+    "status": 200,
+    "origin": "http://127.0.0.1:3000",
+    "type": "video/mp4",
+    "allow": "http://127.0.0.1:3000",
+    "frames": 24,
+    "decision": "insufficient_observations",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 44.074,
+      "worker_sampled_peak_rss_mib": 230.547,
+      "combined_sampled_peak_rss_mib": 274.621,
+      "worker_elapsed_s": 3.165326699963771,
+      "backend_revision": null,
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 1.5008574999519624,
+        "measurements": 0.0072747000376693904,
+        "probe": 0.054060199996456504,
+        "tracking": 0.9196423999965191,
+        "input_digest": 0.008419400022830814,
+        "calibration_fit_assessment": 0.01812889997381717,
+        "export": 0.18495389999588951
+      },
+      "stage_cpu_s": {
+        "imports": 0.453125,
+        "measurements": 0,
+        "probe": 0.015625,
+        "tracking": 0.671875,
+        "input_digest": 0,
+        "calibration_fit_assessment": 0,
+        "export": 0.03125
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 463787,
+      "upload_s": 0.017403699981514364,
+      "worker_peak_rss_mib": null
+    },
+    "runtime": {
+      "input_and_tracking": 0.9196423999965191,
+      "calibration_fit_assessment": 0.01812889997381717
+    },
+    "timing": "decoder_timestamp",
+    "observed": 24,
+    "requestId": "e54a9bc85b144d5a8bbd5ea6d25018cf",
+    "rmse": null,
+    "pairs": 0,
+    "cursor": true
+  }
+]
