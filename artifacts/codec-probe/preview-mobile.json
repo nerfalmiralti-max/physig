@@ -1,0 +1,52 @@
+[
+  {
+    "site": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": true,
+    "clip": "mp4-h264-portrait",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "health": [
+      "https://physiq-api-6eft.onrender.com",
+      200,
+      "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "dimensions": [
+      720,
+      1280,
+      5
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "seconds": 82.309,
+    "api": "https://physiq-api-6eft.onrender.com",
+    "status": 200,
+    "origin": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "type": "video/mp4",
+    "allow": "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app",
+    "frames": 150,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "worker_elapsed_s": 81.42407816997729,
+      "worker_peak_rss_mib": 162.7578125
+    },
+    "runtime": {
+      "input_and_tracking": 62.408512202993734,
+      "calibration_fit_assessment": 1.2000614640128333
+    },
+    "timing": "decoder_timestamp",
+    "observed": 150,
+    "rmse": 0.03055281356351065,
+    "pairs": 30,
+    "cursor": true
+  }
+]

@@ -387,6 +387,16 @@ Controlled synthetic portrait 720 × 1280, 30 FPS, 10 s gave HTTP 504 at 121.321
 
 The isolated backend at f89e9f0 added request IDs, failure-stage logs, worker cancellation and RSS sampling. API-only runs omit unused PNG rendering. Scientific output and trajectory equality and offline PNG generation are tested. All 108 Python tests passed. [Linux Docker run](https://github.com/nerfalmiralti-max/physig/actions/runs/49073433842) at 0.15 CPU and 512 MiB returned all 300 frames in 108.902 s for the controlled 10-second portrait equivalent. Hosted verification of the new worker requires a separate rollout. [Nine loopback browser uploads](artifacts/codec-probe/local.json) reached export. The single-second 4K recording had insufficient evidence. [Exploratory tracking probe](artifacts/tracking-shift-probe/summary.json) has 20 synthetic scenes and no weight updates. Avoid claims of reliable tracking on actual nuts or moving cameras.
 
+### Mobile acceptance and recovery · 2026-12-13
+
+The phone workflow now orders recording, video and pivot, analysis, then report. Only the bundled example offers the known pivot. The report shortcut, simulator section links and guide were inspected at phone widths. Seven routes fit six widths from 320 to 768 CSS pixels. An additional loopback check resolved 30 unique internal links without external requests. [Screenshots and architecture](docs/MOTION_WORKSPACE.md).
+
+The Preview at 058abb4 completed a clean mobile 5 s portrait upload to the older Render API in 86.234 s to response. It reported 150 observations, 30 scored future frames and ambiguous models. The browser logged an unsafe header read. Revision 08c2c01 only reads IDs from browser-visible response headers. The new server still exposes IDs for 429 recovery. The real local intake deadline [returned 408 after 60.016 s](artifacts/codec-probe/restart.jsonl). The retry and a fresh Uvicorn process produced identical trajectories, decisions and evaluation.
+
+Local build and typecheck passed with 10 workflow tests and four numerical simulator tests. One offline touch recovery run reported a canceled browser download after successful analysis. Two immediate repeats passed without changes. The cause is unresolved. Keep offline copies of reports before a demonstration. [Russian audit and outstanding risks](artifacts/codec-probe/AUDIT_RU.md).
+
+The current verified Preview is `08c2c01` on the existing [public laboratory alias](https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app/lab). Nine applicable hosted scenarios passed in 64.62 s including exact WebM export and reopen. A separate [mobile-emulated MP4](artifacts/codec-probe/preview-mobile.json) reached HTTP 200 in 82.309 s and a verified JSON download with no console error. The ambiguous decision and 0.03055281 rad RMSE matched the earlier run. Final regression checks passed 108 Python tests in 42.65 s, the 124-case research plot check and five consecutive offline exports of the same report. The public API still runs 429de6e. No production release or scientific milestone advancement.
+
 ## 19. Final Objective
 
 PHYSIQ should become a credible, independently testable AI technology that demonstrates genuine scientific and engineering depth.

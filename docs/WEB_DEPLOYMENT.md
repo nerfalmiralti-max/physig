@@ -6,7 +6,7 @@ Use the repository's scientific environment and Node 24. The two processes can r
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 In another terminal start the built site.
@@ -14,11 +14,35 @@ In another terminal start the built site.
 ```powershell
 cd frontend
 npm ci
+$env:NEXT_PUBLIC_API_URL = "http://127.0.0.1:8000"
 npm run build
-npm start
+npm start -- --hostname 127.0.0.1 --port 3000
 ```
 
-Open [the laboratory](http://localhost:3000), choose **Load example**, and select the suspension point at (96, 19) in the 192 × 144 image. Run the analysis, inspect the decision and uncertainty, then play the simulation or export the report. The example is a VP8 transcode of the project's synthetic demo. The API analyzes the actual uploaded bytes on every run. The browser sends the video when the user runs the analysis. After installation, both services and the existing CLI can operate locally without internet access.
+Open [the laboratory](http://127.0.0.1:3000/lab), choose **Load example**, and select the suspension point at (96, 19) in the 192 × 144 image. Run the analysis, inspect the decision and uncertainty, then play the simulation or export the report. The example is a VP8 transcode of the project's synthetic demo. The API analyzes the actual uploaded bytes on every run. The browser sends the video when the user runs the analysis. After installation, both services and the existing CLI can operate locally without internet access. On subsequent starts run only the Uvicorn and npm start commands from their respective directories. Keep both windows open. Use the same browser and origin to reopen local reports.
+
+## Incident reproduction
+
+The service limits cap intake. They do not guarantee processing in time. For a first hosted trial use a short, clearly framed clip around five seconds at 720p and 30 FPS. Preserve the unmodified file for the offline workflow. A controlled ten-second portrait file exceeded the 120-second hosted worker limit. Keep the original timing and review tracking before interpreting a fit. Choosing a shorter interval changes the scientific question.
+
+With the local processes running, from the repository root run the following separately. The optional FFmpeg utility is used only to generate synthetic tests.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --target frontend/test-results/codecs/tools imageio-ffmpeg
+.\.venv\Scripts\python.exe experiments/codec_probe.py
+.\.venv\Scripts\python.exe experiments/service_probe.py
+.\.venv\Scripts\python.exe experiments/restart_probe.py
+cd frontend
+$env:PHYSIQ_TEST_BROWSER = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+npm run test:simulation
+npm run test:e2e
+npm run test:recovery
+node e2e/incident.mjs local
+```
+
+The separate public probe `node e2e/incident.mjs public` opens both sites in new contexts and submits two synthetic videos to Production. Use `node e2e/incident.mjs preview mp4-h264-portrait` to submit a single generated clip to Preview. Run sequentially, never during a live demonstration. Check each stage and status in test-results/incident. The probe records rejections and successful exports. A probe exit code alone does not certify an analysis.
+
+The restart probe uses two temporary Uvicorn processes in succession, each bound only to loopback on a free port. The first waits through the real 60-second upload deadline before trying a complete video. It compares the resulting trajectory, decision and evaluation with a fresh process. It leaves the main local and hosted services running.
 
 ## Vercel project settings
 
@@ -57,3 +81,28 @@ On 2026-12-11 Vercel published main at `429de6e` to the [production laboratory](
 Two Edge scenarios passed on the public alias in 39.90 seconds. After a connection failure the browser resubmitted the original WebM with its selected pivot, displayed the conditional model result, played and scrubbed the simulation, and downloaded JSON matching the server response and every trajectory row. The downloaded preview report on the same 201-frame clip scored 41 held-out observations at 0.00295943 rad RMSE and reported ambiguous model identity. One hosted analysis used 169.14 MiB peak worker RSS, excluding the API parent. This measures one small synthetic clip. Capacity at the upload ceiling and accuracy on independently recorded physical trials remain open. An earlier health request timed out after 100 seconds.
 
 Project workflows used: `vercel:deployments-cicd` for the preview and dashboard configuration, and `superpowers:verification-before-completion` for fresh build, test and deployment evidence.
+
+### Audit and mobile Preview · 2026-12-13
+
+[Preview laboratory](https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app/lab) serves `08c2c01` from `codex/motion-workspace` on the existing allowed hostname. Production and the Docker service remain on `429de6e`. Changing the Preview alias does not update the API. Keep the HTTPS API in both Vercel scopes. New API behavior, including request IDs and disconnect handling, is verified locally and in part on a [restricted Linux container](../artifacts/codec-probe/linux.json). Retest it on the destination host before making capacity claims. [Audit and release decision](../artifacts/codec-probe/AUDIT_RU.md).
+
+The two site origins verified for `PHYSIQ_ORIGINS` are shown below. Keep any other separately authorized origins when adjusting an existing service.
+
+```text
+https://physig.vercel.app,https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app
+```
+
+The earlier API omits X-Request-ID. Read IDs only from [browser-visible response headers](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/getAllResponseHeaders). The new API exposes this header to allowed origins and the local recovery test checks that the copied value matches the server response.
+
+Nine public browser scenarios passed against the first mobile revision `058abb4` in 66.76 s with no Vercel login or bypass. The tenth is a loopback-only comparison and passed locally. A disconnected submission, recovery, real upload, playback, download and library navigation took 37.71 s. The existing hosted worker spent 29.99 s on the WebM, reporting a peak of 161.86 MiB for the child process only. The downloaded trajectory and report equalled the service response. The decision remained ambiguous with 41 future observations and 0.0029594266 rad RMSE. These are synthetic regression measurements.
+
+In a local follow-up one mobile browser reported a canceled download after the report was rendered. The same test then passed twice in 8.73 and 8.00 seconds. Five further consecutive downloads from one local analysis contained the exact server report and trajectory. The cancellation is unexplained. Check the downloaded file before a demonstration. The real upload deadline and clean process replacement are recorded in [restart.jsonl](../artifacts/codec-probe/restart.jsonl).
+
+The final `08c2c01` run passed nine applicable anonymous scenarios in 64.62 s, with the loopback-only comparison covered separately. The [five-second portrait run](../artifacts/codec-probe/preview-mobile.json) recorded 82.309 s to HTTP 200 and a verified JSON download. Compared with the [first run](../artifacts/codec-probe/preview-mobile-before.json), the unavailable header warning disappeared and the synthetic RMSE and decision stayed the same.
+
+#### Skills used in the audit and mobile work
+
+- `superpowers:systematic-debugging` and `superpowers:test-driven-development` for isolating the failure stage and reproducing stale recording selection before fixing it.
+- `frontend-design` for the phone workflow and accessible controls, with the workspace layout review recorded in [Motion workspace](MOTION_WORKSPACE.md).
+- `computer-use:computer-use` for inspecting Render logs and Vercel settings, `vercel:deployments-cicd` and `vercel:access-protected-vercel-deployment` for separating deployment access from anonymous acceptance.
+- `superpowers:verification-before-completion` for fresh tests, measured reports and checking the deployed revisions.
