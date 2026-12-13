@@ -77,8 +77,8 @@ export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal
     request.ontimeout = () => reject(new ServiceError("No response after four minutes. Check the connection and retry with a shorter recording.",stage));
     request.onload = () => {
       const data = request.response;
-      const id = request.getResponseHeader("X-Request-ID");
-      const requestId = id && /^[a-f0-9-]{32,36}$/i.test(id) ? id : null;
+      // Older API deployments do not expose a request ID. Read only the headers visible to this origin.
+      const requestId = request.getAllResponseHeaders()?.match(/^x-request-id:[ \t]*([a-f0-9-]{32,36})[ \t]*\r?$/im)?.[1] ?? null;
       if (request.status !== 200) {
         reject(new ServiceError(failure(request.status, data?.detail),stage,request.status,requestId));
       } else if (!data?.report?.scientific_decision || !data.report.reliability?.intervals ||

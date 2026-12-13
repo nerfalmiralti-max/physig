@@ -92,6 +92,10 @@ test('invalid replacement cannot submit the preceding recording and diagnostics 
 
 test('uploaded video survives a connection failure and yields an exportable fitted simulation', { timeout: 180_000 }, async t => {
   const page = await openWorkspace(t, { width: 1280, height: 900 });
+  const inaccessibleHeaders = [];
+  page.on('console', message => {
+    if (/unsafe header.*x-request-id/i.test(message.text())) inaccessibleHeaders.push(message.text());
+  });
   await page.getByRole('link',{name:'Launch laboratory'}).click();
   await page.waitForURL('**/lab');
   const submit = page.getByRole('button', { name: 'Run analysis' });
@@ -123,6 +127,7 @@ test('uploaded video survives a connection failure and yields an exportable fitt
   ]);
   assert.equal(response.status(), 200);
   await page.waitForFunction(() => Boolean(window.analysisResponse));
+  assert.deepEqual(inaccessibleHeaders, [], 'A server without exposed request IDs must still work without CORS errors');
   const { report, trajectory } = await page.evaluate(() => window.analysisResponse);
   const digest = createHash('sha256').update(await readFile(sample)).digest('hex');
   assert.equal(report.input.sha256, digest);
