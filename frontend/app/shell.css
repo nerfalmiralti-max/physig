@@ -45,3 +45,12 @@
  .home-shell .section-intro h2{font-size:27px}
 }
 @media(max-width:365px){.workbar strong{font-size:12px}.workbar .subtle svg{display:none}.workbar .health{gap:5px}}
+@media(max-width:760px){
+ .workbar .menu-toggle,.home-shell .menu-toggle,.workbar .command-key,.workbar .subtle,.home-shell .command-key{min-height:40px;min-width:40px}
+ .rail nav a,.home-shell.show-menu .mast nav a,.palette-list button{min-height:46px;font-size:15px}
+ .palette input{font-size:16px}
+ .work-shell .workbar{padding-inline:10px}
+ .route-body{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+ .workspace-notice{bottom:calc(14px + env(safe-area-inset-bottom));right:12px;max-width:calc(100% - 24px)}
+}
+@media(max-width:375px){.work-shell,.work-shell.compact{--gutter:10px}.workbar .health button{font-size:10px}.workbar .command-key{display:none}}

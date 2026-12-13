@@ -369,6 +369,32 @@ test('seven direct routes, responsive navigation and offline assets', {timeout:1
   await page.waitForURL('**/docs#pivot');
 });
 
+test('phone shows the video before calibration and offers a guided example',async t=>{
+  const page=await openWorkspace(t,{width:360,height:800});
+  await page.getByRole('link',{name:'Launch laboratory'}).click();
+  await page.getByRole('button',{name:'Load example'}).click();
+  await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);
+  const video=page.getByTestId('pivot-surface');
+  const run=page.getByRole('button',{name:'Run analysis'});
+  for(const width of [320,360,390,430]){
+    await page.setViewportSize({width,height:844});
+    await fitsViewport(page);
+    const b=await video.boundingBox();
+    assert.ok(b.y+b.height<=(await page.getByLabel('Pivot x (px)').boundingBox()).y);
+    assert.ok((await run.boundingBox()).height>=44);
+  }
+  await page.getByRole('button',{name:'Use example pivot'}).click();
+  assert.ok(await run.isEnabled());
+  for(const [axis,value] of [['x','96'],['y','19']])assert.equal(await page.getByLabel('Pivot '+axis+' (px)').inputValue(),value);
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  await page.getByRole('link',{name:'Simulator',exact:true}).click();
+  await page.getByRole('link',{name:'Edit parameters'}).click();
+  await page.waitForURL('**/simulation#parameters');
+  await page.getByRole('link',{name:'Back to pendulum'}).click();
+  await page.waitForURL('**/simulation#pendulum');
+  await fitsViewport(page);
+});
+
 test('three-model simulator responds to inputs and persists across routes',async t=>{
   const page=await openWorkspace(t,{width:1200,height:880});
   await page.getByRole('link',{name:'Open simulator'}).click();

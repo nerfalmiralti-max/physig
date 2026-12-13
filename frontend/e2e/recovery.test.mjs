@@ -76,6 +76,12 @@ test('touch calibration, busy server, private diagnostics, cancel, retry and off
   }
   await run.tap();
   await page.getByRole('heading',{name:'ambiguous models'}).waitFor();
+  await page.getByRole('link',{name:/View graph/}).tap();
+  await page.waitForURL('**/lab#results');
+  const report=page.getByRole('heading',{name:'Experimental report'});
+  await report.waitFor();
+  const box=await report.boundingBox();
+  assert.ok(box.y>0&&box.y<page.viewportSize().height);
   const [file]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export report'}).tap()]);
   assert.equal(await file.failure(),null);
   assert.deepEqual(errors,[]);

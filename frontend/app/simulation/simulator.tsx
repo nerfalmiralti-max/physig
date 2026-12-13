@@ -176,7 +176,7 @@ export default function Simulator() {
     {(result || requested) && !fit && <p className={styles.notice}>No compatible fit available. The simulator can run independently.</p>}
 
     <div className={styles.workbench}>
-      <div className={styles.scene}>
+      <div className={styles.scene} id="pendulum">
         <div className={styles.models}>
           <div className={styles.switches} role="group" aria-label="Primary model">
             {MODELS.map(m => <button aria-pressed={model === m} key={m} onClick={() => update({ model: m })}>
@@ -210,15 +210,17 @@ export default function Simulator() {
           </select>
         </div>
       </div>
-      <aside className={styles.parameters} aria-label="Simulation parameters">
+      <aside className={styles.parameters} aria-label="Simulation parameters" id="parameters">
         <div className={styles.bar}><h2>Parameters</h2><button onClick={() => { stop(); configure(initial); }}>Defaults</button></div>
         <div className={styles.fields}>{fields.map(field => {
           const [key] = field;
           return <Parameter key={key} field={field} value={params[key]} disabled={key === "damping" && !dampingAvailable}
             change={value => { stop(); update({ params: { ...params, [key]: value } }); }}/>;
         })}</div>
+        <a className={styles.jump} href="#pendulum">Back to pendulum ↑</a>
       </aside>
       <div className={styles.time}>
+        <a className={styles.jump} href="#parameters">Edit parameters ↓</a>
         <div className={styles.bar}>
           <h2>Time series</h2>
           <div className={styles.switches} role="group" aria-label="Time series">

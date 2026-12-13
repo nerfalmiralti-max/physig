@@ -38,6 +38,8 @@ function RecordingControls() {
     !size ? error?"Choose a playable video to continue.":"Waiting for the first video frame." :
     coords.some(v=>!v) ? "Select the suspension point in the frame or enter both coordinates." :
     !pivot ? `Use whole pixels. X ranges from 0 to ${size.width-1} and Y from 0 to ${size.height-1}.` :
+    result ? "Changing the pivot clears this analysis." :
+    locked ? "Keep this page open while the video is analyzed." :
     `Pivot at (${pivot.x}, ${pivot.y}) px. Ready to analyze.`;
 
   function select(recording: File) {
@@ -48,6 +50,7 @@ function RecordingControls() {
   return <section className="setup panel" aria-label="Experiment setup">
     <div className="panel-heading"><h2><Icon name="scan"/>Experiment setup</h2></div>
     <div className="controls">
+      <div className={synthetic && file ? "source-stage example-loaded" : "source-stage"}>
       <h3><span className="step">1</span>{detached ? "Source video" : "Recording"}</h3>
       <input className="hidden" ref={picker} aria-label="Video recording" type="file"
         accept="video/*,.mp4,.webm,.mov,.avi,.mkv" disabled={locked}
@@ -56,25 +59,31 @@ function RecordingControls() {
         onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={()=>setDragging(false)}
         onDrop={e=>{e.preventDefault();setDragging(false);if(e.dataTransfer.files[0])select(e.dataTransfer.files[0]);}}>
         <Icon name="upload" size={22}/><span>{file?.name ?? (detached?"Attach original video":"Choose a video")}
-          <small>{file ? (synthetic?"Synthetic example · replace":"Click to replace") : detached?"File verified by SHA-256":"Drop a file · 32 MiB / 30 s max"}</small></span>
+          <small>{file ? (synthetic?"Synthetic example · replace":"Select to replace") : detached?"File verified by SHA-256":"Up to 32 MiB · 30 seconds"}</small></span>
       </button>
       <small className="file-note">{file ? [(file.size / 1048576).toFixed(2)+" MiB", exp.duration ? exp.duration.toFixed(2)+" s" : "",size ? size.width+" × "+size.height+" px":""].filter(Boolean).join(" · ") : detached?exp.sourceName:"Try H.264 MP4 or VP8 WebM"}</small>
       {!detached && <button className="sample-link" disabled={loading || locked} onClick={exp.loadExample}>{loading?"Loading example…":"Load example"}<Icon name="arrow" size={14}/></button>}
+      {error && !size && <Recovery key={error} message={error}/>}
+      </div>
+      <div className="analysis-stage">
       <div className="pivot-control"><h3><span className="step">2</span>Fixed pivot</h3>
-        {synthetic && !detached && <p>Example pivot · (96, 19) px</p>}
+        {synthetic && !detached && <button className="sample-link preset" disabled={!size || locked || (pivot?.x===96 && pivot.y===19)}
+          aria-label="Use example pivot" onClick={()=>exp.calibrate(["96","19"])}><Icon name="scope" size={15}/>Use example pivot · 96, 19</button>}
         <div className="coords">{["x","y"].map((axis,i)=><label key={axis}>{axis.toUpperCase()}
-          <input aria-label={`Pivot ${axis} (px)`} type="number" step="1" min="0" max={size?(i?size.height:size.width)-1:undefined}
+          <input aria-label={`Pivot ${axis} (px)`} type="number" inputMode="numeric" step="1" min="0" max={size?(i?size.height:size.width)-1:undefined}
             placeholder="—" value={coords[i]} disabled={!file || !size || locked}
             onChange={e=>exp.calibrate(coords.map((value,j)=>i===j?e.target.value:value))}/>px</label>)}</div>
         <p id="run-hint">{detached?"Reattach the source video to recalibrate or repeat analysis.":hint}</p>
       </div>
-      {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
       {file && size && !result && !phase && exp.duration>5 && size.height>=720 &&
         <p className="budget-note">Long or high-resolution clips can exceed the hosted time limit. For a first test, try a 5-second copy. Keep the original for offline analysis.</p>}
+      {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
       {phase && <div className="job"><span role="status">{phase}</span><span>{elapsed} s</span><button onClick={exp.cancel}>Cancel</button></div>}
       {phase && elapsed>15 && <p className="budget-note">The server may take a minute to start. Processing has a separate 120-second limit.</p>}
-      {error && <Recovery key={error} message={error}/>}
+      {error && size && <Recovery key={error} message={error}/>}
+      {result && <a className="phone-report" href="#results">View graph &amp; export report <Icon name="arrow" size={16}/></a>}
       {result?.report.forecast_model && <Link className="sample-link" href="/simulation?source=fit">Explore fitted model <Icon name="arrow" size={14}/></Link>}
+      </div>
     </div>
   </section>;
 }
@@ -118,7 +127,13 @@ function Viewport() {
     if (pivot?.x!==x || pivot.y!==y) calibrate([String(x),String(y)]);
   }
   const path = size ? rows.slice(Math.max(0,cursor-18),cursor+1) : [];
-  return <section className="field panel" aria-label="Observation field">
+  return <section className={"field panel"+(size && size.height>size.width?" portrait":"")} aria-label="Observation field">
+    <div className="phone-pivot"><h3>{(size || result) && <span className="step">2</span>}
+      {result?"Tracking view":size?pivot?"Check the pivot":"Mark the pivot":file?"Video preview":"Recording guide"}</h3>
+      <Link href="/docs#pivot">Guide <Icon name="arrow" size={13}/></Link>
+      {!file && !result && <p>Keep the fixed support and the moving bob in view. Choose a video above to start.</p>}
+      {size && !result && !locked && !pivot && <p>Tap the fixed point where the thread hangs. The bob moves below it.</p>}
+    </div>
     <div className="panel-heading"><h2><Icon name="scope"/>Observation field</h2><span className="screen-status">{detached?"Local report":file?point?"Tracking overlay":"Video input":"Setup schematic"}</span></div>
     <div className="viewfinder">
       {detached ? <div className="no-source"><Icon name="file" size={32}/><strong>Source video unavailable</strong><p>Attach the original recording to see video playback. The saved trajectory and simulation are available below.</p></div> :
@@ -163,13 +178,21 @@ export default function Laboratory() {
   const [inspector,setInspector]=useState(true);
   const state = exp.phase || (exp.result ? exp.result.report.scientific_decision.model_status.replaceAll("_"," ") :
     exp.error?exp.diagnostics?"Analysis interrupted":"Check recording":!exp.file?"No recording":!exp.size?"Reading video":exp.pivot?"Ready for analysis":"Select pivot");
-  return <section className={["lab-workspace", hidden?"hide-setup":"", inspector?"":"hide-inspector"].join(" ")}>
+  return <section className={["lab-workspace", hidden?"hide-setup":"", inspector?"":"hide-inspector",
+    exp.result?"has-result":exp.error && !exp.size?"invalid-lab":exp.file?"has-video":"empty-lab"].join(" ")}>
     <div className="lab-heading"><h1>Pendulum laboratory</h1><span className="lab-status" role="status">{state}</span>
       <div className="lab-tools">
         <button className="subtle" aria-pressed={!hidden} onClick={()=>setHidden(!hidden)}><Icon name="panel" size={15}/>Setup</button>
         <button className="subtle" aria-pressed={inspector} onClick={()=>setInspector(!inspector)}><Icon name="scope" size={15}/>Inspector</button>
         {(exp.file || exp.result) && <button className="subtle" disabled={!!exp.phase} onClick={()=>{exp.newRecording();setHidden(false);}}><Icon name="reset" size={15}/>New experiment</button>}
       </div></div>
+    <ol className="phone-steps" aria-label="Experiment progress">
+      {["Video","Pivot","Analysis","Report"].map((label,index)=>{
+        const active=exp.result?3:exp.pivot?2:exp.size?1:0;
+        return <li key={label} aria-current={index===active?"step":undefined} className={index<active?"done":""}>
+          <span>{index+1}</span>{label}</li>;
+      })}
+    </ol>
     <div className="workgrid">
       <RecordingControls/>
       <Viewport/>

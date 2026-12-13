@@ -178,7 +178,12 @@
   .switches button { padding-inline: 7px; }
   .stage svg { height: 235px; }
 }
+.jump {display:none}
 @container (max-width: 740px) {
+  .jump {display:flex; min-height:44px; align-items:center; justify-content:center; color:var(--lavender); font-size:14px; font-weight:550; border-bottom:1px solid var(--line)}
+  .playback button, .playback select, .switches button {min-height:40px}
+  .parameter input[type=number] {font-size:16px; min-height:40px}
+  .playback button {min-width:40px}
   .workbench { grid-template-areas: "stage" "time" "phase" "settings"; grid-template-columns: 1fr; }
   .parameters, .phase { border-left: 0; }
   .parameters { border-top: 1px solid var(--line); }
