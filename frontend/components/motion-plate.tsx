@@ -25,17 +25,20 @@ type State = { theta: number; omega: number };
 
 // Symplectic velocity Verlet for an ideal, planar pendulum on a massless 1 m link.
 function integrate(initial: State, length: number, seconds: number) {
-  const result = [initial];
+  const result = new Float64Array(Math.round(seconds * HZ) + 1);
+  result[0] = initial.theta;
+  let forecastOmega = initial.omega;
   let { theta, omega } = initial;
   let acceleration = -GRAVITY / length * Math.sin(theta);
-  for (let i = 0; i < Math.round(seconds * HZ); i++) {
+  for (let i = 0; i < result.length - 1; i++) {
     omega += acceleration / (2 * HZ);
     theta += omega / HZ;
     acceleration = -GRAVITY / length * Math.sin(theta);
     omega += acceleration / (2 * HZ);
-    result.push({ theta, omega });
+    result[i + 1] = theta;
+    if (i + 1 === FORECAST_START * HZ) forecastOmega = omega;
   }
-  return result;
+  return { angles: result, forecastOmega };
 }
 
 function point(theta: number, radius = ARM) {
@@ -56,28 +59,38 @@ const svgPoint = (x: number, y: number) => x.toFixed(2) + "," + y.toFixed(2);
 
 function study(angle: number) {
   const range = (angle + 1) * RAD;
-  const states = integrate({ theta: angle * RAD, omega: 0 }, 1, DURATION);
+  const { angles: states, forecastOmega } = integrate({ theta: angle * RAD, omega: 0 }, 1, DURATION);
   // Start every forecast at the same known state. Only length varies.
-  const start = states[FORECAST_START * HZ];
-  const predictions = Array.from({ length: 9 }, (_, i) => integrate(start, 0.95 + i * 0.0125, DURATION - FORECAST_START));
+  const start = { theta: states[FORECAST_START * HZ], omega: forecastOmega };
+  // Retain only the plotted samples of the envelope, one trial at a time.
+  const high = new Float64Array((states.length - 1 - FORECAST_START * HZ) / 4 + 1).fill(-Infinity);
+  const low = new Float64Array(high.length).fill(Infinity);
+  const middle = new Float64Array(high.length);
+  for (let i = 0; i < 9; i++) {
+    const run = integrate(start, 0.95 + i * 0.0125, DURATION - FORECAST_START).angles;
+    for (let j = 0; j < run.length; j += 4) {
+      if (i === 4) middle[j / 4] = run[j];
+      high[j / 4] = Math.max(high[j / 4], run[j]);
+      low[j / 4] = Math.min(low[j / 4], run[j]);
+    }
+  }
   const reference: string[] = [];
   const forecast: string[] = [];
   const upper: string[] = [];
   const lower: string[] = [];
   for (let i = 0; i < states.length; i += 4) {
     const x = gx(i / HZ);
-    reference.push(svgPoint(x, gy(states[i].theta, range)));
-    const j = i - FORECAST_START * HZ;
+    reference.push(svgPoint(x, gy(states[i], range)));
+    const j = (i - FORECAST_START * HZ) / 4;
     if (j < 0) continue;
-    const angles = predictions.map(run => run[j].theta);
-    forecast.push(svgPoint(x, gy(angles[4], range)));
-    upper.push(svgPoint(x, gy(Math.max(...angles), range)));
-    lower.push(svgPoint(x, gy(Math.min(...angles), range)));
+    forecast.push(svgPoint(x, gy(middle[j], range)));
+    upper.push(svgPoint(x, gy(high[j], range)));
+    lower.push(svgPoint(x, gy(low[j], range)));
   }
-  const samples = states.flatMap((state, i) => {
-    if (i % (HZ / 8)) return [];
-    const theta = Math.round(state.theta / RAD) * RAD;
-    return [{ time: i / HZ, theta, x: gx(i / HZ), y: gy(theta, range), spatial: point(theta) }];
+  const samples = Array.from({ length: DURATION * 8 + 1 }, (_, index) => {
+    const time = index / 8;
+    const theta = Math.round(states[index * (HZ / 8)] / RAD) * RAD;
+    return { time, theta, x: gx(time), y: gy(theta, range), spatial: point(theta) };
   });
   return { states, range, samples, reference: reference.join(" "), forecast: forecast.join(" "), band: upper.concat(lower.reverse()).join(" ") };
 }
@@ -88,9 +101,9 @@ const Sphere = memo(function Sphere({ id }: { id: string }) {
   return <defs>
     <radialGradient id={id + "silk"} cx="33%" cy="23%" r="82%">
       <stop stopColor="#fffffe"/><stop offset=".14" stopColor="#e6e3f4"/>
-      <stop offset=".32" stopColor="#beb6d9"/><stop offset=".5" stopColor="#857da2"/>
-      <stop offset=".69" stopColor="#49425e"/><stop offset=".84" stopColor="#252334"/>
-      <stop offset=".92" stopColor="#353247"/><stop offset="1" stopColor="#b5a8dc"/>
+      <stop offset=".32" stopColor="#c2c7e9"/><stop offset=".5" stopColor="#797fac"/>
+      <stop offset=".69" stopColor="#393c68"/><stop offset=".84" stopColor="#171833"/>
+      <stop offset=".92" stopColor="#38365e"/><stop offset="1" stopColor="#b5a8dc"/>
     </radialGradient>
     <radialGradient id={id + "reflex"} cx="31%" cy="20%" r="74%">
       <stop stopColor="#fff"/><stop offset=".55" stopColor="#ddd4ff"/>
@@ -99,44 +112,46 @@ const Sphere = memo(function Sphere({ id }: { id: string }) {
     <radialGradient id={id + "halo"}>
       <stop stopColor="#c5b2fa" stopOpacity=".17"/><stop offset="1" stopColor="#9577df" stopOpacity="0"/>
     </radialGradient>
-    <linearGradient id={id + "filament"} x1="0" y1="0" x2="1" y2="1">
-      <stop stopColor="#ded9e9"/><stop offset=".53" stopColor="#a39db3"/><stop offset="1" stopColor="#fbf8ff"/>
+    <linearGradient id={id + "rim"} x1="0" y1="0" x2=".7" y2="1">
+      <stop stopColor="#f9f9ff"/><stop offset=".57" stopColor="#9b91cc"/>
+      <stop offset=".8" stopColor="#352a63"/><stop offset="1" stopColor="#c5b7ff"/>
     </linearGradient>
     <linearGradient id={id + "mount"} x2="0" y2="1">
       <stop stopColor="#f5edf9"/><stop offset=".36" stopColor="#b0a6c5"/>
       <stop offset="1" stopColor="#443f52"/>
     </linearGradient>
     <g id={id + "ball"}>
-      <circle r="28" fill={`url(#${id}silk)`} stroke="#c7bde2" strokeOpacity=".68" strokeWidth=".75"/>
+      <circle r="28" fill={`url(#${id}silk)`} stroke={`url(#${id}rim)`} strokeWidth="1.2"/>
       <ellipse cx="-7" cy="-14" rx="14" ry="5.6" transform="rotate(-32 -7 -14)" fill={`url(#${id}reflex)`} opacity=".56"/>
-      <path d="M-20 16 C-11 30 10 30 21 16" fill="none" stroke="#c8b9e1" strokeOpacity=".4" strokeWidth=".7"/>
+      <path d="M-21 14 C-11 30 11 30 22 13" fill="none" stroke="#c8b9ff" strokeOpacity=".55" strokeWidth="1"/>
+      <path d="M-16 -17 Q-9 -24 1 -23" stroke="#fff" strokeLinecap="round" strokeWidth="1.7" opacity=".85" fill="none"/>
     </g>
   </defs>;
 });
 
 const Graticule = memo(function Graticule({ id, angle }: { id: string; angle: number }) {
-  const release = point(angle * RAD);
+  const ticks = (major: boolean) => Array.from({length: 61}, (_, i) => {
+    const degrees = -60 + i * 2;
+    if ((degrees % 10 === 0) !== major) return "";
+    const a = point(degrees * RAD, ARM + 32);
+    const b = point(degrees * RAD, ARM + (major ? 41 : 36));
+    return `M${a.x} ${a.y}L${b.x} ${b.y}`;
+  }).join("");
   return <g className="mp-graticule">
-    <path d="M62 12h9m-4.5-4.5v9m481-4.5h9m-4.5-4.5v9" stroke="#82798e" opacity=".65" fill="none"/>
     <path d={`M${PIVOT_X} ${PIVOT_Y + 4}V270`} stroke="#b2a3c6" opacity=".43" strokeDasharray="3 5"/>
     <path d={arc(ARM, -60 * RAD, 60 * RAD)} stroke="#92839e" opacity=".46" fill="none" strokeDasharray="2 5"/>
     <path d={arc(ARM, -angle * RAD, angle * RAD)} stroke="#b28bff" opacity=".8" fill="none" strokeWidth="1.35"/>
-    <path d={arc(ARM + 28, -61 * RAD, 61 * RAD)} stroke="#8f819f" opacity=".38" fill="none"/>
-    {Array.from({ length: 61 }, (_, i) => {
-      const degrees = -60 + i * 2;
-      const from = point(degrees * RAD, ARM + 28);
-      const to = point(degrees * RAD, ARM + (degrees % 10 === 0 ? 35 : 31));
-      return <line key={degrees} x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="#a898bb" opacity={degrees % 10 === 0 ? ".75" : ".44"}/>;
-    })}
+    <path d={arc(ARM + 32, -61 * RAD, 61 * RAD)} stroke="#8f819f" opacity=".38" fill="none"/>
+    <path d={ticks(false)} stroke="#b0a5d6" opacity=".44"/>
+    <path d={ticks(true)} stroke="#c7bdf1" opacity=".86" strokeWidth="1.25"/>
     <g className="mp-svg-note">
-      <text x="305" y="291" textAnchor="middle">0°</text>
-      <text x="170" y="256" textAnchor="middle">−30°</text>
-      <text x="440" y="256" textAnchor="middle">+30°</text>
-      <path d="M94 24v219m-4-215 8-8m-8 227 8-8m4-215h43m-43 219h43" fill="none" stroke="#8e819c" opacity=".6"/>
-      <text x="85" y="136" textAnchor="middle" transform="rotate(-90 85 136)">L = 1.00 m</text>
+      <text x="305" y="303" textAnchor="middle">0°</text>
+      <text x="166" y="267" textAnchor="middle">−30°</text>
+      <text x="444" y="267" textAnchor="middle">+30°</text>
+      <path d="M65 24v219m-4-215 8-8m-8 227 8-8m4-215h45m-45 219h45" fill="none" stroke="#8e819c" opacity=".6"/>
+      <text x="54" y="136" textAnchor="middle" transform="rotate(-90 54 136)">L = 1.00 m</text>
       <path d="M319 22h39l12-10h40" fill="none" stroke="#948b9f" opacity=".6"/>
       <text x="416" y="16">Fixed pivot</text>
-      <path d={`M${release.x} ${release.y}h24l16 -16h32`} stroke="#9b88ba" fill="none" opacity=".64"/>
     </g>
     <path d="M282 12h46l-5 4h-36z" fill={`url(#${id}mount)`}/>
     <path d="M298 15h14l-3.5 8h-7z" fill={`url(#${id}mount)`}/>
@@ -145,28 +160,20 @@ const Graticule = memo(function Graticule({ id, angle }: { id: string; angle: nu
 
 function Pendulum({ data, time, angle, stage, id }: { data: Study; time: number; angle: number; stage: number; id: string }) {
   const index = Math.round(time * HZ);
-  const theta = data.states[index].theta;
+  const theta = data.states[index];
   const bob = point(theta);
   const label = point(theta / 2, 88);
   const sampleIndex = Math.floor(time * 8);
   const recent = data.samples.slice(Math.max(0, sampleIndex - 10), sampleIndex + 1);
-  return <svg className="mp-scene" viewBox="32 0 550 298" role="img" aria-label="Simulated pendulum with a fixed pivot, angular scale and recent motion trail">
+  return <svg className="mp-scene" viewBox="30 0 550 314" role="img" aria-label="Simulated pendulum with a fixed pivot, angular scale and recent motion trail">
     <Sphere id={id}/>
     <Graticule id={id} angle={angle}/>
-    {[0.60, 0.45, 0.30, 0.16].map((delay, i) => {
-      // Time reversal is valid for release from rest in this undamped model.
-      const prior = data.states[Math.abs(index - Math.round(delay * HZ))];
-      const ghost = point(prior.theta);
-      return <g key={delay} opacity={0.07 + i * 0.045}>
-        <line x1={PIVOT_X} y1={PIVOT_Y} x2={ghost.x} y2={ghost.y} stroke="#a697c2" strokeWidth=".8"/>
-        <use href={`#${id}ball`} x={ghost.x} y={ghost.y}/>
-      </g>;
-    })}
-    {stage >= 1 && recent.map((sample, i) => <circle key={sample.time} cx={sample.spatial.x} cy={sample.spatial.y} r="2.3" fill="#cbacff" opacity={(i + 2) / (recent.length + 1)}/>)}
+    {stage >= 1 && <path d={recent.map(s => `M${s.spatial.x} ${s.spatial.y}h.01`).join("")}
+      fill="none" stroke="#ded7ff" strokeWidth="4" strokeLinecap="round"/>}
     <path d={`M${PIVOT_X} ${PIVOT_Y} L${point(0, 65).x} ${point(0, 65).y} ${arc(65, 0, theta).replace(/^M[^A]+/, "")}Z`} fill="#b29ae2" opacity=".09"/>
     <path d={arc(65, 0, theta)} fill="none" stroke="#ba9ae8" strokeWidth="1.2"/>
     {Math.abs(theta) > 0.15 && <text className="mp-theta" x={label.x} y={label.y} textAnchor="middle">θ</text>}
-    <line x1={PIVOT_X} y1={PIVOT_Y} x2={bob.x} y2={bob.y} stroke={`url(#${id}filament)`} strokeWidth="2.1"/>
+    <path d={`M${PIVOT_X} ${PIVOT_Y} L${bob.x} ${bob.y}`} stroke="#e1ddfa" strokeWidth="1.65" />
     <circle cx={PIVOT_X} cy={PIVOT_Y} r="4.8" fill="#58505f" stroke="#c9c1d1" strokeWidth=".9"/>
     <circle cx={PIVOT_X - .4} cy={PIVOT_Y - .6} r="1.8" fill="#f6eefe"/>
     <g transform={`translate(${bob.x} ${bob.y})`}>
@@ -193,13 +200,13 @@ const ChartPaths = memo(function ChartPaths({ data, id }: { data: Study; id: str
       <polyline points={data.reference} fill="none" stroke="#bd92ff" strokeWidth="1.8"/>
     </g>
     <g className="mp-graph-samples" clipPath={`url(#${id}samples)`}>
-      {data.samples.map(s => <circle key={s.time} cx={s.x} cy={s.y} r="1.9" fill="#cfabfc" stroke="#211829" strokeWidth=".6"/>)}
+      <path d={data.samples.map(s => "M"+svgPoint(s.x,s.y)+"h.01").join("")} fill="none" stroke="#cfabfc" strokeWidth="3.8" strokeLinecap="round"/>
     </g>
   </>;
 });
 
 function Trace({ data, time, stage, id, seek }: { data: Study; time: number; stage: number; id: string; seek: (t: number) => void }) {
-  const current = data.states[Math.round(time * HZ)].theta;
+  const current = data.states[Math.round(time * HZ)];
   const x = gx(time);
   function scrub(event: PointerEvent<SVGSVGElement>) {
     const svg = event.currentTarget;
@@ -209,7 +216,7 @@ function Trace({ data, time, stage, id, seek }: { data: Study; time: number; sta
     seek(Math.max(0, Math.min(DURATION, (local.x - graph.left) * DURATION / (graph.right - graph.left))));
   }
   return <div className="mp-trace" data-stage={stage}>
-    <div className="mp-trace-heading"><span><i aria-hidden="true"/>Angular displacement</span><output>{(current / RAD).toFixed(1)}° <b>/</b> {time.toFixed(2)} s</output></div>
+    <div className="mp-trace-heading"><span>Angle over time</span><output>{(current / RAD).toFixed(1)}° <b>/</b> {time.toFixed(2)} s</output></div>
     <svg className="mp-chart" viewBox="0 0 600 74" role="slider" tabIndex={0} aria-label="Illustrative pendulum timeline" aria-valuemin={0} aria-valuemax={DURATION} aria-valuenow={Number(time.toFixed(2))} aria-valuetext={`${time.toFixed(2)} seconds, ${(current / RAD).toFixed(1)} degrees`}
       onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); scrub(e); }}
       onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) scrub(e); }}
@@ -274,7 +281,7 @@ export default function MotionPlate() {
     let lastPaint = -Infinity;
     let frame = 0;
     const animate = (now: number) => {
-      if (now - lastPaint >= 1000 / 32) {
+      if (now - lastPaint >= 1000 / 60 - .5) {
         lastPaint = now;
         clock.current = Math.min(DURATION, from + Math.max(0, now - startTime) / 1000);
         setTime(clock.current);
@@ -299,7 +306,7 @@ export default function MotionPlate() {
     setPlaying(value => !value);
   }
   return <section id="simulation" ref={plate} className="motion-plate" aria-label="Illustrative pendulum simulation">
-    <div className="mp-heading"><span><i aria-hidden="true"/>Pendulum study</span><span className="mp-mode">Illustrative simulation</span></div>
+    <div className="mp-heading"><span>Simple pendulum</span><span className="mp-mode">Illustrative simulation</span></div>
     <Pendulum data={data} angle={angle} time={time} stage={stage} id={id}/>
     <div className="mp-controls">
       <div className="mp-transport">

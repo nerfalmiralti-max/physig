@@ -34,7 +34,7 @@ function RecordingControls() {
     const start=Date.now(), timer=window.setInterval(()=>setElapsed(Math.floor((Date.now()-start)/1000)),1000);
     return ()=>clearInterval(timer);
   },[locked]);
-  const hint = !file ? "Choose a video or load the example." :
+  const hint = !file ? "Mark the suspension point in the first frame." :
     !size ? error?"Choose a playable video to continue.":"Waiting for the first video frame." :
     coords.some(v=>!v) ? "Select the suspension point in the frame or enter both coordinates." :
     !pivot ? `Use whole pixels. X ranges from 0 to ${size.width-1} and Y from 0 to ${size.height-1}.` :
@@ -129,9 +129,9 @@ function Viewport() {
   const path = size ? rows.slice(Math.max(0,cursor-18),cursor+1) : [];
   return <section className={"field panel"+(size && size.height>size.width?" portrait":"")} aria-label="Observation field">
     <div className="phone-pivot"><h3>{(size || result) && <span className="step">2</span>}
-      {result?"Tracking view":size?pivot?"Check the pivot":"Mark the pivot":file?"Video preview":"Recording guide"}</h3>
+      {result?"Tracking view":size?pivot?"Check the pivot":"Mark the pivot":file?"Video preview":"Camera setup"}</h3>
       <Link href="/docs#pivot">Guide <Icon name="arrow" size={13}/></Link>
-      {!file && !result && <p>Keep the fixed support and the moving bob in view. Choose a video above to start.</p>}
+      {!file && !result && <p>Keep the camera still. Frame the pivot and the full swing from straight ahead.</p>}
       {size && !result && !locked && !pivot && <p>Tap the fixed point where the thread hangs. The bob moves below it.</p>}
     </div>
     <div className="panel-heading"><h2><Icon name="scope"/>Observation field</h2><span className="screen-status">{detached?"Local report":file?point?"Tracking overlay":"Video input":"Setup schematic"}</span></div>

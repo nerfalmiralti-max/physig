@@ -46,25 +46,25 @@ export default function DotBackdrop() {
       {enabled && (
         <Suspense fallback={null}>
           <DotField
-            gradientFrom="#5227FF"
-            gradientTo="#FF9FFC"
+            gradientFrom="#7662d0"
+            gradientTo="#b5acfa"
             gradientAngle={135}
-            dotRadius={1.15}
-            dotSpacing={19}
+            dotRadius={1.32}
+            dotSpacing={22}
             pattern="grid"
             cursorRadius={220}
             bulgeStrength={0.45}
-            twist={8}
+            twist={9}
             glowColor="#B8A5FF"
             glowRadius={150}
-            glowIntensity={0.65}
-            baseOpacity={0.46}
-            waveAmplitude={3}
-            speed={0.4}
+            glowIntensity={0.85}
+            baseOpacity={0.42}
+            waveAmplitude={0}
+            speed={0}
             interactive
             holdToZoom={false}
             intro
-            maxDevicePixelRatio={1.5}
+            maxDevicePixelRatio={1.15}
           />
         </Suspense>
       )}

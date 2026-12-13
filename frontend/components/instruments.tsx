@@ -38,14 +38,15 @@ export function SetupDiagram() {
       <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 7 7-7" stroke="#aabbcf" strokeWidth="1"/></pattern>
     </defs>
     <g fill="none" stroke="#88a4bd" strokeWidth="1.2">
-      <path d="M320 51V268" strokeDasharray="3 6"/><path d="M177 188Q320 325 463 188" strokeDasharray="4 6"/>
-      <path d="m320 53-143 135m143-135-75 182" strokeDasharray="4 6" opacity=".35"/>
-      <circle cx="177" cy="188" r="10" opacity=".5"/><circle cx="245" cy="235" r="10" opacity=".35"/>
+        <path d="M320 53V268" strokeDasharray="3 6"/><path d="M190 200A196.237 196.237 0 0 0 450 200" strokeDasharray="4 6"/>
+        <path d="M320 53L190 200" strokeDasharray="4 6" opacity=".5"/>
+        <circle cx="190" cy="200" r="16" opacity=".6" strokeDasharray="3 3"/>
       <rect x="296" y="34" width="48" height="8" fill="url(#hatch)" stroke="none"/><path d="M295 43h50" stroke="#d4e5ee" strokeWidth="2"/>
-      <path d="M320 53l130 147" stroke="#dcd3ed" strokeWidth="2.5"/><circle cx="320" cy="52" r="5" fill="#c7dbe6"/>
-      <path d="M320 105q21 0 35-13" stroke="#c0a3f2"/><path d="M343 52h48m76 149h43" stroke="#a8bac6"/>
+        <path d="M320 53l130 147" stroke="#dcd3ed" strokeWidth="2.5"/><circle cx="320" cy="53" r="5" fill="#c7dbe6"/>
+        <circle cx="320" cy="53" r="13" stroke="#b8a5ff" opacity=".7"/>
+        <path d="M320 105A52 52 0 0 0 354.45 91.95" stroke="#c0a3f2"/><path d="M343 53h48m76 147h33" stroke="#a8bac6"/>
       <circle cx="450" cy="200" r="16" fill="url(#bob)" stroke="#a699c6"/>
     </g>
-    <g fill="#cbd6e1" fontFamily="monospace" fontSize="13"><text x="399" y="56">Pivot</text><text x="518" y="205">Bob</text><text x="335" y="124" fill="#c0a3f2">θ</text><text x="328" y="266">Vertical</text></g>
+    <g fill="#d4d4e8" fontFamily="Geist, Arial, sans-serif" fontSize="16"><text x="399" y="59">Pivot</text><text x="507" y="206">Bob</text><text x="338" y="128" fill="#c0a3f2">θ</text><text x="328" y="274">Vertical</text></g>
   </svg>;
 }

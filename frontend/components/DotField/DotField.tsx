@@ -65,7 +65,7 @@ interface Program {
   uniforms: Record<string, WebGLUniformLocation | null>;
 }
 
-const PIXEL_BUDGET = 2e6;
+const PIXEL_BUDGET = 510_000;
 const MAX_DOTS = 120000;
 const PATTERNS: Record<Pattern, number> = { grid: 0, hex: 1, spiral: 2, scatter: 3 };
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -491,7 +491,7 @@ const DotField = ({
       const ratio = Math.min(
         window.devicePixelRatio || 1,
         s.maxRatio,
-        Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight))
+        Math.sqrt((cssWidth < 500 ? 175_000 : PIXEL_BUDGET) / (cssWidth * cssHeight))
       );
       const width = Math.max(1, Math.round(cssWidth * ratio));
       const height = Math.max(1, Math.round(cssHeight * ratio));
@@ -512,16 +512,16 @@ const DotField = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (lost || !visible || !pageVisible) return;
       if (resizePending) {
         resizePending = false;
         applyResize();
       }
-      if (lost) return;
       const s = settingsRef.current;
       const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
       last = Math.max(last, now);
       if (!reduced) time += dt * s.speed;
-      if (focus < 1) focus = Math.min(1, focus + dt / 1.8);
+      if (focus < 1) focus = Math.min(1, focus + dt / 0.85);
 
       const tracking = s.interactive && pointer.inside;
       if (tracking && (!lens.ready || lens.presence < 0.01)) {
@@ -630,6 +630,7 @@ const DotField = ({
     const onPointerMove = (event: PointerEvent) => {
       if (!visible || !pageVisible || !settingsRef.current.interactive) return;
       const spot = locate(event);
+      if (!spot.inside && !pointer.inside) return;
       pointer.x = spot.x;
       pointer.y = spot.y;
       pointer.inside = spot.inside;
@@ -642,6 +643,14 @@ const DotField = ({
       pointer.y = spot.y;
       pointer.inside = spot.inside;
       pointer.down = spot.inside;
+      // A short tap can begin and end between two animation frames.
+      if (spot.inside && event.pointerType === 'touch') {
+        lens.x = spot.x;
+        lens.y = spot.y;
+        lens.vx = lens.vy = 0;
+        lens.ready = true;
+        lens.presence = 1;
+      }
       wake();
     };
     const onLeave = () => {

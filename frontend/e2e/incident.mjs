@@ -9,7 +9,10 @@ const production = "https://physig.vercel.app";
 const preview = "https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app";
 const local = "http://127.0.0.1:3000";
 const api = "https://physiq-api-6eft.onrender.com";
+const stage = "https://physiq-engine-stage.onrender.com";
+const branch = "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app";
 const mode = process.argv[2] || "public";
+const staging = mode==="stage" || mode==="branch";
 const browser = await chromium.launch({executablePath:process.env.PHYSIQ_TEST_BROWSER || undefined});
 const folder = "test-results/incident";
 await mkdir(folder,{recursive:true});
@@ -30,6 +33,29 @@ async function inspect(site,mobile,clip,submit,slow=false) {
   });
   try{
     assert.equal((await context.cookies()).length,0);
+    if(staging){
+      assert.equal(site,mode==="branch"?branch:preview);
+      assert.equal(createHash("sha256").update(await readFile(resolve("..",clip.path))).digest("hex"),clip.sha256);
+      row.testTarget=stage;
+      // Snapshot the bytes at delivery. The inspector can evict a routed response before export.
+      await page.addInitScript(()=>{
+        const send=XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.send=function(...args){
+          this.addEventListener("load",()=>{
+            if(this.status===200 && new URL(this.responseURL).pathname==="/analyze"){
+              window.analysisResponse=this.responseType==="json"?this.response:JSON.parse(this.responseText);
+            }
+          },{once:true});
+          return send.apply(this,args);
+        };
+      });
+      // Only the older preview needs a destination override. The branch build uses its real config.
+      if(mode==="stage")await page.route(api+"/**",route=>{
+        const url=new URL(route.request().url());
+        assert.ok(["/health","/analyze"].includes(url.pathname));
+        return route.continue({url:stage+url.pathname+url.search});
+      });
+    }
     const response=await page.goto(site,{timeout:60_000});
     row.page=response.status();
     row.cache=response.headers()["x-vercel-cache"];
@@ -76,7 +102,8 @@ async function inspect(site,mobile,clip,submit,slow=false) {
     row.origin=(await post.request().allHeaders()).origin;
     row.type=post.request().headers()["content-type"];
     row.allow=post.headers()["access-control-allow-origin"];
-    assert.equal(row.api,site===local?"http://127.0.0.1:8000":api);
+    if(staging)assert.equal(row.api,stage);
+    else assert.equal(row.api,site===local?"http://127.0.0.1:8000":api);
     assert.equal(row.allow,site);
     if(row.status!==200){await error.waitFor();row.error=(await error.innerText()).slice(0,230);return;}
     row.stage="export";
@@ -84,6 +111,14 @@ async function inspect(site,mobile,clip,submit,slow=false) {
     await button.waitFor();
     const [download]=await Promise.all([page.waitForEvent("download"),button.click()]);
     const {report,trajectory}=JSON.parse(await readFile(await download.path(),"utf8"));
+    if(staging){
+      assert.equal(report.service_measurements.backend_revision,process.env.PHYSIQ_EXPECT_REVISION);
+      assert.equal(report.input.search.mode,"hybrid-v1");
+      const delivered=await page.evaluate(()=>window.analysisResponse);
+      assert.ok(delivered,"Missing HTTPS response capture");
+      assert.deepEqual({report,trajectory},delivered);
+      row.exportMatchesResponse=true;
+    }
     assert.equal(report.input.sha256,createHash("sha256").update(await readFile(source)).digest("hex"));
     assert.equal(report.input.method,"learned");
     assert.equal(trajectory.length,report.input.decoded_frame_count);
@@ -111,12 +146,18 @@ try {
   }else{
     const fixtures=JSON.parse(await readFile("../artifacts/codec-probe/manifest.json","utf8"));
     const picks=process.argv.slice(3);
-    assert.ok(["calibrate","hosted","local","preview"].includes(mode));
-    if(["hosted","preview"].includes(mode))assert.ok(picks.length>0&&picks.length<=2);
+    assert.ok(["calibrate","hosted","local","preview","stage","branch"].includes(mode));
+    if(["hosted","preview"].includes(mode)||staging)assert.ok(picks.length>0&&picks.length<=2);
+    if(staging)assert.match(process.env.PHYSIQ_EXPECT_REVISION||"",/^[a-f0-9]{40}$/);
+    const site=mode==="branch"?branch:mode==="hosted"?production:["preview","stage"].includes(mode)?preview:local;
     for(const clip of fixtures.filter(f=>!picks.length||picks.includes(f.id))){
       if(mode==="calibrate")await inspect(local,false,clip,false);
-      await inspect(mode==="hosted"?production:mode==="preview"?preview:local,true,clip,mode!=="calibrate");
+      await inspect(site,true,clip,mode!=="calibrate");
     }
     assert.ok(rows.length);
+    if(staging){
+      assert.equal(rows.length,picks.length);
+      assert.ok(rows.every(r=>r.stage==="downloaded"&&r.cursor&&r.requestId));
+    }
   }
 }finally{await browser.close();}

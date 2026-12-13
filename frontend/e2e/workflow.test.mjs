@@ -330,6 +330,35 @@ test('visible WebGL field draws, respects its pixel budget and sleeps outside th
   t.diagnostic(`WebGL buffer ${pixels} pixels; offscreen draw count ${counts[0]} → ${counts[1]}`);
 });
 
+test('branch navigation follows links, folds and keeps the active route on mobile', async t=>{
+  const page=await openWorkspace(t,{width:1280,height:820});
+  const nav=page.getByRole('navigation',{name:'Main navigation'});
+  const current=nav.locator('a[aria-current=page]');
+  assert.equal(await current.innerText(),'Overview');
+  const resources=nav.getByRole('button',{name:'Resources'});
+  await resources.click();
+  assert.equal(await resources.getAttribute('aria-expanded'),'false');
+  await nav.getByRole('link',{name:'Documentation'}).waitFor({state:'hidden'});
+  await resources.press('Enter');
+  await nav.getByRole('link',{name:'Research',exact:true}).click();
+  await page.waitForURL('**/research');
+  assert.equal(await current.innerText(),'Research');
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  await snapshot(page,'branches-mobile',false);
+  await page.getByRole('button',{name:'Close navigation'}).click();
+  await nav.waitFor({state:'hidden'});
+  await page.getByRole('button',{name:'Open navigation'}).press('Enter');
+  assert.ok(await page.getByRole('button',{name:'Close navigation'}).evaluate(el=>el===document.activeElement));
+  await nav.getByRole('link',{name:'Simulator',exact:true}).click();
+  await page.waitForURL('**/simulation');
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  assert.equal(await current.innerText(),'Simulator');
+  await page.keyboard.press('Escape');
+  await nav.waitFor({state:'hidden'});
+  await fitsViewport(page);
+});
+
 test('seven direct routes, responsive navigation and offline assets', {timeout:120_000}, async t=>{
   const page=await openWorkspace(t,{width:1440,height:940});
   const origin=new URL(page.url()).origin;

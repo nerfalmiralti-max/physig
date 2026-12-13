@@ -6,16 +6,16 @@
   pointer-events: none;
   contain: strict;
   background: radial-gradient(circle, rgb(180 148 250 / 38%) 0.85px, transparent 1.3px)
-    center / 21.3px 21.3px;
-  mask-image: radial-gradient(ellipse at 74% 42%, #000 10%, rgb(0 0 0 / 75%) 46%, rgb(0 0 0 / 14%) 85%);
+    center / 24px 24px;
+  mask-image: radial-gradient(ellipse at 74% 42%, #000 8%, rgb(0 0 0 / 78%) 38%, rgb(0 0 0 / 34%) 85%);
 }
 
 .backdrop:has(canvas[data-drawn]) {
   background: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .backdrop {
-    mask-image: radial-gradient(ellipse at 72% 68%, #000 6%, rgb(0 0 0 / 65%) 52%, rgb(0 0 0 / 16%) 85%);
+    mask-image: radial-gradient(ellipse at 65% 62%, #000 8%, rgb(0 0 0 / 42%) 85%);
   }
 }
