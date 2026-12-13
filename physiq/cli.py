@@ -77,7 +77,7 @@ def read_observations(path: Path) -> list[dict]:
         return rows
 
 
-def _analysis(args: argparse.Namespace, out: Path) -> dict:
+def _analysis(args: argparse.Namespace, out: Path, *, render_plots: bool) -> dict:
     from .analysis import analyze_rows
     from .calibration import load_calibration
     from .recordings import TrialMetadata, score_annotations, tracking_overlay
@@ -110,7 +110,7 @@ def _analysis(args: argparse.Namespace, out: Path) -> dict:
         if args.annotations:
             fit["annotations"] = score_annotations(args.annotations, rows, fit, metadata)
         fit["overlay"] = tracking_overlay(args.input, out / "overlay.avi", rows, metadata)
-    report = export_report(out, metadata, rows, fit)
+    report = export_report(out, metadata, rows, fit, render_plots=render_plots)
     return {"out": str(args.out), "status": report["status"], "reason": report["reason"],
             "scientific_decision": report["scientific_decision"],
             "future_test_status": report["evaluation"]["future_test_status"],
@@ -118,7 +118,7 @@ def _analysis(args: argparse.Namespace, out: Path) -> dict:
             "warnings": [*metadata.get("warnings", []), *report["warnings"], *report["evaluation_warnings"]]}
 
 
-def _execute(args: argparse.Namespace, out: Path) -> dict:
+def _execute(args: argparse.Namespace, out: Path, *, render_plots: bool = True) -> dict:
     if args.command == "generate":
         case = scenario(args.profile, args.seed)
         if out.suffix.lower() != ".csv":
@@ -142,17 +142,17 @@ def _execute(args: argparse.Namespace, out: Path) -> dict:
         write_csv(out, ({"time_s": ti, "simulation_rad": yi, "kind": "unvalidated_counterfactual"}
                         for ti, yi in zip(t, y, strict=True)))
     else:
-        return _analysis(args, out)
+        return _analysis(args, out, render_plots=render_plots)
     return {"out": str(args.out)}
 
 
-def run(args: argparse.Namespace) -> dict:
+def run(args: argparse.Namespace, *, render_plots: bool = True) -> dict:
     if args.command == "benchmark":
         from .benchmark import benchmark
         return benchmark(args.config, args.out)
     directory = args.command in ("fit", "analyze", "recording")
     with artifact_stage(args.out, directory=directory) as staging:
-        return _execute(args, staging)
+        return _execute(args, staging, render_plots=render_plots)
 
 
 def main() -> int:

@@ -1,6 +1,7 @@
 """Run native decoding, model fitting and plotting outside the HTTP process."""
 
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -23,6 +24,11 @@ def main():
                 raise ValueError("Could not decode the video. Export an MP4 or WebM clip.")
             width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
             height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            rotation = cap.get(cv2.CAP_PROP_ORIENTATION_META)
+            Path("probe.json").write_text(json.dumps(dict(
+                width=width, height=height, fps=fps if math.isfinite(fps) else None,
+                rotation=rotation if math.isfinite(rotation) else None)), encoding="utf-8")
         finally:
             cap.release()
         if min(width, height) <= 0 or max(width, height) > 8192 or width * height > MAX_SOURCE_PIXELS:
@@ -31,7 +37,8 @@ def main():
             raise ValueError("Browser and decoder dimensions disagree. Export the video with rotation applied.")
         args = parser().parse_args(["analyze", video, "--pivot", str(u * (width - 1)),
                                     str(v * (height - 1)), "--max-width", "480", "--out", "result"])
-        run(args)
+        # The HTTP response carries JSON and CSV rows only. Render plots in the browser.
+        run(args, render_plots=False)
         if sys.platform.startswith("linux"):
             import resource
 

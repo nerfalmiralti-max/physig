@@ -68,8 +68,7 @@ def oscillation_errors(times, observed, prediction) -> dict:
     return result
 
 
-def export_report(out: Path, metadata: dict, rows: list[dict], fit: dict) -> dict:
-    from matplotlib.figure import Figure
+def export_report(out: Path, metadata: dict, rows: list[dict], fit: dict, *, render_plots: bool = True) -> dict:
     times = [row["time_s"] for row in rows]
     angles = [row["theta_rad"] for row in rows]
     prediction = fit["prediction"]
@@ -104,6 +103,12 @@ def export_report(out: Path, metadata: dict, rows: list[dict], fit: dict) -> dic
         residual = pred - row["theta_rad"] if pred is not None and row["theta_rad"] is not None else None
         series.append({**row, "segment": segment, "simulation_rad": pred, "residual_rad": residual})
     write_csv(out / "trajectory.csv", series)
+    report["artifact_sha256"] = {"trajectory.csv": digest(out / "trajectory.csv")}
+    if not render_plots:
+        write_json(out / "report.json", report)
+        return report
+    from matplotlib.figure import Figure
+
     fig = Figure(figsize=(9, 8), layout="constrained")
     ax, resid, scores = fig.subplots(3, 1, gridspec_kw={"height_ratios": [2, 1, 1]})
     if rows and "theta_raw_rad" in rows[0]:
@@ -128,7 +133,7 @@ def export_report(out: Path, metadata: dict, rows: list[dict], fit: dict) -> dic
     scores.set(xlabel="Candidate equation", ylabel="Validation RMSE (rad)")
     fig.suptitle(f"Pendulum identification · {fit['status']}")
     fig.savefig(out / "diagnostics.png", dpi=120)
-    report["artifact_sha256"] = {name: digest(out / name) for name in ("trajectory.csv", "diagnostics.png")}
+    report["artifact_sha256"]["diagnostics.png"] = digest(out / "diagnostics.png")
     if "calibration" in fit:
         sensitivity = Figure(figsize=(8, 3.6), layout="constrained")
         k_panel, c_panel = sensitivity.subplots(1, 2)
