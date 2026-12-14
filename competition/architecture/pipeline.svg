@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 362" font-family="Arial,sans-serif" font-size="17" fill="#262540" role="img" aria-label="Video from a tripod or proposed Lab-01 goes to the browser and isolated scientific worker. Visual observations feed fitting and reporting. Offline processing uses the same Python science.">
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6c6095"/></marker></defs>
+<path d="M0 0H810V362H0Z" fill="#f4f3fa"/>
+<g fill="#4e368d" font-weight="bold" font-size="16"><text x="22" y="31">RECORD</text><text x="286" y="31">MEASURE</text><text x="549" y="31">ANALYZE</text></g>
+<g stroke="#6c6095" stroke-width="2" fill="none" marker-end="url(#tip)"><path d="M249 21H272"/><path d="M512 21H535"/><path d="M24 132V158"/><path d="M286 132V158"/><path d="M549 132V158"/></g>
+<g font-weight="bold" font-size="20"><text x="22" y="69">Phone or Lab-01*</text><text x="286" y="69">Isolated worker</text><text x="549" y="69">Three equations</text><text x="22" y="188">Next.js laboratory</text><text x="286" y="188">Visual evidence</text><text x="549" y="188">Decision and report</text></g>
+<g><text x="22" y="98">Fixed camera and pivot</text><text x="22" y="121">Independent references</text><text x="286" y="98">Decode timed frames</text><text x="286" y="121">Local or full search</text><text x="549" y="98">Fit, compare, hold out</text><text x="549" y="121">Estimate uncertainty</text><text x="22" y="219">Mark pivot and send video</text><text x="22" y="242">to the Python API</text><text x="286" y="219">Score patches by SVM</text><text x="286" y="242">Keep angles and gaps</text><text x="549" y="219">Show ambiguity or refusal</text><text x="549" y="242">Export forecast if available</text></g>
+<path d="M0 268H810V362H0Z" fill="#211d3f"/>
+<g fill="#fff"><text x="22" y="302" font-size="18">Offline demo   /   Local browser and API run on one computer after installation.</text>
+<text x="22" y="336" fill="#d7d0fa">* Lab-01 is optional. The proposed fixture still needs physical testing.</text></g></svg>

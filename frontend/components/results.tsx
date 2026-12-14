@@ -20,7 +20,7 @@ const classes: Record<string, string> = {
 };
 
 function allWarnings(report: Report) {
-  return [...new Set([...(report.input.warnings??[]), ...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
+  return [...new Set([...(report.input.warnings??[]), ...(report.calibration?.warnings??[]), ...report.warnings, ...report.evaluation_warnings, ...report.reliability.warnings])];
 }
 
 function ModelDecision({ report }: { report: Report }) {
@@ -50,8 +50,14 @@ function Equation({ report }: { report: Report }) {
 
 function Calibration({ report }: { report: Report }) {
   const { clock, geometry, physical_interpretation } = report.scientific_decision;
-  return <dl className="sci-calibration">{[["Clock", clock], ["Geometry", geometry], ["Physical interpretation", physical_interpretation]].map(([key, value]) =>
-    <div key={key}><dt>{key}</dt><dd>{human(value)}</dd></div>)}</dl>;
+  const gravity=report.calibration?.derived?.gravity_m_s2;
+  return <dl className="sci-calibration">
+    <div><dt>Tracker</dt><dd>{report.input.method==="nut"?"nut-v1 · experimental":"Standard SVM"}</dd></div>
+    {[["Clock", clock], ["Geometry", geometry], ["Physical interpretation", physical_interpretation]].map(([key, value]) =>
+      <div key={key}><dt>{key}</dt><dd>{human(value)}</dd></div>)}
+    {report.input.measurements?.length_m!=null && <div><dt>Conditional g</dt><dd>{gravity?measured(gravity.value,4,"m/s²"):"Withheld"}</dd></div>}
+    {gravity && <div><dt>g range (m/s²)</dt><dd>{gravity.range?gravity.range.map(v=>measured(v,4)).join(" – "):"Unavailable"}</dd></div>}
+  </dl>;
 }
 
 export function ResultInspector({ data }: { data: Analysis | null }) {

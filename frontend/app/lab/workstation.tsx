@@ -5,6 +5,7 @@ import { useExperiment } from "../../components/experiment-session";
 import { Icon, SetupDiagram } from "../../components/instruments";
 import Results, { ResultInspector } from "../../components/results";
 import { nearest } from "../../components/scientific-lens";
+import MeasurementControls from "./measurement-controls";
 import "./workspace.css";
 
 function Recovery({message}:{message:string}) {
@@ -38,7 +39,8 @@ function RecordingControls() {
     !size ? error?"Choose a playable video to continue.":"Waiting for the first video frame." :
     coords.some(v=>!v) ? "Select the suspension point in the frame or enter both coordinates." :
     !pivot ? `Use whole pixels. X ranges from 0 to ${size.width-1} and Y from 0 to ${size.height-1}.` :
-    result ? "Changing the pivot clears this analysis." :
+    exp.settings.error ? "Check advanced calibration before analysis." :
+    result ? "Changing the pivot or settings clears this analysis." :
     locked ? "Keep this page open while the video is analyzed." :
     `Pivot at (${pivot.x}, ${pivot.y}) px. Ready to analyze.`;
 
@@ -75,9 +77,10 @@ function RecordingControls() {
             onChange={e=>exp.calibrate(coords.map((value,j)=>i===j?e.target.value:value))}/>px</label>)}</div>
         <p id="run-hint">{detached?"Reattach the source video to recalibrate or repeat analysis.":hint}</p>
       </div>
+      {size && <MeasurementControls disabled={locked || loading || !file}/>}
       {file && size && !result && !phase && exp.duration>5 && size.height>=720 &&
         <p className="budget-note">Long or high-resolution clips can exceed the hosted time limit. For a first test, try a 5-second copy. Keep the original for offline analysis.</p>}
-      {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
+      {!detached && <button className="run" aria-describedby="run-hint" disabled={!pivot || !size || locked || loading || !!exp.settings.error} onClick={exp.run}><Icon name="wave"/>{locked?"Analysis running":"Run analysis"}<Icon name="arrow"/></button>}
       {phase && <div className="job"><span role="status">{phase}</span><span>{elapsed} s</span><button onClick={exp.cancel}>Cancel</button></div>}
       {phase && elapsed>15 && <p className="budget-note">The server may take a minute to start. Processing has a separate 120-second limit.</p>}
       {error && size && <Recovery key={error} message={error}/>}
@@ -95,6 +98,9 @@ function Viewport() {
   const rows = result?.trajectory ?? [];
   const cursor = nearest(rows,time);
   const point = rows[cursor];
+  // Charts use calibrated seconds. Media seeks must stay on the original decoder timeline.
+  const mediaTime = point?.recorded_time_s ?? time;
+  const physicalEnd = rows.at(-1)?.time_s ?? duration;
   const locked = Boolean(phase);
   const detached = result && !src;
   useEffect(()=>{
@@ -107,8 +113,8 @@ function Viewport() {
   },[src,size,setError]);
   useEffect(()=>{
     const v=video.current;
-    if(v && !playing && v.readyState>0 && Math.abs(v.currentTime-time)>.0005)v.currentTime=time;
-  },[time,playing,src]);
+    if(v && !playing && v.readyState>0 && Math.abs(v.currentTime-mediaTime)>.0005)v.currentTime=mediaTime;
+  },[mediaTime,playing,src]);
   useEffect(()=>{
     if (phase || result) { video.current?.pause();setPlaying(false); }
   },[phase,result]);
@@ -153,7 +159,7 @@ function Viewport() {
                 }
                 setSize({width:v.videoWidth,height:v.videoHeight});
                 setDuration(Number.isFinite(v.duration)?v.duration:0);
-                if(time>0)v.currentTime=time;
+                if(mediaTime>0)v.currentTime=mediaTime;
               }}
               onError={()=>{setSize(null);setError("This browser could not preview the video. Try H.264 MP4 or VP8 WebM.");}}/>
             {size && point && <svg className="observation-path" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true">
@@ -167,7 +173,7 @@ function Viewport() {
     <div className="field-foot">{size && src ? <>
       {!result && <button title="Preview playback" aria-label={playing?"Pause recording":"Play recording"} onClick={()=>{const v=video.current;if(v)playing?v.pause():void v.play().catch(()=>setError("This recording cannot play in this browser."));}}><Icon name={playing?"pause":"play"} size={14}/></button>}
       <span>{size.width} × {size.height} px</span>
-      <label>Inspect frame <input aria-label="Inspect recording time" type="range" min="0" max={duration} step=".001" value={time} disabled={!duration || locked} onChange={e=>seek(Number(e.target.value))}/></label>
+      <label>Inspect frame <input aria-label="Inspect recording time" type="range" min="0" max={physicalEnd} step=".001" value={time} disabled={!physicalEnd || locked} onChange={e=>seek(Number(e.target.value))}/></label>
       <span>{time.toFixed(3)} s</span></> : <><span>{detached?"Report only":"Reference geometry"}</span><span>θ from downward vertical</span></>}</div>
   </section>;
 }

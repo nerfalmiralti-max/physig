@@ -15,3 +15,5 @@ playwright-report/
 test-results/
 /data/real/
 /artifacts/real/
+/datasets/physiq-real/*
+!/datasets/physiq-real/README.md

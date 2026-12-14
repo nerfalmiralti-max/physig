@@ -1,6 +1,6 @@
 # Recording a real pendulum trial
 
-**Status on 2026-12-13** — The software workflow has run on synthetic video. Independent smartphone trials, student annotations and validation of the Lab-01 Mini M14 nut remain pending. The settings below are a proposed design. No trial count in this protocol is a measured result.
+**2026-12-14 update.** Start with the [phase 6–7 recording checklist and sealed study workflow](FIELD_STUDY.md) and [private directory guide](../datasets/physiq-real/README.md). The current study plan calls for a four-release pilot, then separate development and locked sessions. The locked baseline targets three lengths, four angles and two lights with three releases per feasible cell, up to 72 trials. The software workflow has run on synthetic video. Independent smartphone trials, student annotations and validation of the Lab-01 Mini M14 nut remain pending. No trial count in this protocol is a measured result.
 
 ## First recording
 
@@ -11,7 +11,9 @@
 5. In a decoded frame at the original image dimensions, click the center of the pivot. Record its `(x, y)` coordinates in pixels, with the origin at top left, x rightward and y downward. Repeat the click to estimate placement uncertainty. The rest position should lie directly below the pivot. If the two ruler marks span a known distance, their distance in metres divided by their separation in pixels gives a local in-plane scale. Camera tilt, lens distortion and different depths violate a single uniform scale.
 6. Complete the blinded packet below before running analysis or opening a tracking overlay. In this coordinate system the inferred angle is `atan2(x_bob − x_pivot, y_bob − y_pivot)`. A varying apparent radius is a reason to inspect camera alignment, motion outside the plane, motion blur and mistaken tracking.
 
-## Acquisition matrix
+## Earlier exploratory matrix
+
+This smaller design remains available for development. It does not replace the locked protocol. The legacy single-recording commands below use a binary visibility CSV. Use the [new annotation tool](FIELD_STUDY.md) for ambiguous observations and the four-arm study.
 
 Reserve distinct **whole sessions** for `development` and `locked_evaluation` before capture. Repeat the planned design on a different day with the camera remounted and the lengths remeasured. Keep every original, derivative and annotation from one release in one split. Change a single factor at a time in the smaller comparison blocks.
 

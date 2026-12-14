@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {chromium, devices} from "playwright";
+import {readFile} from "node:fs/promises";
+
+const site=process.env.PHYSIQ_TEST_URL || "http://127.0.0.1:3000";
+const local=site==="http://127.0.0.1:3000";
+const api=local?"http://127.0.0.1:8000":"https://physiq-engine-stage.onrender.com";
+
+test("optional measurements, experimental tracker and restored report agree with the API", {timeout:300000}, async t=>{
+  const browser=await chromium.launch({executablePath:process.env.PHYSIQ_TEST_BROWSER || undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({...devices["Pixel 5"],acceptDownloads:true});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const button=name=>page.getByRole("button",{name,exact:true});
+  const field=name=>page.getByRole(["Tracking method","Geometry","Release method"].includes(name)?"combobox":"textbox",{name,exact:true});
+  const lab=await page.goto(site+"/lab");
+  assert.equal(lab.status(),200);
+  await button("Load example").tap();
+  await button("Use example pivot").tap();
+  const run=button("Run analysis");
+  const tracker=field("Tracking method");
+  assert.equal(await tracker.inputValue(),"learned");
+  await tracker.selectOption("nut");
+  await page.getByText("Advanced calibration",{exact:true}).tap();
+  await field("Length bound (m)").fill("0.001");
+  assert.ok(await run.isDisabled());
+  await field("Measured length (m)").fill("0,3");
+  assert.ok(await run.isEnabled());
+  await field("Reference distance (m)").fill("0.1");
+  assert.ok(await run.isDisabled());
+  await field("Reference span (px)").fill("50");
+  await field("Geometry").selectOption("frontoparallel_assumed");
+  await field("Vertical offset (°)").fill("-1");
+  await field("Initial angle (°)").fill("30");
+  await field("Release method").selectOption("manual");
+  await field("Clock reference").fill("Тест timer");
+  assert.ok(await run.isDisabled());
+  await field("Video interval (s)").fill("5");
+  await field("Reference interval (s)").fill("2.5");
+  await field("Relative clock bound").fill("1");
+  assert.ok(await run.isDisabled());
+  await field("Relative clock bound").fill("0.001");
+  assert.ok(await run.isEnabled());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const [res]=await Promise.all([page.waitForResponse(r=>r.request().method()==="POST" &&
+    r.url().startsWith(api+"/analyze?"), {timeout:245000}),run.tap()]);
+  assert.equal(res.status(),200);
+  const sent=JSON.parse(res.request().headers()["x-physiq-calibration"]);
+  assert.equal(sent.length_m,.3);
+  assert.equal(sent.length_source,"measured");
+  assert.equal(sent.clock.reference,"Тест timer");
+  assert.equal(sent.release_method,"manual");
+  assert.equal(sent.vertical_rad,-Math.PI/180);
+  assert.ok(Math.abs(sent.initial_angle_rad-Math.PI/6)<1e-12);
+  assert.ok(!("vertical_bound_rad" in sent));
+  const body=await res.json();
+  assert.equal(body.report.input.method,"nut");
+  assert.deepEqual(body.report.input.measurements,sent);
+  // Physical time and decoder timestamps differ for an independently measured slow-motion clip.
+  const mid=body.trajectory[100];
+  assert.ok(Math.abs(mid.time_s*2-mid.recorded_time_s)<.0001);
+  await page.getByLabel("Inspect recording time").evaluate((el,t)=>{
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(el,String(t));
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+  },mid.time_s);
+  await page.waitForFunction(t=>Math.abs(document.querySelector("video").currentTime-t)<.002,mid.recorded_time_s,{timeout:4000});
+  if(!local) assert.equal(body.report.service_measurements.backend_revision,process.env.PHYSIQ_EXPECT_REVISION);
+  const [download]=await Promise.all([page.waitForEvent("download"),button("Export report").tap()]);
+  const saved=JSON.parse(await readFile(await download.path(),"utf8"));
+  assert.deepEqual(saved.report,body.report);
+  assert.deepEqual(saved.trajectory,body.trajectory);
+  await button("Save experiment").tap();
+  await page.getByText(/Report saved in this browser/).waitFor();
+  await page.reload();
+  await button("Export report").waitFor();
+  assert.equal(await tracker.inputValue(),"nut");
+  await page.getByText("Advanced calibration",{exact:true}).tap();
+  assert.equal(Number(await field("Measured length (m)").inputValue()),.3);
+  await button("New experiment").tap();
+  await button("Load example").tap();
+  await button("Use example pivot").tap();
+  assert.equal(await tracker.inputValue(),"learned");
+  if (!(await field("Measured length (m)").isVisible())) await page.getByText("Advanced calibration",{exact:true}).tap();
+  assert.equal(await field("Measured length (m)").inputValue(),"");
+  assert.deepEqual(errors,[]);
+  t.diagnostic(JSON.stringify({site,api,status:res.status(),id:res.headers()["x-request-id"],tracker:body.report.input.method,
+    frames:body.trajectory.length,decision:body.report.scientific_decision.model_status,revision:body.report.service_measurements.backend_revision,
+    sha:body.report.input.sha256,downloadMatches:true,restored:true}));
+});

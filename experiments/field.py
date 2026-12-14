@@ -12,7 +12,7 @@ import cv2
 
 from physiq.io import artifact_stage, write_csv, write_json
 from physiq.reporting import digest
-from physiq.vision import MAX_FILE_BYTES, MAX_FRAMES, MAX_SOURCE_PIXELS
+from physiq.vision import MAX_DURATION_S, MAX_FILE_BYTES, MAX_FRAMES, MAX_SOURCE_PIXELS, VideoClock
 
 
 def prepare(video: Path, frames: list[str], out: Path) -> None:
@@ -30,7 +30,12 @@ def prepare(video: Path, frames: list[str], out: Path) -> None:
     with artifact_stage(out, directory=True) as stage:
         cap = cv2.VideoCapture(str(video))
         size, count = None, 0
+        times, sources, hashes = [], [], []
         try:
+            if not cap.isOpened():
+                raise ValueError("Could not open the blind source.")
+            clock = VideoClock(cap.get(cv2.CAP_PROP_FPS))
+            pts = cap.getBackendName() == "FFMPEG" and hasattr(cv2, "CAP_PROP_PTS")
             while True:
                 ok, image = cap.read()
                 if not ok:
@@ -39,11 +44,19 @@ def prepare(video: Path, frames: list[str], out: Path) -> None:
                 if w*h > MAX_SOURCE_PIXELS or count >= MAX_FRAMES or (size and size != (w, h)):
                     raise ValueError("Video exceeds the frame budget or changes size.")
                 size = w, h
+                time_s, source = clock.advance(cap.get(cv2.CAP_PROP_POS_MSEC),
+                                               cap.get(cv2.CAP_PROP_PTS) if pts else None)
+                if time_s > MAX_DURATION_S + 1e-6:
+                    raise ValueError("Video exceeds the engine time budget.")
                 if count in selected:
                     ok, data = cv2.imencode(".png", image)
                     if not ok:
                         raise ValueError("Cannot save a reference frame.")
-                    (stage / f"{count:04}.png").write_bytes(bytes(data))
+                    path = stage / f"{count:04}.png"
+                    path.write_bytes(bytes(data))
+                    hashes.append(digest(path))
+                    times.append(time_s)
+                    sources.append(source)
                 count += 1
         finally:
             cap.release()
@@ -52,7 +65,8 @@ def prepare(video: Path, frames: list[str], out: Path) -> None:
         write_csv(stage / "marks.csv", (dict(annotator="", frame_index=i, visible="", x_px="", y_px="",
                                              pivot_x_px="", pivot_y_px="", event="") for i in sorted(selected)))
         write_json(stage / "packet.json", dict(sha256=digest(video), width=w, height=h,
-                                               decoded_frame_count=count, frames=sorted(selected)))
+                                               decoded_frame_count=count, frames=sorted(selected),
+                                               times_s=times, time_sources=sources, png_sha256=hashes))
 
 
 def period_metrics(rows: list[dict], reference_s: float | None) -> dict:
@@ -73,7 +87,7 @@ def period_metrics(rows: list[dict], reference_s: float | None) -> dict:
     return dict(estimate_s=estimate, cycles=len(periods), reference_s=reference_s, error_s=error)
 
 
-def observer_metrics(rows: list[dict], marks: dict, tolerance_px: float) -> dict:
+def observer_metrics(rows: list[dict], marks: dict, tolerance_px: float, *, vertical_rad: float = 0) -> dict:
     """Only explicitly labeled frames contribute. A wrong center is both a false alarm and a miss."""
     if not math.isfinite(tolerance_px) or tolerance_px <= 0:
         raise ValueError("Localization tolerance must be finite and positive.")
@@ -94,7 +108,7 @@ def observer_metrics(rows: list[dict], marks: dict, tolerance_px: float) -> dict
         x, y, px, py = mark
         if (x, y) == (px, py):
             raise ValueError("The reference pivot and center must be distinct.")
-        ref = math.atan2(x-px, y-py)
+        ref = math.atan2(x-px, y-py) - vertical_rad
         if row["theta_rad"] is not None:
             error = math.dist((x, y), (row["x_px"], row["y_px"]))
             distances.append(error)

@@ -11,11 +11,30 @@ export default function Research() {
   return <div className={s.research}>
     <header className={s.title}>
       <div><h1>Research &amp; validation</h1>
-        <p>Evidence for single-plane pendulum identification from synthetic trajectories and rendered video.</p></div>
+        <p>Can a learned tracker locate the bob, predict the next swing and flag an unreliable physical interpretation? We score each question separately.</p></div>
       <Link href="#field">Physical trials pending ↓</Link>
     </header>
     <IntervalStudy/>
     <section className={s.notes} aria-label="Evaluation notes">
+      <details open>
+        <summary>Hollow bob tracking · synthetic evidence</summary>
+        <div>
+          <p>Seven held-out rendered clips contain 558 visible centers. We count a hit within four image pixels, keeping missing detections in the denominator.</p>
+          <table>
+            <caption>Matched clips · visible centers</caption>
+            <thead><tr><th>Method</th><th>Hits / visible</th><th>Off target</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Classical</th><td>0 / 558</td><td>269</td></tr>
+              <tr><th scope="row">Disk SVM</th><td>32 / 558</td><td>211</td></tr>
+              <tr><th scope="row">nut-v1</th><td>413 / 558</td><td>4</td></tr>
+            </tbody>
+          </table>
+          <p>The experimental tracker missed all 81 low-contrast targets. Frames from one recording are correlated. These counts cannot establish physical M14 accuracy.</p>
+          <p>In 11 separate synthetic comparisons, hybrid and full searches agreed on observation availability and model decisions.
+            The largest per-clip forecast difference was 0.00000683 rad RMS where forecasts existed. Agreement does not measure error against physical motion.</p>
+          <p><a href="https://github.com/nerfalmiralti-max/physig/blob/42a03d4/docs/NUT_TRACKING.md">Training and locked tests ↗</a> · <a href="https://github.com/nerfalmiralti-max/physig/blob/42a03d4/artifacts/engine-v3/paired.jsonl">Paired search results ↗</a></p>
+        </div>
+      </details>
       <details open>
         <summary>Model identification, forecasts &amp; abstention</summary>
         <div>
@@ -75,9 +94,13 @@ export default function Research() {
       </details>
       <section id="field">
         <h2>Real-world validation pending</h2>
+        <p><strong>Pilot · pending.</strong> Verify visibility, independent timing, measured length and release consistency before locking the procedure.</p>
+        <p><strong>Independent sessions · pending.</strong> Separate releases by session. Annotate the pivot and visible centers before viewing predictions.
+          Compare the same frames across methods and score forecasts against the blinded reference.</p>
         <p>Incorrect timing, perspective or pivot placement can bias k despite small forecast errors.
           Gravity and length require independent information to separate. The next test needs independently measured releases, blinded annotations and untouched recording sessions.</p>
         <Link href="/docs#recording">Recording protocol →</Link>
+        <a href="https://github.com/nerfalmiralti-max/physig/blob/codex/motion-workspace/docs/FIELD_STUDY.md">Reproduce the field protocol ↗</a>
       </section>
     </section>
   </div>;

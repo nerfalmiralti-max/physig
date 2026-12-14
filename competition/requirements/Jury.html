@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>PHYSIQ | AI Solutions project brief</title><link rel="stylesheet" href="../print.css">
+<body class="jury">
+<section class="hero"><header>INFOMATRIX Asia 2027 &nbsp; / &nbsp; AI Solutions</header>
+<h1>PHYSIQ</h1><p class="lead">Which pendulum equation can a video support?</p>
+<figure><img src="../figures/overview-desktop.png" alt="PHYSIQ landing page with an illustrative pendulum"><figcaption>PHYSIQ overview. The pendulum on this screen is an illustrative simulation.</figcaption></figure>
+<h3 style="color:#c1b2ff">Project description for the jury</h3>
+<p>Research draft, 14 December 2026. Current evidence uses synthetic video. Physical trials and student authorship review are pending.</p>
+</section>
+<section><header>01 &nbsp; / &nbsp; Classroom physics</header><h2>Problem</h2>
+<p class="lead">A student films a pendulum. The next swing looks predictable. Does the recording actually distinguish the forces at work?</p>
+<div style="display:grid;grid-template-columns:32% 1fr;gap:8mm;align-items:start">
+<img src="../figures/lab-mobile.png" alt="Mobile recording instructions">
+<div><h3>What the student must measure</h3>
+<p>The angle depends on the center of the weight and the pivot. Glare can hide the center, and camera movement can shift both. Missing points can make the remaining measurements look unusually accurate.</p>
+<h3>What the teacher must explain</h3>
+<p>At small angles, a linear approximation and a nonlinear pendulum behave almost alike. A fitted curve alone gives students little reason to prefer either law.</p></div></div>
+<h3>What would help?</h3><p>Let the class inspect the video next to the measurements, then test the predicted motion on frames the fitting step never used. Screenshot 1 shows the experiment setup after analysis. Screenshot 2 shows how the class can inspect the result.</p>
+<small>Left, a narrow browser view of the recording guide. Classroom usefulness still needs a supervised trial with actual students.</small></section>
+<section><header>02 &nbsp; / &nbsp; The application</header><h2>Solution</h2>
+<p class="lead">The student marks the pivot once. A trained classifier looks for the weight, and the physics engine compares three possible laws.</p>
+<figure><img src="../architecture/pipeline.svg" alt="Video to visual measurement to physical model and export"><figcaption>Figure 1. The application also runs locally after installation. The optional experimental fixture still needs physical acceptance.</figcaption></figure>
+<h3>What the AI decides</h3>
+<p>A support vector machine learns from 4,800 synthetic image patches. It uses 23 measurements of local contrast and texture to score likely centers. Earlier motion helps narrow the search. A missing visual match leaves a gap, even if a predicted position exists.</p>
+<h3>What the equations decide</h3>
+<p>The software fits a small-angle equation, a nonlinear pendulum and a version with damping. It uses the first 60% of rows for fitting and the next 20% to compare predictions. The final 20% test the forecast. The report can identify multiple plausible equations or flag unreliable observations.</p>
+</section>
+<section><header>03 &nbsp; / &nbsp; Evaluation</header><h2>Solution in a controlled test</h2>
+<p class="lead">A metal weight with a hole can show background through its center. That breaks a visual cue learned from solid disks.</p>
+<figure><img src="../figures/localization.svg" alt="Visible frame counts for three tracking methods"><figcaption>Figure 2. Seven synthetic clips, one shared set of 558 visible centers. A correct estimate lies within four pixels of the reference.</figcaption></figure>
+<table class="num"><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Missing</th></tr><tr><td>Classical segmentation</td><td>0</td><td>269</td><td>289</td></tr><tr><td>Standard disk SVM</td><td>32</td><td>211</td><td>315</td></tr><tr><td>Experimental hollow SVM</td><td>413</td><td>4</td><td>141</td></tr></table>
+<p>The experimental detector uses ring-shaped proposals and an SVM trained on 12,000 new synthetic patches. It recovered more centers here, but missed all 81 visible centers in one weak-contrast clip. Real M14 performance remains unknown.</p>
+<h3>What changed on limited hardware?</h3>
+<p>Local search with full-frame rechecks took 19.89 seconds versus 68.19 seconds for full search on the same 300-frame synthetic clip in a constrained Linux profile. Both runs kept the model choice open.</p>
+<small>Evidence from the PHYSIQ frozen nut-v1 comparison and engine-v3 Linux profiles. The visual comparison predates the search optimization.</small></section>
+<section><header>04 &nbsp; / &nbsp; Interpretation</header><h2>Conclusion</h2>
+<p class="lead">A forecast can be useful while the experiment leaves the equation uncertain.</p>
+<figure><img src="../figures/forecast.svg" alt="Archived synthetic angle measurements and forecast errors"><figcaption>Figure 3. In this archived synthetic AVI, the shaded period tests the prediction. Error means predicted angle minus tracked angle. The screenshots show a separate WebM demonstration.</figcaption></figure>
+<p>In 180 synthetic trajectories generated from the supported equations, the system chose one model in 55 cases. It issued a coefficient range in 124 cases. Of those, 116 contained the generating value. Camera geometry and the clock can still bias a good-looking fit.</p>
+<p>Physical testing must now use separate sessions, independent measurements and human annotations recorded before viewing predictions. No student benefit, physical accuracy or automatic-release advantage has been established.</p>
+<h3>Authorship disclosure</h3>
+<small>OpenAI Codex agents generated substantial code, synthetic tests, hardware design drafts and these materials under owner direction. Individual student work and independent verification remain undocumented. This draft requires student revision and supervisor review. The local SVM uses no external AI API.</small></section>
+<section><header>05 &nbsp; / &nbsp; Working software</header><h2>Screenshots</h2>
+<figure><img style="width:85%;margin:auto" src="../figures/desktop-report.png" alt="Laboratory with the synthetic WebM, pivot and bob markers, angle chart and model comparison">
+<figcaption><b>Screenshot 1.</b> After analysis of the bundled WebM, the marker at the top identifies the pivot. The ring tracks the bob. The right panel reports ambiguity. Save and export controls sit above the chart.</figcaption></figure></section>
+<section><header>06 &nbsp; / &nbsp; Working software</header><h2>Screenshots</h2>
+<figure><img src="../figures/presentation.png" alt="Presentation mode with the forecast region and clock warning"><figcaption><b>Screenshot 2.</b> Presentation Mode on the same synthetic WebM. The shaded region contains the 41 held-out positions. The app reports an angular RMSE of 0.0030 rad against tracked angles and warns about the unverified clock and geometry.</figcaption></figure>
+<h3>How to inspect the result</h3>
+<p>In the <a href="https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app/lab">laboratory preview</a>, load the example. Use its known pivot at (96, 19) pixels and run analysis. Move the playhead to the last swing, switch to residuals and export the report. The fitted coefficient cannot by itself separate gravity from length.</p>
+<small>All screenshots show actual PHYSIQ software at the d9e6eab interface revision, captured in Edge. The application uses Next.js, React, OpenCV, NumPy and SciPy. For methods and artifact references see the companion research manuscript.</small></section></body></html>

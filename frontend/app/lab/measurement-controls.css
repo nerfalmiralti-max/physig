@@ -1,0 +1,20 @@
+.lab-measure,.lab-measure fieldset { min-width:0; border:0; margin:0; padding:0; font-size:12px; }
+.lab-measure { margin:0 0 12px; color:#d7d4e1; }
+.lab-measure label { display:grid; gap:5px; margin-block:8px; }
+.lab-measure :is(input,select) { min-width:0; width:100%; font:inherit; color:var(--ink); background:#11101b; padding:8px; border:1px solid #454153; border-radius:4px; }
+.lab-measure details { border-block:1px solid var(--line); }
+.lab-measure summary { display:flex; gap:5px; flex-wrap:wrap; align-items:center; cursor:pointer; min-height:40px; color:var(--lavender); }
+.lab-measure summary::-webkit-details-marker { display:none }
+.lab-measure summary::before { content:"+"; font:16px var(--mono); }
+.lab-measure details[open] summary::before { content:"−"; }
+.lab-measure summary small { font-size:11px; margin-left:auto; color:#aca6bf; }
+.lab-measure p { font-size:12px; line-height:1.55; color:#beb9cf; margin:5px 0 10px; }
+.lab-measure [role=alert] { color:#ffbf96; }
+.lab-measure legend { font-weight:600; color:#f4efff; padding-top:14px; }
+.lab-measure button { min-height:44px; color:var(--lavender); }
+@media(max-width:930px){
+  .lab-measure,.lab-measure p { font-size:13px; }
+  .lab-measure :is(input,select,summary) { min-height:44px; }
+  .lab-measure :is(input,select) { font-size:16px; }
+  .lab-measure fieldset label { grid-template-columns: 1fr minmax(0,48%); align-items:center; }
+}

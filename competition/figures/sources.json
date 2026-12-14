@@ -1,0 +1,97 @@
+{
+  "benchmark_snapshot": "42a03d4",
+  "sha256_relative_to_artifacts": {
+    "engine-v3/stage-after.jsonl": "514274d8def0d8c1e72e3bc658f54f6504c7f886dee43357467e49d4faa34e3b",
+    "engine-v3/paired.jsonl": "23c27e42530384a05e637ecd04aa5471cbf1abf6004b1a8368d8de42c25daf2c",
+    "engine-v3/linux.json": "c74e1a1c5679c1e4ddb60f6388e3ba44910fadbdc32510be4b29004a02d7c281",
+    "abstention-v1/locked/summary.json": "992f99fa0d45e6d0d92b464cf1d0f3786d712fef04f8bb72b45a9b15bd066161",
+    "reliability-v02-locked/summary.json": "a7b00f50735aecaf48ee8849064035c78da203f1c7b95a003f68eb1124651291",
+    "engine-v3/mobile-branch.json": "91a265466a5ad966926892bdc2d38f024cfebd81f16eefa3007e89871f484367",
+    "demo-report/trajectory.csv": "ba6b4ddd3ecb98d67ab85149cc11a04af5202a5fb0ff28a80c1e2e862736262c",
+    "demo-report/report.json": "d71dee601a1b7c13df5004c815553f12633a4bb20470fd0f9a59dceed0ae905e",
+    "nut-v1/locked/scores.csv": "3c8ee1c818bd6075329c5838dbd514114c821c254e6c2c788e0bc8ef26547a50"
+  },
+  "metrics": {
+    "profile_s": [
+      68.19428983899999,
+      19.88739697799997
+    ],
+    "stage_median_s": {
+      "5": 29.988,
+      "10": 48.688,
+      "20": 85.5,
+      "30": 116.593
+    },
+    "physical_interpretation_synthetic": {
+      "supported": {
+        "n": 9,
+        "accept": 1,
+        "ambiguous": 4,
+        "reject": 4,
+        "forecasts": {
+          "accept": 1,
+          "ambiguous": 4,
+          "reject": 1
+        },
+        "correct_equation": 1,
+        "states": {
+          "ambiguous_models": 4,
+          "unsupported_dynamics_suspected": 1,
+          "insufficient_observations": 3,
+          "supported_model": 1
+        }
+      },
+      "unsafe": {
+        "n": 12,
+        "accept": 0,
+        "ambiguous": 3,
+        "reject": 9,
+        "forecasts": {
+          "accept": 0,
+          "ambiguous": 3,
+          "reject": 3
+        },
+        "correct_equation": 0,
+        "states": {
+          "insufficient_observations": 3,
+          "ambiguous_models": 6,
+          "unsupported_dynamics_suspected": 3
+        }
+      }
+    },
+    "synthetic_future_truth_rmse_rad": {
+      "n": 128,
+      "mean": 0.009299551409566186,
+      "median": 0.006142053315879706,
+      "p95": 0.027319063496652217
+    },
+    "online_future_track_rmse_rad": 0.030470499471888745,
+    "archived_demo_track_rmse_rad": 0.0029465357681064228,
+    "synthetic_hollow_bobs": {
+      "classical": {
+        "visible": 558,
+        "accepted_visible": 269,
+        "correct_within_tolerance": 0,
+        "false_positive": 269,
+        "partial_localized": 0,
+        "partial_visible": 5
+      },
+      "learned": {
+        "visible": 558,
+        "accepted_visible": 243,
+        "correct_within_tolerance": 32,
+        "false_positive": 211,
+        "partial_localized": 0,
+        "partial_visible": 5
+      },
+      "nut": {
+        "visible": 558,
+        "accepted_visible": 417,
+        "correct_within_tolerance": 413,
+        "false_positive": 4,
+        "partial_localized": 0,
+        "partial_visible": 5
+      }
+    }
+  }
+}

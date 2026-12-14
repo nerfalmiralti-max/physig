@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="680" viewBox="0 0 1060 680" role="img" aria-label="Conditional DevKitC V4 and isolated servo supply, one shared ground">
+<style>text{font-family:Arial,sans-serif;font-size:18px;fill:#141626} .title{font-size:27px;font-weight:bold} .id{font-size:15px;fill:#55576a} .p{stroke:#bf3527} .g{stroke:#184565} .s{stroke:#6846bb} path{stroke-width:3;fill:none} rect{fill:#f3f4fa;stroke:#979bb7} .dot{fill:#184565}</style>
+<rect x="1" y="1" width="1058" height="678" fill="white"/>
+<text x="45" y="48" class="title">PHYSIQ   /   LAB-01      02   Electrical reference</text>
+<text x="45" y="80">Conditional ESP32-DevKitC V4 profile   ·   Confirm actual board, polarity, logic levels and ratings before wiring.</text>
+<rect x="45" y="126" width="200" height="100"/><text x="62" y="162">Computer</text><text x="62" y="193">USB data + power</text>
+<path stroke="#55576a" stroke-width="9" d="M245 174H342"/>
+<rect x="342" y="125" width="236" height="222"/>
+<text x="366" y="163" font-weight="bold">ESP32 DevKitC V4</text><text x="366" y="193">USB supply only</text>
+<text x="350" y="254">IO27</text><text x="510" y="220">IO18</text><text x="421" y="335">GND</text>
+<rect x="827" y="125" width="188" height="222"/>
+<text x="848" y="165" font-weight="bold">Servo</text><text x="843" y="220">Signal</text><text x="843" y="284">V+</text><text x="906" y="335">GND</text>
+<path class="s" d="M578 214H827M342 248H197"/><text x="606" y="197">3.3 V logic if accepted</text>
+<circle cx="197" cy="248" r="4"/><circle cx="197" cy="318" r="4"/><path stroke="#222" d="M197 317L163 254"/>
+<text x="54" y="275">Button</text><text x="54" y="299" class="id">Normally open</text><text x="218" y="275" class="id">Pull-up</text>
+<path class="g" d="M197 318V396H925V347M441 347V396M690 355V396"/>
+<circle cx="441" cy="396" r="5" class="dot"/><circle cx="690" cy="396" r="5" class="dot"/>
+<text x="722" y="383">Common return</text>
+<rect x="46" y="480" width="250" height="102"/><text x="62" y="517">External regulated 5 V</text><text x="62" y="548">Protected power bank</text>
+<path stroke="#55576a" d="M296 532H390"/>
+<rect x="390" y="477" width="214" height="108"/><text x="404" y="518">Verified DC jack</text><text x="404" y="549" class="id">5.5 × 2.1 mm candidate</text><text x="550" y="500">−</text><text x="568" y="574">+</text>
+<path class="g" d="M556 477V396"/><circle cx="556" cy="396" r="5" class="dot"/>
+<path class="p" d="M604 568H766V278H827M766 278H690V323"/>
+<circle cx="766" cy="278" r="5" fill="#bf3527"/>
+<path class="p" d="M664 323H716"/><path class="g" d="M664 336H716M690 336V355"/>
+<text x="657" y="312">+</text><text x="657" y="357">−</text><text x="594" y="289" class="id">470 µF</text><text x="594" y="309" class="id">25 V</text>
+<path d="M756 396H776" stroke="#f3f4fa" style="stroke-width:7"/><path class="p" d="M766 385V407"/>
+<text x="785" y="460" class="id">No junction at crossing.</text><text x="785" y="482" class="id">Servo V+ only.</text>
+<text x="45" y="629">At the servo connector, connect C+ to V+ and C− to return. Keep the servo current out of the board.</text>
+<text x="45" y="654" class="id">Reference schematic only. No hardware tested. No positive supply link to the ESP32, VIN or 3V3.</text>
+</svg>

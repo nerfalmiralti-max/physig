@@ -1,0 +1,16 @@
+{
+  "status": "UNVERIFIED EXAMPLE IN MILLIMETRES. Re-measure before manufacture.",
+  "post": 20, "fit_each_side": 0.35, "bolt_hole": 4.5, "socket_outer": 34,
+  "foot": 74, "foot_height": 36, "pivot_height": 485, "pivot_post_y": 145,
+  "pivot_pin_d": 4, "plate_radius": 62,
+  "shelf_height_below_pin": 17, "servo_case": [12.2, 22.8],
+  "servo_below_shelf": 25, "shaft_setback": 6, "tab_pitch": 28, "tab_d": 2.5,
+  "crank_radius": 19, "crank_half_angle_deg": 57, "crank_y": 82,
+  "peg_d": 3, "horn_bolt_d": 2, "horn_holes": [8, 13], "hub_clearance_d": 6,
+  "slider_side": 6, "front_overhang": 10,
+  "release_post_offset": 100, "release_post_y": 76,
+  "electronics": [62, 90], "bob_bound_radius": 15, "bob_depth": 16,
+  "swing_margin_y": 6, "bed": [180,180,180],
+  "board_bounds": [-155,565,-42,200], "board_thickness": 18,
+  "lengths": [200,300,400], "angles": [10,30,60,90]
+}

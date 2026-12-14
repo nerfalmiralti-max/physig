@@ -1,6 +1,6 @@
 FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg \
-    MPLCONFIGDIR=/tmp/physiq-matplotlib OPENBLAS_NUM_THREADS=1 PORT=8000
+    MPLCONFIGDIR=/tmp/physiq-matplotlib OPENBLAS_NUM_THREADS=1 PORT=8000 PHYSIQ_UPLOAD_BUDGET=on
 WORKDIR /app
 COPY pyproject.toml requirements-win-py314.txt ./
 COPY physiq ./physiq

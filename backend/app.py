@@ -2,6 +2,7 @@
 
 import asyncio
 import csv
+from collections import deque
 import hashlib
 import json
 import logging
@@ -36,6 +37,28 @@ ORIGINS = [url.strip() for url in os.getenv(
 ).split(",") if url.strip()]
 slot = asyncio.Lock()
 log = logging.getLogger("uvicorn.error.physiq")
+
+
+class UploadBudget:
+    """Single-worker sliding window. Never use untrusted IP forwarding headers."""
+    def __init__(self, maximum, window, clock=time.monotonic):
+        self.maximum = maximum
+        self.window = window
+        self.clock = clock
+        self.starts = deque()
+
+    def admit(self):
+        now = self.clock()
+        while self.starts and self.starts[0] <= now - self.window:
+            self.starts.popleft()
+        if len(self.starts) >= self.maximum:
+            return max(1, math.ceil(self.starts[0] + self.window - now))
+        self.starts.append(now)
+        return 0
+
+
+# Shared circuit breaker for the single container. Local demonstrations use loopback.
+budget = UploadBudget(8, 60) if os.getenv("PHYSIQ_UPLOAD_BUDGET") == "on" else None
 
 
 def revision() -> str | None:
@@ -200,6 +223,8 @@ async def analyze(request: Request):
         trace["outcome"] = {400:"interrupted", 403:"origin", 408:"upload_timeout", 413:"too_large",
                             415:"invalid_video", 422:"invalid_input", 429:"busy",
                             503:"memory_limit", 504:"worker_timeout"}.get(exc.status_code, "worker_error")
+        if exc.status_code == 429 and trace["stage"] == "rate_limit":
+            trace["outcome"] = "rate_limit"
         response = await error_response(request, exc)
     except Exception as exc:
         trace.update(outcome="internal_error", failure_type=type(exc).__name__)
@@ -238,6 +263,10 @@ async def process(request, trace):
     if slot.locked():
         raise HTTPException(429, "Another clip is being processed. Try again shortly.", headers={"Retry-After": "10"})
     async with slot:
+        if budget is not None and (delay := budget.admit()):
+            trace["stage"] = "rate_limit"
+            raise HTTPException(429, "Shared upload limit reached. Retry after the indicated delay.",
+                                headers={"Retry-After": str(delay)})
         with tempfile.TemporaryDirectory(prefix="physiq-") as tmp:
             try:
                 trace["stage"] = "upload"
@@ -260,6 +289,7 @@ async def process(request, trace):
 async def health(request):
     return JSONResponse({"status": "ok", "max_upload_bytes": MAX_BYTES, "busy": slot.locked(),
                          "backend_revision": revision(), "search": search_mode(),
+                         "uploads_per_minute": budget.maximum if budget else None,
                          "model_sha256": {method: model_hash(method) for method in MODELS}},
                         headers={"Cache-Control": "no-store"})
 

@@ -41,6 +41,27 @@ async def call(body=b"", query=QUERY, headers=(), method="POST", receive=None):
     return start["status"], dict(start["headers"]), json.loads(raw) if method != "OPTIONS" else raw
 
 
+def test_shared_upload_budget_expires_and_never_spends_a_busy_slot(monkeypatch):
+    now = [2.]
+    monkeypatch.setattr(api, "budget", api.UploadBudget(2, 60, lambda: now[0]))
+
+    async def exercise():
+        async with api.slot:
+            assert (await call())[0] == 429
+        assert (await call(query=QUERY+b"&method=unsupported"))[0] == 422
+        for _ in range(2):
+            assert (await call(b"invalid"))[0] == 415
+        now[0] += 10.5
+        status, headers, data = await call(b"invalid")
+        assert status == 429 and headers[b"retry-after"] == b"50"
+        assert headers[b"x-request-id"] and "limit" in data["detail"]
+        assert (await call(method="GET"))[2]["busy"] is False
+        now[0] = 62.
+        assert (await call(b"invalid"))[0] == 415
+
+    asyncio.run(exercise())
+
+
 def events(caplog):
     return [json.loads(item.message) for item in caplog.records if item.name == "uvicorn.error.physiq"]
 

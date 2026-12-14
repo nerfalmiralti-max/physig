@@ -10,13 +10,13 @@ from physiq.synthetic import reference
 FOLDER = Path('artifacts/engine-v3/clips')
 
 
-def generate():
+def generate(durations=(20, 30), folder=FOLDER):
     encoder = next(Path('frontend/test-results/codecs/tools').rglob('ffmpeg*.exe'), 'ffmpeg')
     angles = reference('ideal', np.arange(900)/30, 10., 0., .85)
-    for seconds in (20, 30):
+    for seconds in durations:
         args = [encoder, '-nostdin', '-loglevel', 'error', '-n', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
                 '-s', '720x1280', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryfast',
-                '-threads', '2', '-pix_fmt', 'yuv420p', '-crf', '19', FOLDER / f'p{seconds}.mp4']
+                '-threads', '2', '-pix_fmt', 'yuv420p', '-crf', '19', folder / f'p{seconds}.mp4']
         with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
             for angle in angles[:seconds*30]:
                 image = np.full((1280, 720, 3), 208, np.uint8)

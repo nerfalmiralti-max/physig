@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="765" viewBox="0 0 1180 765" role="img" aria-label="Lab-01 conceptual front view and exploded release carriage">
+<style>text{font-family:Arial,sans-serif;font-size:18px;fill:#171931} .h{font-weight:bold;font-size:27px}.t{font-weight:bold;font-size:20px}.fine{font-size:15px;fill:#4a5268} path,line,polygon,circle,rect{fill:none;stroke:#36435b;stroke-width:2} .guide{stroke-dasharray:6 6;stroke:#8687ae;stroke-width:1.5}.part{fill:#e4e6f2}.edge{fill:#b9bbd6}.light{fill:#ded2ff;stroke:#6349a8}.ink{fill:#493781;stroke:#493781}</style>
+<rect x="1" y="1" width="1178" height="763" style="fill:#fbfbff"/>
+<text x="38" y="48" class="h">PHYSIQ   /   LAB-01      01   Mechanical layout</text>
+<text x="38" y="78">Concept drawing   ·   Dimensions in mm   ·   No physical assembly or certified range   ·   Not to scale</text>
+<path d="M570 110V682" class="guide"/>
+<text x="38" y="134" class="t">Camera view   /   nominal +30°</text>
+<path class="guide" d="M60 210H500 M224 210V620 M375 472A302 302 0 0 1 73 472"/>
+<path class="part" d="M214 210H234V629H214Z M456 215H476V629H456Z"/>
+<path class="edge" d="M203 181H245V217H203Z M190 631V623H205V597H243V623H258V631Z M432 631V623H447V597H485V623H500V631Z"/>
+<path class="part" d="M66 631H531V649H66Z M166 210A58 58 0 0 0 282 210Z"/>
+<path d="M224 250V268 M244 245L253 260 M261 232L274 239 M204 245L195 260 M187 232L174 239"/>
+<circle cx="224" cy="210" r="5" class="ink"/>
+<path d="M224 210L375 472" style="stroke:#6546b0;stroke-width:3"/>
+<path d="M354 483H483V501H354Z" class="edge"/><path d="M357 477H370V488H357Z" class="light"/>
+<polygon points="360,472 368,459 383,459 391,472 383,485 368,485" class="light"/><circle cx="375" cy="472" r="6"/>
+<path d="M62 214H150L201 206 M72 314H170L216 270 M374 445V422H325 M355 495L310 523H270 M73 599H105V629"/>
+<text x="51" y="197">Pivot cap</text><text x="45" y="303">Angle plate</text><text x="335" y="412">Bob</text><text x="267" y="547">Retracting stop</text>
+<text x="60" y="582">Tray</text><path class="light" d="M80 614H142V630H80Z"/>
+<text x="287" y="302" transform="rotate(60 287 302)">Effective L</text>
+<text x="40" y="681" class="fine">One post per foot. The boom and servo sit behind the thread.</text>
+<text x="598" y="134" class="t">Exploded release   /   drive behind swing plane</text>
+<path class="guide" d="M766 195V502 M832 245V526 M633 323L851 197 M633 384L851 258 M714 439V360 M721 516V461"/>
+<path class="light" d="M610 310L736 238L723 231L753 214L812 244L780 262L762 253L636 324Z"/>
+<path d="M739 231L752 224L793 245L781 252Z" class="edge"/>
+<path class="light" d="M753 326L771 315L847 352L829 362Z"/>
+<path d="M760 320V281L770 276V319" class="edge"/><circle cx="834" cy="349" r="4"/>
+<path class="part" d="M628 439L804 337L966 416L788 517Z"/>
+<path class="edge" d="M628 439V453L788 531L966 429V416L788 517Z"/>
+<path class="edge" d="M663 438V394L682 383L723 403V447L703 458Z M730 398V354L749 343L790 363V407L770 418Z"/>
+<path d="M674 425V408L693 418V435Z M742 384V367L761 377V394Z" fill="#fafaff"/>
+<path class="ink" d="M792 435L836 410L868 426L824 451Z"/>
+<path class="edge" d="M884 402V362L913 345L947 361V404L918 421Z"/>
+<path d="M884 362L918 378L947 361 M918 378V421"/>
+<path class="part" d="M795 550L831 529L870 548V602L834 623L795 604Z"/>
+<path d="M795 550L834 569L870 548 M834 569V623 M830 546V512" />
+<path d="M808 239H886 M778 293H924 M846 346H873 M948 373H1000 M790 458L947 497 M866 577H956"/>
+<text x="898" y="241">Slider + slot</text><text x="937" y="298">Drive peg</text><text x="898" y="339">Crank</text>
+<text x="1007" y="377">Sleeve</text><text x="954" y="502">Bracket</text><text x="966" y="582">MG90S</text>
+<text x="598" y="658" class="fine">Stock horn and hardware omitted. Install servo through shelf from above.</text>
+<text x="598" y="679" class="fine">Rotate the crank to withdraw the slider rearward, then keep it clear.</text>
+<text x="38" y="732" class="fine">The screen view cannot establish depth clearance. Verify the complete stroke and return swing with a soft surrogate first.</text>
+</svg>

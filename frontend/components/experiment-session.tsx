@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { analyze, ServiceError, type Analysis, type Dimensions, type Pivot } from "./analysis-client";
 import type { SavedExperiment } from "./experiment-store";
+import { readDraft, submission, type Draft } from "./measurements";
 
 const SESSION = "physiq.open-report";
 const LIMIT = 32 * 1024 * 1024;
@@ -24,6 +25,8 @@ function useSession() {
   const [size, setSize] = useState<Dimensions | null>(null);
   const [duration, setDuration] = useState(0);
   const [coords, setCoords] = useState(["", ""]);
+  const [measurements, setMeasurements] = useState<Draft>({});
+  const settings = submission(measurements);
   const [result, setResult] = useState<Analysis | null>(null);
   const [time, setTime] = useState(0);
   const [error, setError] = useState("");
@@ -76,6 +79,10 @@ function useSession() {
   }, []);
 
   function discardReport() {
+    if (result && file) {
+      const row = result.trajectory.find(frame=>frame.time_s===time);
+      if (row?.recorded_time_s != null) setTime(row.recorded_time_s);
+    }
     revision.current++;
     setSavedId(null);
     setResult(null);
@@ -92,6 +99,7 @@ function useSession() {
     pendingSample.current=null;
     discardReport();
     setFile(null); setSrc(""); setName(""); setSourceName(""); setSynthetic(false);
+    setMeasurements({});
     setLoading(false); setSize(null); setCoords(["",""]); setDuration(0); setTime(0);
   }
 
@@ -137,14 +145,20 @@ function useSession() {
     setCoords(values);
   }
 
+  function configure(draft:Draft) {
+    if (!file || controller.current || loading) return;
+    discardReport();
+    setMeasurements(draft);
+  }
+
   async function run() {
-    if (!file || !size || !pivot || controller.current || loading) return;
+    if (!file || !size || !pivot || settings.error || controller.current || loading) return;
     discardReport();
     const request = new AbortController();
     controller.current = request;
     setPhase("Uploading recording");
     try {
-      const data = await analyze(file, pivot, size, request.signal, setPhase);
+      const data = await analyze(file, pivot, size, request.signal, setPhase, settings);
       if (!request.signal.aborted) {
         setTime(data.trajectory[0]?.time_s ?? 0);
         setResult(data);
@@ -173,6 +187,7 @@ function useSession() {
     if (previousFile) {setFile(previousFile);setSrc(src);setDuration(duration);}
     setName(entry.name); setSourceName(entry.sourceName); setSynthetic(entry.synthetic);
     setSize({width,height}); setCoords(pivot_px.map(String));
+    setMeasurements(readDraft(entry.data.report.input));
     setResult(entry.data); setSavedId(entry.id); persistSelection(entry.id);
   }
 
@@ -217,6 +232,7 @@ function useSession() {
   }
 
   return { file, name, sourceName, src, synthetic, size, setSize, duration, setDuration, coords, pivot,
+    measurements, settings, configure,
     result, time, setTime, phase, error, setError, diagnostics, notice, setNotice, savedId, saving, loading,
     presenting, setPresenting, focus, setFocus, newRecording, accept, loadExample, calibrate,
     run, cancel: () => controller.current?.abort(), save, reopen, reconnect, syncLibraryName, forgetLibraryId };

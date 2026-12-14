@@ -1,5 +1,8 @@
+import type {Measurements, Submission} from "./measurements";
+
 export type Frame = {
   time_s: number;
+  recorded_time_s?: number;
   theta_rad: number | null;
   simulation_rad: number | null;
   segment: string;
@@ -12,7 +15,9 @@ export type Report = {
   scientific_decision: { model: string | null; forecast_available: boolean; model_status: string;
     physical_interpretation: string; reason: string; clock: string; geometry: string };
   input: { sha256: string; pivot_px: [number,number]; width: number; height: number; method: string;
+    measurements?: Measurements;
     camera_state_counts?: Record<string,number>; warnings?:string[] };
+  calibration?: { warnings?: string[]; derived?: {gravity_m_s2?: {value:number; range:Interval}|null} };
   parameters: { k?: number; damping?: number; theta0?: number; velocity0?: number };
   candidates: Record<string, { success?: boolean; validation_rmse?: number }>;
   forecast_model: string | null;
@@ -53,7 +58,8 @@ export function apiOrigin() {
 }
 
 export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal: AbortSignal,
-  progress: (phase: string) => void): Promise<Analysis> {
+  progress: (phase: string) => void, settings: Submission): Promise<Analysis> {
+  if (settings.error) throw new Error(settings.error);
   const base = apiOrigin();
   if (!base) throw new Error("The analysis service is not connected to this installation.");
   const url = new URL(base.replace(/\/$/, "") + "/analyze");
@@ -61,9 +67,11 @@ export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal
     pivot_y: String(pivot.y / (dimensions.height - 1)), expected_width: String(dimensions.width),
     expected_height: String(dimensions.height) }).toString();
   return new Promise((resolve, reject) => {
+    if (settings.method==="nut") url.searchParams.set("method","nut");
     const request = new XMLHttpRequest();
     request.open("POST", url);
     request.timeout = 240_000;
+    if (settings.header) request.setRequestHeader("X-Physiq-Calibration",settings.header);
     request.setRequestHeader("Content-Type", file.type.startsWith("video/") ? file.type : "application/octet-stream");
     request.responseType = "json";
     const cancel = () => request.abort();
@@ -80,14 +88,29 @@ export function analyze(file: File, pivot: Pivot, dimensions: Dimensions, signal
       // Older API deployments do not expose a request ID. Read only the headers visible to this origin.
       const requestId = request.getAllResponseHeaders()?.match(/^x-request-id:[ \t]*([a-f0-9-]{32,36})[ \t]*\r?$/im)?.[1] ?? null;
       if (request.status !== 200) {
-        reject(new ServiceError(failure(request.status, data?.detail),stage,request.status,requestId));
+        const seconds=request.getAllResponseHeaders()?.match(/^retry-after:[ \t]*(\d{1,3})[ \t]*\r?$/im)?.[1];
+        const advice=request.status===429 && seconds
+          ? "The service is busy or at its upload limit. Retry in "+seconds+" seconds. Your recording stays available."
+          : failure(request.status, data?.detail);
+        reject(new ServiceError(advice,stage,request.status,requestId));
       } else if (!data?.report?.scientific_decision || !data.report.reliability?.intervals ||
         !data.report.input?.sha256 || !Array.isArray(data.trajectory) || !data.trajectory.length ||
         data.trajectory.length!==data.report.input.decoded_frame_count ||
         data.trajectory.some((f:Frame,i:number)=>!Number.isFinite(f?.time_s)||(i>0&&f.time_s<=data.trajectory[i-1].time_s))) {
         reject(new ServiceError("The service returned an incomplete report. Retry the analysis.","report",200,requestId));
+      } else if (data.report.input.method!==settings.method ||
+          !sameMeasurements(settings.header ? JSON.parse(settings.header) : {}, data.report.input.measurements ?? {})) {
+        reject(new ServiceError("The service did not confirm your tracker or calibration. Check the API version.","report",200,requestId));
       } else resolve(data);
     };
     request.send(file);
   });
+}
+
+// JSON object ordering may change during server export.
+function sameMeasurements(a:unknown,b:unknown):boolean {
+  if (a===b) return true;
+  if (!a||!b||typeof a!=="object"||typeof b!=="object") return false;
+  return Object.keys(a).length===Object.keys(b).length && Object.entries(a)
+    .every(([k,v])=>Object.hasOwn(b,k)&&sameMeasurements(v,(b as Record<string,unknown>)[k]));
 }

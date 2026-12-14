@@ -1,0 +1,21 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}html{font-family:Arial,sans-serif;font-size:11pt;background:#f0f1f7;color:#202037}
+body{margin:0}section{background:white;position:relative;width:210mm;height:297mm;padding:21mm 20mm 19mm;break-after:page;counter-increment:pg;line-height:1.45;margin:10px auto}
+section:last-child{break-after:avoid}
+section:after{content:"PHYSIQ     /     AI Solutions      •      Research draft                                      " counter(pg,decimal-leading-zero);position:absolute;bottom:10mm;left:20mm;right:20mm;padding-top:2.5mm;border-top:1px solid #d1d0e0;color:#61617c;font-size:9pt;white-space:pre;letter-spacing:.025em}
+a{color:#492c9e;text-decoration-thickness:.6pt;text-underline-offset:2px}
+h1,h2,h3{font-weight:700;line-height:1.11;letter-spacing:-.035em;margin:0 0 5mm}
+h1{font-size:31pt}h2{font-size:24pt}h3{font-size:14.5pt;margin:6mm 0 2.5mm;color:#342675}
+p{margin:0 0 3.6mm}small,figcaption{display:block;font-size:9.5pt;line-height:1.37;color:#47475f}
+header{font-size:9pt;letter-spacing:.12em;color:#6046b5;margin-bottom:7mm;font-weight:700;text-transform:uppercase}
+figure{margin:4mm 0}img{width:100%;display:block}figcaption{margin-top:2mm}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:10.2pt;margin:5mm 0}
+th,td{padding:2.25mm;border-bottom:1px solid #e0dfeb;vertical-align:top}th{color:#382977;background:#efedfb}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.lead{color:#493790;font-size:13.5pt;line-height:1.33;margin:1mm 0 6mm}
+.math{font:italic 14pt Georgia,serif;color:#342675;margin:4mm 0 5mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm}.cols h3{margin-top:2mm}
+.jury p{font-size:13pt}.jury .lead{font-size:17pt}.jury h2{font-size:32pt}.jury h3{font-size:18pt}.jury table{font-size:12pt}
+.jury .hero{background:#10101b;color:white}.jury .hero .lead,.jury .hero header{color:#c1b2ff}.hero:after{border-color:#444456;color:#cdcddd}
+.hero h1{font-size:55pt}.hero figure{margin-top:9mm}.hero figcaption{color:#d1d1e4}
+@media print{html{background:white}section{margin:0}*{print-color-adjust:exact}}

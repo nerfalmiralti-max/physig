@@ -1,0 +1,167 @@
+{
+  "parameters_sha256": "b4aa192816625f1b14b8158407b33ae59ec551149c8fd8abe5957e4753d2564d",
+  "example_only": true,
+  "poses_mm": [
+    {
+      "length": 200,
+      "angle": 10,
+      "pin_x": 16.53,
+      "pin_z": 284.83,
+      "post_x": 116.53,
+      "cross_bolt_z": 279.83
+    },
+    {
+      "length": 200,
+      "angle": 30,
+      "pin_x": 83.46,
+      "pin_z": 302.25,
+      "post_x": 183.46,
+      "cross_bolt_z": 297.25
+    },
+    {
+      "length": 200,
+      "angle": 60,
+      "pin_x": 163.66,
+      "pin_z": 368.46,
+      "post_x": 263.66,
+      "cross_bolt_z": 363.46
+    },
+    {
+      "length": 200,
+      "angle": 90,
+      "pin_x": 200.0,
+      "pin_z": 467.0,
+      "post_x": 300.0,
+      "cross_bolt_z": 462.0
+    },
+    {
+      "length": 300,
+      "angle": 10,
+      "pin_x": 33.9,
+      "pin_z": 186.35,
+      "post_x": 133.9,
+      "cross_bolt_z": 181.35
+    },
+    {
+      "length": 300,
+      "angle": 30,
+      "pin_x": 133.46,
+      "pin_z": 215.64,
+      "post_x": 233.46,
+      "cross_bolt_z": 210.64
+    },
+    {
+      "length": 300,
+      "angle": 60,
+      "pin_x": 250.26,
+      "pin_z": 318.46,
+      "post_x": 350.26,
+      "cross_bolt_z": 313.46
+    },
+    {
+      "length": 300,
+      "angle": 90,
+      "pin_x": 300.0,
+      "pin_z": 467.0,
+      "post_x": 400.0,
+      "cross_bolt_z": 462.0
+    },
+    {
+      "length": 400,
+      "angle": 10,
+      "pin_x": 51.26,
+      "pin_z": 87.87,
+      "post_x": 151.26,
+      "cross_bolt_z": 82.87
+    },
+    {
+      "length": 400,
+      "angle": 30,
+      "pin_x": 183.46,
+      "pin_z": 129.04,
+      "post_x": 283.46,
+      "cross_bolt_z": 124.04
+    },
+    {
+      "length": 400,
+      "angle": 60,
+      "pin_x": 336.86,
+      "pin_z": 268.46,
+      "post_x": 436.86,
+      "cross_bolt_z": 263.46
+    },
+    {
+      "length": 400,
+      "angle": 90,
+      "pin_x": 400.0,
+      "pin_z": 467.0,
+      "post_x": 500.0,
+      "cross_bolt_z": 462.0
+    }
+  ],
+  "parts": {
+    "foot": {
+      "mm": [
+        74.0,
+        74.0,
+        36.0
+      ],
+      "triangles": 946,
+      "sha256": "ae5d73ce4f2be6b5d093176e17fb7af81ea3561eb32121b2e9b441d27e1cc828"
+    },
+    "pivot_holder": {
+      "mm": [
+        34.0,
+        150.0,
+        55.0
+      ],
+      "triangles": 792,
+      "sha256": "1afa3b868f6a3b0edc6c051170d80d8d0a85ba8f2722b9128b0c0cbc28dedce1"
+    },
+    "angle_plate": {
+      "mm": [
+        124.0,
+        3.0,
+        78.0
+      ],
+      "triangles": 1374,
+      "sha256": "9ec29f91abaf97eb5306a3f7f40c004418feb571cd2baa1e91d44308e0b8d397"
+    },
+    "servo_bracket": {
+      "mm": [
+        129.0,
+        82.0,
+        32.0
+      ],
+      "triangles": 802,
+      "sha256": "e69e4ff417785c3b75892ff4b811572fbba7727ea668824dde4aab03ff798774"
+    },
+    "slider": {
+      "mm": [
+        24.651859283447266,
+        81.06526184082031,
+        6.0
+      ],
+      "triangles": 48,
+      "sha256": "d92b89c8fe39950343bf25b30012f8a250ac32e3c7ced865de5f61f6da4f35d4"
+    },
+    "crank": {
+      "mm": [
+        29.0,
+        11.0,
+        3.0
+      ],
+      "triangles": 604,
+      "sha256": "c8b5829a76e2534ca63af96c11b8a3e839d98bf7c7300ede24c350a39461e7d6"
+    },
+    "electronics_tray": {
+      "mm": [
+        88.0,
+        100.0,
+        4.0
+      ],
+      "triangles": 388,
+      "sha256": "27ce8306ba751976ab33f5345f9a72f26c2bdfd6b173b0b26ed2268a5bcfce71"
+    }
+  }
+}
