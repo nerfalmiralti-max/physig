@@ -1,0 +1,83 @@
+[
+  {
+    "site": "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app",
+    "mobile": true,
+    "clip": "mp4-h264-portrait-long",
+    "slow": false,
+    "errors": [],
+    "stage": "downloaded",
+    "testTarget": "https://physiq-engine-stage.onrender.com",
+    "page": 200,
+    "cache": "HIT",
+    "destination": "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app",
+    "dimensions": [
+      720,
+      1280,
+      10
+    ],
+    "pivot": [
+      361,
+      449
+    ],
+    "display": [
+      188.109375,
+      334.40625
+    ],
+    "health": [
+      "https://physiq-engine-stage.onrender.com",
+      200,
+      "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app"
+    ],
+    "seconds": 49.064,
+    "api": "https://physiq-engine-stage.onrender.com",
+    "status": 200,
+    "origin": "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app",
+    "type": "video/mp4",
+    "allow": "https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app",
+    "exportMatchesResponse": true,
+    "frames": 300,
+    "decision": "ambiguous_models",
+    "metrics": {
+      "parent_sampled_peak_rss_mib": 37.848,
+      "worker_sampled_peak_rss_mib": 166.492,
+      "combined_sampled_peak_rss_mib": 204.34,
+      "cgroup_sampled_peak_mib": 138.324,
+      "worker_elapsed_s": 43.52196429099422,
+      "backend_revision": "4b2c7de6f42597e739a3cbfa7067e73c9a7bfd02",
+      "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "stage_wall_s": {
+        "imports": 8.30012267899292,
+        "measurements": 0.00034414700348861516,
+        "probe": 0.0035418430052231997,
+        "tracking": 30.69231431199296,
+        "input_digest": 0.0015166710072662681,
+        "calibration_fit_assessment": 2.0997181099955924,
+        "export": 0.49767060100566596
+      },
+      "stage_cpu_s": {
+        "imports": 1.186670208,
+        "measurements": 0.00034301999999986066,
+        "probe": 0.002864599000000023,
+        "tracking": 4.372093878,
+        "input_digest": 0.001064930000000075,
+        "calibration_fit_assessment": 0.30136644799999956,
+        "export": 0.06811526400000023
+      },
+      "tracking_coverage": 1,
+      "worker_exit": 0,
+      "bytes_received": 745491,
+      "upload_s": 0.14445296600752044,
+      "worker_peak_rss_mib": 166.16796875
+    },
+    "runtime": {
+      "input_and_tracking": 30.69231431199296,
+      "calibration_fit_assessment": 2.0997181099955924
+    },
+    "timing": "decoder_timestamp",
+    "observed": 300,
+    "requestId": "ab1a88e41c3e4426a26ef32f3b6d3808",
+    "rmse": 0.030470499471888745,
+    "pairs": 60,
+    "cursor": true
+  }
+]

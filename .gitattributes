@@ -1,0 +1,2 @@
+# Preserve the exact sealed bytes on checkout, including Windows.
+artifacts/field-workflow/demo.json -text

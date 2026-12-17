@@ -1,5 +1,13 @@
 # Running the pendulum laboratory
 
+## Current isolated candidate · 2026-12-17
+
+Use the [branch site](https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app/) and [stage health](https://physiq-engine-stage.onrender.com/health). The tested application and Docker revisions were both `4b2c7de6f42597e739a3cbfa7067e73c9a7bfd02`. A later documentation-only commit can refresh the branch alias. Vercel project `physig` uses Root Directory `frontend`, Application Preset `Next.js`, Node 24, standard Next build and Preview branch override `NEXT_PUBLIC_API_URL=https://physiq-engine-stage.onrender.com`. The Render settings and two exact origins below remain in use. Deployments are manual for this Docker service. Do not send the upload through a Vercel function.
+
+After deployment verify `backend_revision`, `search=hybrid`, `uploads_per_minute=8` and both digests in the [actual response](../artifacts/rc-5-9/health-live.jsonl). During rollout one response [still served the previous revision](../artifacts/rc-5-9/health-release.jsonl). The [direct browser result](../artifacts/rc-5-9/mobile-release.json) had a matching server revision and export. Use the current revision in PHYSIQ_EXPECT_REVISION when repeating the historical commands below.
+
+[Release reproduction and rollback](../competition/reproducibility/README.md) · [Operating measurements](../artifacts/rc-5-9/HOSTING.md) · [Prepared Windows launcher](OFFLINE_DEMO.md)
+
 ## Isolated engine verification · 2026-12-14
 
 Vercel uses Root Directory `frontend` and Application Preset `Next.js`. Production remains separate at [physig.vercel.app](https://physig.vercel.app/) with `NEXT_PUBLIC_API_URL=https://physiq-api-6eft.onrender.com`. No production setting changed. The independently deployed [test service](https://physiq-engine-stage.onrender.com/health) uses Render Free, repository root, `backend/Dockerfile`, a single server process and manual deploys from `codex/motion-workspace`. Its `PHYSIQ_ORIGINS` contains the exact comma-separated origins `https://physig-git-preview-pendulum-lab-nerfalmiralti-5552s-projects.vercel.app,https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app`.

@@ -36,6 +36,10 @@ cl /nologo /EHsc /W4 /std:c++17 tests/controller.cpp /Fobuild/controller.obj /Fe
 .\build\controller.exe
 ```
 
+## Independent digital recheck · 2026-12-17
+
+On the checked-in meshes, tests/verify.py reported triangle counts of 946 (foot), 792 (pivot holder), 1374 (angle plate), 802 (servo bracket), 48 (slider), 604 (crank) and 388 (electronics tray). Seven rejection cases and the Windows host controller test passed. Arduino CLI 1.5.1 with Espressif core 3.3.12 compiled the sketch for `esp32:esp32:esp32` with exit code 0. The build reported 281,739 bytes of program storage (21%), 22,424 bytes of static RAM (6%) and 305,256 bytes remaining. The generic target is a compilation check only. The actual board, wiring, pulse limits, release impulse and swept volume remain unverified.
+
 ## Verification scope · 2026-12-14
 
 - Generated seven connected positive-volume solids, checked provisional bed extents, then exported [binary STL files](stl/). Print two feet and one of each other part after physical review. A second reader checked the actual exported bytes against SHA-256, finite coordinates, triangle counts, positive oriented volume and two opposite uses per edge for every part.

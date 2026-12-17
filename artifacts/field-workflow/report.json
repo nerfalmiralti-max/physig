@@ -1,0 +1,3626 @@
+{
+  "manifest_sha256": "7d3961fda710b600be1133925660c096eb3f6449a92bb55395dfe39a49eee98c",
+  "split": "synthetic",
+  "settings": {
+    "revision": "4b2c7de6f42597e739a3cbfa7067e73c9a7bfd02",
+    "environment": {
+      "python": "3.14.7",
+      "platform": "Windows-11-10.0.22621-SP0",
+      "libraries": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "opencv-python-headless": "5.1.0.95",
+        "matplotlib": "3.11.2"
+      }
+    },
+    "source_sha256": {
+      "backend/measurements.py": "3419982e0ebdbed31490a3a604d80201ca7478040996682f23bf5bad3796be96",
+      "backend/resources.py": "7d8c862cf85aa8d3e3512d72343b63c9fcfd277c269bfa50a28b76c84217df55",
+      "experiments/field.py": "8d233bf2202e0d46c3d77f600f83b061be6a50d347e7ed79bd706e7ff79ccbfe",
+      "experiments/field_annotation.py": "d5d4241df22168f9fdfbbfd151f6ae17ad514f160d93bb6bfbe5ca40b0667689",
+      "experiments/field_evaluation.py": "8ed54c9eab47a00423b61ac84ef3687a0bdf477dd171c59861a66c2407c342a1",
+      "experiments/field_study.py": "94a83fd98be5e35b7306c3451e6709fd6116f0b077076cc59cda8d29893236ae",
+      "physiq/__init__.py": "bcb0e977fa227e0e93e18ff651751511c5784d68e50b71a2ad9ad20ba5a7186b",
+      "physiq/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "physiq/analysis.py": "e32de69a036851ea901472e5ede60936e82a638efc8c4ac561219acab7a66455",
+      "physiq/benchmark.py": "abde19b0cb6f932c5cf0f91fc527cf5b6d2bb0a4327a018b66393aced8e4f447",
+      "physiq/calibration.py": "02b596631f6dc9a045a4e778facbf5cea465e83116d80d84717c60536ccaf9ed",
+      "physiq/cli.py": "88305e4dc04dfd87aa702765a6820816547e0a9791375d3a5626c569d8b1899e",
+      "physiq/inference.py": "18511a291f10a424527272c80432c2398e276562e077e6e2b1b744fa7d7fe913",
+      "physiq/io.py": "e4b635092041e886967b7614d7c947c4a60ee6902875b98f9541e02f13854501",
+      "physiq/nut.py": "ebe102cc55f841791b26ada2d0f84cf9f75019c64c3430daa774f419d377b961",
+      "physiq/physics.py": "c67bec087be299889689abe1bcec927b2b84c89b70735bce63fd71254dd4ae3a",
+      "physiq/recordings.py": "62406b3241240d60849a828bacb6d002032f654d8c84865297cac88a66e3a4df",
+      "physiq/reliability.py": "209e8b42770adaffae5feb011d81fd1804bba2291344b9cea3a88bef9fde5fc4",
+      "physiq/reporting.py": "7aca62322f167d99048385a1fb85203294222f9423a860d571236c029f20fa77",
+      "physiq/scene_quality.py": "1c843fd4fbece892e94865ff7af202cef206f7b5cd872c558eb1a3d50db43dff",
+      "physiq/synthetic.py": "d6cf78d39925a839606d7170e9cceea93061d5f7ae87c0fd8190e7362061ad4e",
+      "physiq/tracker.py": "32eb397c458cf6fed9f469ec68ff995b59bcc41f97804c8e975385c6cfb2f04a",
+      "physiq/vision.py": "39da63f6b0f0827cf68ae86c626d4b5c41719383b93f52c980ac2807519d2030"
+    },
+    "models": {
+      "bob_svm.json": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+      "nut_v1.json": "6ce8a4097e278f6a62d5787ce3f900730d47dbdbd11056ae90b7cbe19c48fa36"
+    },
+    "arms": {
+      "global": {
+        "method": "learned",
+        "hybrid_search": false
+      },
+      "hybrid": {
+        "method": "learned",
+        "hybrid_search": true
+      },
+      "nut": {
+        "method": "nut",
+        "hybrid_search": false
+      },
+      "classical": {
+        "method": "classical",
+        "hybrid_search": false
+      }
+    },
+    "max_width": 480,
+    "smoothing": 1,
+    "reliability": true,
+    "threads": 1,
+    "candidates": [
+      "linear",
+      "ideal",
+      "damped"
+    ],
+    "split": "floor(3n/5), floor(4n/5)",
+    "tolerance_px": 4,
+    "angle_reference": "atan2(x-pivot_x, y-pivot_y) minus independent vertical when supplied",
+    "threshold_policy": {
+      "sources": [
+        "physiq/inference.py",
+        "physiq/reliability.py"
+      ],
+      "minimum_training": 16,
+      "minimum_validation": 5,
+      "comparison": "max(0.0015, 0.22 * scale)",
+      "mismatch": "max(0.03, 0.30 * spread, 3.5 * scale)",
+      "block": "max(0.020, 0.045 * amplitude, 5.5 * innovation)",
+      "validation": "max(0.026, 0.075 * amplitude, 4.0 * innovation)",
+      "independent_unit": "session",
+      "bootstrap_draws": 2000,
+      "seed": 4141
+    },
+    "metrics": "Native distance, diagonal-normalized error, wrapped angle, held-out error, observed and blind references separately, interval yield, decision and resource costs."
+  },
+  "run_revision": "4b2c7de6f42597e739a3cbfa7067e73c9a7bfd02",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "summary": {
+    "trials": 1,
+    "sessions": 1,
+    "arms": {
+      "global": {
+        "trials": 1,
+        "states": {
+          "supported_model": 1
+        },
+        "outcomes": {
+          "model_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          },
+          "physical_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          }
+        },
+        "forecasts": 1,
+        "correct_acceptances": 1,
+        "false_acceptances": 0,
+        "correct_rejections": 0,
+        "false_rejections": 0,
+        "selected_models": {
+          "damped": 1
+        },
+        "interval_issued": 1,
+        "reference_pairs": 0,
+        "interval_hits": 0,
+        "metrics": {
+          "visible_coverage": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "sd": null
+          },
+          "localized_fraction": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "sd": null
+          },
+          "visible_failure_rate": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "sd": null
+          },
+          "position_rmse_px": {
+            "n": 1,
+            "mean": 0.43926268959351167,
+            "median": 0.43926268959351167,
+            "sd": null
+          },
+          "angle_rmse_rad": {
+            "n": 1,
+            "mean": 0.003585668776805581,
+            "median": 0.003585668776805581,
+            "sd": null
+          },
+          "mean_position_error_px": {
+            "n": 1,
+            "mean": 0.41280989404197066,
+            "median": 0.41280989404197066,
+            "sd": null
+          },
+          "position_median_px": {
+            "n": 1,
+            "mean": 0.4180471000223526,
+            "median": 0.4180471000223526,
+            "sd": null
+          },
+          "maximum_abs_rad": {
+            "n": 1,
+            "mean": 0.0013039579988505245,
+            "median": 0.0013039579988505245,
+            "sd": null
+          },
+          "phase_error_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "normalized_mean_error": {
+            "n": 1,
+            "mean": 0.0017200412251748777,
+            "median": 0.0017200412251748777,
+            "sd": null
+          },
+          "future_rmse_rad": {
+            "n": 1,
+            "mean": 0.0009205126800966181,
+            "median": 0.0009205126800966181,
+            "sd": null
+          },
+          "future_mae_rad": {
+            "n": 1,
+            "mean": 0.0008211204315118581,
+            "median": 0.0008211204315118581,
+            "sd": null
+          },
+          "tracked_forecast_rmse": {
+            "n": 1,
+            "mean": 0.0035695531268644487,
+            "median": 0.0035695531268644487,
+            "sd": null
+          },
+          "wall_s": {
+            "n": 1,
+            "mean": 2.961327000055462,
+            "median": 2.961327000055462,
+            "sd": null
+          },
+          "cpu_s": {
+            "n": 1,
+            "mean": 0.875,
+            "median": 0.875,
+            "sd": null
+          },
+          "period_s": {
+            "n": 1,
+            "mean": 1.7808382467190524,
+            "median": 1.7808382467190524,
+            "sd": null
+          },
+          "period_error_s": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "k": {
+            "n": 1,
+            "mean": 12.90229280147918,
+            "median": 12.90229280147918,
+            "sd": null
+          },
+          "velocity0": {
+            "n": 1,
+            "mean": 0.00244894253218866,
+            "median": 0.00244894253218866,
+            "sd": null
+          },
+          "missing_fraction": {
+            "n": 1,
+            "mean": 0.0845771144278607,
+            "median": 0.0845771144278607,
+            "sd": null
+          },
+          "interval_width": {
+            "n": 1,
+            "mean": 0.011625518640972388,
+            "median": 0.011625518640972388,
+            "sd": null
+          }
+        }
+      },
+      "hybrid": {
+        "trials": 1,
+        "states": {
+          "supported_model": 1
+        },
+        "outcomes": {
+          "model_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          },
+          "physical_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          }
+        },
+        "forecasts": 1,
+        "correct_acceptances": 1,
+        "false_acceptances": 0,
+        "correct_rejections": 0,
+        "false_rejections": 0,
+        "selected_models": {
+          "damped": 1
+        },
+        "interval_issued": 1,
+        "reference_pairs": 0,
+        "interval_hits": 0,
+        "metrics": {
+          "visible_coverage": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "sd": null
+          },
+          "localized_fraction": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "sd": null
+          },
+          "visible_failure_rate": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "sd": null
+          },
+          "position_rmse_px": {
+            "n": 1,
+            "mean": 0.43926268959351167,
+            "median": 0.43926268959351167,
+            "sd": null
+          },
+          "angle_rmse_rad": {
+            "n": 1,
+            "mean": 0.003585668776805581,
+            "median": 0.003585668776805581,
+            "sd": null
+          },
+          "mean_position_error_px": {
+            "n": 1,
+            "mean": 0.41280989404197066,
+            "median": 0.41280989404197066,
+            "sd": null
+          },
+          "position_median_px": {
+            "n": 1,
+            "mean": 0.4180471000223526,
+            "median": 0.4180471000223526,
+            "sd": null
+          },
+          "maximum_abs_rad": {
+            "n": 1,
+            "mean": 0.0013039579988505245,
+            "median": 0.0013039579988505245,
+            "sd": null
+          },
+          "phase_error_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "normalized_mean_error": {
+            "n": 1,
+            "mean": 0.0017200412251748777,
+            "median": 0.0017200412251748777,
+            "sd": null
+          },
+          "future_rmse_rad": {
+            "n": 1,
+            "mean": 0.0009205126800966181,
+            "median": 0.0009205126800966181,
+            "sd": null
+          },
+          "future_mae_rad": {
+            "n": 1,
+            "mean": 0.0008211204315118581,
+            "median": 0.0008211204315118581,
+            "sd": null
+          },
+          "tracked_forecast_rmse": {
+            "n": 1,
+            "mean": 0.0035695531268644487,
+            "median": 0.0035695531268644487,
+            "sd": null
+          },
+          "wall_s": {
+            "n": 1,
+            "mean": 2.3707145999651402,
+            "median": 2.3707145999651402,
+            "sd": null
+          },
+          "cpu_s": {
+            "n": 1,
+            "mean": 0.34375,
+            "median": 0.34375,
+            "sd": null
+          },
+          "period_s": {
+            "n": 1,
+            "mean": 1.7808382467190524,
+            "median": 1.7808382467190524,
+            "sd": null
+          },
+          "period_error_s": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "k": {
+            "n": 1,
+            "mean": 12.90229280147918,
+            "median": 12.90229280147918,
+            "sd": null
+          },
+          "velocity0": {
+            "n": 1,
+            "mean": 0.00244894253218866,
+            "median": 0.00244894253218866,
+            "sd": null
+          },
+          "missing_fraction": {
+            "n": 1,
+            "mean": 0.0845771144278607,
+            "median": 0.0845771144278607,
+            "sd": null
+          },
+          "interval_width": {
+            "n": 1,
+            "mean": 0.011625518640972388,
+            "median": 0.011625518640972388,
+            "sd": null
+          }
+        }
+      },
+      "nut": {
+        "trials": 1,
+        "states": {
+          "insufficient_observations": 1
+        },
+        "outcomes": {
+          "model_outcome": {
+            "supported": {
+              "insufficient_observations": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          },
+          "physical_outcome": {
+            "supported": {
+              "insufficient_observations": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          }
+        },
+        "forecasts": 0,
+        "correct_acceptances": 0,
+        "false_acceptances": 0,
+        "correct_rejections": 0,
+        "false_rejections": 0,
+        "selected_models": {},
+        "interval_issued": 0,
+        "reference_pairs": 0,
+        "interval_hits": 0,
+        "metrics": {
+          "visible_coverage": {
+            "n": 1,
+            "mean": 0.016304347826086956,
+            "median": 0.016304347826086956,
+            "sd": null
+          },
+          "localized_fraction": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "sd": null
+          },
+          "visible_failure_rate": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "sd": null
+          },
+          "position_rmse_px": {
+            "n": 1,
+            "mean": 55.38382433141466,
+            "median": 55.38382433141466,
+            "sd": null
+          },
+          "angle_rmse_rad": {
+            "n": 1,
+            "mean": 0.13041689412889565,
+            "median": 0.13041689412889565,
+            "sd": null
+          },
+          "mean_position_error_px": {
+            "n": 1,
+            "mean": 55.38374635398542,
+            "median": 55.38374635398542,
+            "sd": null
+          },
+          "position_median_px": {
+            "n": 1,
+            "mean": 55.42687259065884,
+            "median": 55.42687259065884,
+            "sd": null
+          },
+          "maximum_abs_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "phase_error_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "normalized_mean_error": {
+            "n": 1,
+            "mean": 0.2307656098082726,
+            "median": 0.2307656098082726,
+            "sd": null
+          },
+          "future_rmse_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "future_mae_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "tracked_forecast_rmse": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "wall_s": {
+            "n": 1,
+            "mean": 1.1544089999515563,
+            "median": 1.1544089999515563,
+            "sd": null
+          },
+          "cpu_s": {
+            "n": 1,
+            "mean": 0.171875,
+            "median": 0.171875,
+            "sd": null
+          },
+          "period_s": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "period_error_s": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "k": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "velocity0": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "missing_fraction": {
+            "n": 1,
+            "mean": 0.9800995024875622,
+            "median": 0.9800995024875622,
+            "sd": null
+          },
+          "interval_width": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          }
+        }
+      },
+      "classical": {
+        "trials": 1,
+        "states": {
+          "supported_model": 1
+        },
+        "outcomes": {
+          "model_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          },
+          "physical_outcome": {
+            "supported": {
+              "accept": 1
+            },
+            "unsupported": {},
+            "uncertain": {}
+          }
+        },
+        "forecasts": 1,
+        "correct_acceptances": 1,
+        "false_acceptances": 0,
+        "correct_rejections": 0,
+        "false_rejections": 0,
+        "selected_models": {
+          "damped": 1
+        },
+        "interval_issued": 1,
+        "reference_pairs": 0,
+        "interval_hits": 0,
+        "metrics": {
+          "visible_coverage": {
+            "n": 1,
+            "mean": 0.6521739130434783,
+            "median": 0.6521739130434783,
+            "sd": null
+          },
+          "localized_fraction": {
+            "n": 1,
+            "mean": 0.6521739130434783,
+            "median": 0.6521739130434783,
+            "sd": null
+          },
+          "visible_failure_rate": {
+            "n": 1,
+            "mean": 0.34782608695652173,
+            "median": 0.34782608695652173,
+            "sd": null
+          },
+          "position_rmse_px": {
+            "n": 1,
+            "mean": 0.43977266950249017,
+            "median": 0.43977266950249017,
+            "sd": null
+          },
+          "angle_rmse_rad": {
+            "n": 1,
+            "mean": 0.003468761145906836,
+            "median": 0.003468761145906836,
+            "sd": null
+          },
+          "mean_position_error_px": {
+            "n": 1,
+            "mean": 0.42016606428045966,
+            "median": 0.42016606428045966,
+            "sd": null
+          },
+          "position_median_px": {
+            "n": 1,
+            "mean": 0.43308603569993576,
+            "median": 0.43308603569993576,
+            "sd": null
+          },
+          "maximum_abs_rad": {
+            "n": 1,
+            "mean": 0.0005148200594405489,
+            "median": 0.0005148200594405489,
+            "sd": null
+          },
+          "phase_error_rad": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "normalized_mean_error": {
+            "n": 1,
+            "mean": 0.0017506919345019153,
+            "median": 0.0017506919345019153,
+            "sd": null
+          },
+          "future_rmse_rad": {
+            "n": 1,
+            "mean": 0.00035753183512835066,
+            "median": 0.00035753183512835066,
+            "sd": null
+          },
+          "future_mae_rad": {
+            "n": 1,
+            "mean": 0.00031848579916441804,
+            "median": 0.00031848579916441804,
+            "sd": null
+          },
+          "tracked_forecast_rmse": {
+            "n": 1,
+            "mean": 0.0034820939753767094,
+            "median": 0.0034820939753767094,
+            "sd": null
+          },
+          "wall_s": {
+            "n": 1,
+            "mean": 0.7479126000544056,
+            "median": 0.7479126000544056,
+            "sd": null
+          },
+          "cpu_s": {
+            "n": 1,
+            "mean": 0.21875,
+            "median": 0.21875,
+            "sd": null
+          },
+          "period_s": {
+            "n": 1,
+            "mean": 1.7808509190209463,
+            "median": 1.7808509190209463,
+            "sd": null
+          },
+          "period_error_s": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "sd": null
+          },
+          "k": {
+            "n": 1,
+            "mean": 12.90092510279203,
+            "median": 12.90092510279203,
+            "sd": null
+          },
+          "velocity0": {
+            "n": 1,
+            "mean": 0.0005095813193399478,
+            "median": 0.0005095813193399478,
+            "sd": null
+          },
+          "missing_fraction": {
+            "n": 1,
+            "mean": 0.40298507462686567,
+            "median": 0.40298507462686567,
+            "sd": null
+          },
+          "interval_width": {
+            "n": 1,
+            "mean": 0.03432620338040948,
+            "median": 0.03432620338040948,
+            "sd": null
+          }
+        }
+      }
+    },
+    "pairs": {
+      "hybrid-global": {
+        "visible_coverage": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "localized_fraction": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "visible_failure_rate": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "position_rmse_px": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "angle_rmse_rad": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "mean_position_error_px": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "position_median_px": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "maximum_abs_rad": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "phase_error_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "normalized_mean_error": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "future_rmse_rad": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "future_mae_rad": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "tracked_forecast_rmse": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "wall_s": {
+          "n": 1,
+          "mean": -0.5906124000903219,
+          "median": -0.5906124000903219,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.5906124000903219
+        },
+        "cpu_s": {
+          "n": 1,
+          "mean": -0.53125,
+          "median": -0.53125,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.53125
+        },
+        "period_s": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "period_error_s": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "k": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "velocity0": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "missing_fraction": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        },
+        "interval_width": {
+          "n": 1,
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0
+        }
+      },
+      "hybrid-classical": {
+        "visible_coverage": {
+          "n": 1,
+          "mean": 0.34782608695652173,
+          "median": 0.34782608695652173,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.34782608695652173
+        },
+        "localized_fraction": {
+          "n": 1,
+          "mean": 0.34782608695652173,
+          "median": 0.34782608695652173,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.34782608695652173
+        },
+        "visible_failure_rate": {
+          "n": 1,
+          "mean": -0.34782608695652173,
+          "median": -0.34782608695652173,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.34782608695652173
+        },
+        "position_rmse_px": {
+          "n": 1,
+          "mean": -0.0005099799089784973,
+          "median": -0.0005099799089784973,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.0005099799089784973
+        },
+        "angle_rmse_rad": {
+          "n": 1,
+          "mean": 0.000116907630898745,
+          "median": 0.000116907630898745,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.000116907630898745
+        },
+        "mean_position_error_px": {
+          "n": 1,
+          "mean": -0.0073561702384890015,
+          "median": -0.0073561702384890015,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.0073561702384890015
+        },
+        "position_median_px": {
+          "n": 1,
+          "mean": -0.015038935677583132,
+          "median": -0.015038935677583132,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.015038935677583132
+        },
+        "maximum_abs_rad": {
+          "n": 1,
+          "mean": 0.0007891379394099757,
+          "median": 0.0007891379394099757,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0007891379394099757
+        },
+        "phase_error_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "normalized_mean_error": {
+          "n": 1,
+          "mean": -3.065070932703755e-05,
+          "median": -3.065070932703755e-05,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -3.065070932703755e-05
+        },
+        "future_rmse_rad": {
+          "n": 1,
+          "mean": 0.0005629808449682675,
+          "median": 0.0005629808449682675,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0005629808449682675
+        },
+        "future_mae_rad": {
+          "n": 1,
+          "mean": 0.0005026346323474401,
+          "median": 0.0005026346323474401,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0005026346323474401
+        },
+        "tracked_forecast_rmse": {
+          "n": 1,
+          "mean": 8.745915148773925e-05,
+          "median": 8.745915148773925e-05,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 8.745915148773925e-05
+        },
+        "wall_s": {
+          "n": 1,
+          "mean": 1.6228019999107346,
+          "median": 1.6228019999107346,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 1.6228019999107346
+        },
+        "cpu_s": {
+          "n": 1,
+          "mean": 0.125,
+          "median": 0.125,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.125
+        },
+        "period_s": {
+          "n": 1,
+          "mean": -1.2672301893834614e-05,
+          "median": -1.2672301893834614e-05,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -1.2672301893834614e-05
+        },
+        "period_error_s": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "k": {
+          "n": 1,
+          "mean": 0.0013676986871491437,
+          "median": 0.0013676986871491437,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.0013676986871491437
+        },
+        "velocity0": {
+          "n": 1,
+          "mean": 0.001939361212848712,
+          "median": 0.001939361212848712,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.001939361212848712
+        },
+        "missing_fraction": {
+          "n": 1,
+          "mean": -0.31840796019900497,
+          "median": -0.31840796019900497,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.31840796019900497
+        },
+        "interval_width": {
+          "n": 1,
+          "mean": -0.022700684739437094,
+          "median": -0.022700684739437094,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.022700684739437094
+        }
+      },
+      "hybrid-nut": {
+        "visible_coverage": {
+          "n": 1,
+          "mean": 0.9836956521739131,
+          "median": 0.9836956521739131,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.9836956521739131
+        },
+        "localized_fraction": {
+          "n": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 1.0
+        },
+        "visible_failure_rate": {
+          "n": 1,
+          "mean": -1.0,
+          "median": -1.0,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -1.0
+        },
+        "position_rmse_px": {
+          "n": 1,
+          "mean": -54.944561641821146,
+          "median": -54.944561641821146,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -54.944561641821146
+        },
+        "angle_rmse_rad": {
+          "n": 1,
+          "mean": -0.12683122535209007,
+          "median": -0.12683122535209007,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.12683122535209007
+        },
+        "mean_position_error_px": {
+          "n": 1,
+          "mean": -54.97093645994345,
+          "median": -54.97093645994345,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -54.97093645994345
+        },
+        "position_median_px": {
+          "n": 1,
+          "mean": -55.00882549063649,
+          "median": -55.00882549063649,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -55.00882549063649
+        },
+        "maximum_abs_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "phase_error_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "normalized_mean_error": {
+          "n": 1,
+          "mean": -0.22904556858309771,
+          "median": -0.22904556858309771,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.22904556858309771
+        },
+        "future_rmse_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "future_mae_rad": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "tracked_forecast_rmse": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "wall_s": {
+          "n": 1,
+          "mean": 1.216305600013584,
+          "median": 1.216305600013584,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 1.216305600013584
+        },
+        "cpu_s": {
+          "n": 1,
+          "mean": 0.171875,
+          "median": 0.171875,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": 0.171875
+        },
+        "period_s": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "period_error_s": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "k": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "velocity0": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        },
+        "missing_fraction": {
+          "n": 1,
+          "mean": -0.8955223880597014,
+          "median": -0.8955223880597014,
+          "sd": null,
+          "sessions": 1,
+          "session_mean_ci95": null,
+          "session_mean": -0.8955223880597014
+        },
+        "interval_width": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "sd": null,
+          "sessions": 0,
+          "session_mean_ci95": null,
+          "session_mean": null
+        }
+      }
+    }
+  },
+  "by_condition": [
+    {
+      "cell": [
+        "visual challenge",
+        "supported",
+        null,
+        null,
+        "round",
+        "rendered",
+        "other"
+      ],
+      "summary": {
+        "trials": 1,
+        "sessions": 1,
+        "arms": {
+          "global": {
+            "trials": 1,
+            "states": {
+              "supported_model": 1
+            },
+            "outcomes": {
+              "model_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              },
+              "physical_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              }
+            },
+            "forecasts": 1,
+            "correct_acceptances": 1,
+            "false_acceptances": 0,
+            "correct_rejections": 0,
+            "false_rejections": 0,
+            "selected_models": {
+              "damped": 1
+            },
+            "interval_issued": 1,
+            "reference_pairs": 0,
+            "interval_hits": 0,
+            "metrics": {
+              "visible_coverage": {
+                "n": 1,
+                "mean": 1.0,
+                "median": 1.0,
+                "sd": null
+              },
+              "localized_fraction": {
+                "n": 1,
+                "mean": 1.0,
+                "median": 1.0,
+                "sd": null
+              },
+              "visible_failure_rate": {
+                "n": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "sd": null
+              },
+              "position_rmse_px": {
+                "n": 1,
+                "mean": 0.43926268959351167,
+                "median": 0.43926268959351167,
+                "sd": null
+              },
+              "angle_rmse_rad": {
+                "n": 1,
+                "mean": 0.003585668776805581,
+                "median": 0.003585668776805581,
+                "sd": null
+              },
+              "mean_position_error_px": {
+                "n": 1,
+                "mean": 0.41280989404197066,
+                "median": 0.41280989404197066,
+                "sd": null
+              },
+              "position_median_px": {
+                "n": 1,
+                "mean": 0.4180471000223526,
+                "median": 0.4180471000223526,
+                "sd": null
+              },
+              "maximum_abs_rad": {
+                "n": 1,
+                "mean": 0.0013039579988505245,
+                "median": 0.0013039579988505245,
+                "sd": null
+              },
+              "phase_error_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "normalized_mean_error": {
+                "n": 1,
+                "mean": 0.0017200412251748777,
+                "median": 0.0017200412251748777,
+                "sd": null
+              },
+              "future_rmse_rad": {
+                "n": 1,
+                "mean": 0.0009205126800966181,
+                "median": 0.0009205126800966181,
+                "sd": null
+              },
+              "future_mae_rad": {
+                "n": 1,
+                "mean": 0.0008211204315118581,
+                "median": 0.0008211204315118581,
+                "sd": null
+              },
+              "tracked_forecast_rmse": {
+                "n": 1,
+                "mean": 0.0035695531268644487,
+                "median": 0.0035695531268644487,
+                "sd": null
+              },
+              "wall_s": {
+                "n": 1,
+                "mean": 2.961327000055462,
+                "median": 2.961327000055462,
+                "sd": null
+              },
+              "cpu_s": {
+                "n": 1,
+                "mean": 0.875,
+                "median": 0.875,
+                "sd": null
+              },
+              "period_s": {
+                "n": 1,
+                "mean": 1.7808382467190524,
+                "median": 1.7808382467190524,
+                "sd": null
+              },
+              "period_error_s": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "k": {
+                "n": 1,
+                "mean": 12.90229280147918,
+                "median": 12.90229280147918,
+                "sd": null
+              },
+              "velocity0": {
+                "n": 1,
+                "mean": 0.00244894253218866,
+                "median": 0.00244894253218866,
+                "sd": null
+              },
+              "missing_fraction": {
+                "n": 1,
+                "mean": 0.0845771144278607,
+                "median": 0.0845771144278607,
+                "sd": null
+              },
+              "interval_width": {
+                "n": 1,
+                "mean": 0.011625518640972388,
+                "median": 0.011625518640972388,
+                "sd": null
+              }
+            }
+          },
+          "hybrid": {
+            "trials": 1,
+            "states": {
+              "supported_model": 1
+            },
+            "outcomes": {
+              "model_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              },
+              "physical_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              }
+            },
+            "forecasts": 1,
+            "correct_acceptances": 1,
+            "false_acceptances": 0,
+            "correct_rejections": 0,
+            "false_rejections": 0,
+            "selected_models": {
+              "damped": 1
+            },
+            "interval_issued": 1,
+            "reference_pairs": 0,
+            "interval_hits": 0,
+            "metrics": {
+              "visible_coverage": {
+                "n": 1,
+                "mean": 1.0,
+                "median": 1.0,
+                "sd": null
+              },
+              "localized_fraction": {
+                "n": 1,
+                "mean": 1.0,
+                "median": 1.0,
+                "sd": null
+              },
+              "visible_failure_rate": {
+                "n": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "sd": null
+              },
+              "position_rmse_px": {
+                "n": 1,
+                "mean": 0.43926268959351167,
+                "median": 0.43926268959351167,
+                "sd": null
+              },
+              "angle_rmse_rad": {
+                "n": 1,
+                "mean": 0.003585668776805581,
+                "median": 0.003585668776805581,
+                "sd": null
+              },
+              "mean_position_error_px": {
+                "n": 1,
+                "mean": 0.41280989404197066,
+                "median": 0.41280989404197066,
+                "sd": null
+              },
+              "position_median_px": {
+                "n": 1,
+                "mean": 0.4180471000223526,
+                "median": 0.4180471000223526,
+                "sd": null
+              },
+              "maximum_abs_rad": {
+                "n": 1,
+                "mean": 0.0013039579988505245,
+                "median": 0.0013039579988505245,
+                "sd": null
+              },
+              "phase_error_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "normalized_mean_error": {
+                "n": 1,
+                "mean": 0.0017200412251748777,
+                "median": 0.0017200412251748777,
+                "sd": null
+              },
+              "future_rmse_rad": {
+                "n": 1,
+                "mean": 0.0009205126800966181,
+                "median": 0.0009205126800966181,
+                "sd": null
+              },
+              "future_mae_rad": {
+                "n": 1,
+                "mean": 0.0008211204315118581,
+                "median": 0.0008211204315118581,
+                "sd": null
+              },
+              "tracked_forecast_rmse": {
+                "n": 1,
+                "mean": 0.0035695531268644487,
+                "median": 0.0035695531268644487,
+                "sd": null
+              },
+              "wall_s": {
+                "n": 1,
+                "mean": 2.3707145999651402,
+                "median": 2.3707145999651402,
+                "sd": null
+              },
+              "cpu_s": {
+                "n": 1,
+                "mean": 0.34375,
+                "median": 0.34375,
+                "sd": null
+              },
+              "period_s": {
+                "n": 1,
+                "mean": 1.7808382467190524,
+                "median": 1.7808382467190524,
+                "sd": null
+              },
+              "period_error_s": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "k": {
+                "n": 1,
+                "mean": 12.90229280147918,
+                "median": 12.90229280147918,
+                "sd": null
+              },
+              "velocity0": {
+                "n": 1,
+                "mean": 0.00244894253218866,
+                "median": 0.00244894253218866,
+                "sd": null
+              },
+              "missing_fraction": {
+                "n": 1,
+                "mean": 0.0845771144278607,
+                "median": 0.0845771144278607,
+                "sd": null
+              },
+              "interval_width": {
+                "n": 1,
+                "mean": 0.011625518640972388,
+                "median": 0.011625518640972388,
+                "sd": null
+              }
+            }
+          },
+          "nut": {
+            "trials": 1,
+            "states": {
+              "insufficient_observations": 1
+            },
+            "outcomes": {
+              "model_outcome": {
+                "supported": {
+                  "insufficient_observations": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              },
+              "physical_outcome": {
+                "supported": {
+                  "insufficient_observations": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              }
+            },
+            "forecasts": 0,
+            "correct_acceptances": 0,
+            "false_acceptances": 0,
+            "correct_rejections": 0,
+            "false_rejections": 0,
+            "selected_models": {},
+            "interval_issued": 0,
+            "reference_pairs": 0,
+            "interval_hits": 0,
+            "metrics": {
+              "visible_coverage": {
+                "n": 1,
+                "mean": 0.016304347826086956,
+                "median": 0.016304347826086956,
+                "sd": null
+              },
+              "localized_fraction": {
+                "n": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "sd": null
+              },
+              "visible_failure_rate": {
+                "n": 1,
+                "mean": 1.0,
+                "median": 1.0,
+                "sd": null
+              },
+              "position_rmse_px": {
+                "n": 1,
+                "mean": 55.38382433141466,
+                "median": 55.38382433141466,
+                "sd": null
+              },
+              "angle_rmse_rad": {
+                "n": 1,
+                "mean": 0.13041689412889565,
+                "median": 0.13041689412889565,
+                "sd": null
+              },
+              "mean_position_error_px": {
+                "n": 1,
+                "mean": 55.38374635398542,
+                "median": 55.38374635398542,
+                "sd": null
+              },
+              "position_median_px": {
+                "n": 1,
+                "mean": 55.42687259065884,
+                "median": 55.42687259065884,
+                "sd": null
+              },
+              "maximum_abs_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "phase_error_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "normalized_mean_error": {
+                "n": 1,
+                "mean": 0.2307656098082726,
+                "median": 0.2307656098082726,
+                "sd": null
+              },
+              "future_rmse_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "future_mae_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "tracked_forecast_rmse": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "wall_s": {
+                "n": 1,
+                "mean": 1.1544089999515563,
+                "median": 1.1544089999515563,
+                "sd": null
+              },
+              "cpu_s": {
+                "n": 1,
+                "mean": 0.171875,
+                "median": 0.171875,
+                "sd": null
+              },
+              "period_s": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "period_error_s": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "k": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "velocity0": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "missing_fraction": {
+                "n": 1,
+                "mean": 0.9800995024875622,
+                "median": 0.9800995024875622,
+                "sd": null
+              },
+              "interval_width": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              }
+            }
+          },
+          "classical": {
+            "trials": 1,
+            "states": {
+              "supported_model": 1
+            },
+            "outcomes": {
+              "model_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              },
+              "physical_outcome": {
+                "supported": {
+                  "accept": 1
+                },
+                "unsupported": {},
+                "uncertain": {}
+              }
+            },
+            "forecasts": 1,
+            "correct_acceptances": 1,
+            "false_acceptances": 0,
+            "correct_rejections": 0,
+            "false_rejections": 0,
+            "selected_models": {
+              "damped": 1
+            },
+            "interval_issued": 1,
+            "reference_pairs": 0,
+            "interval_hits": 0,
+            "metrics": {
+              "visible_coverage": {
+                "n": 1,
+                "mean": 0.6521739130434783,
+                "median": 0.6521739130434783,
+                "sd": null
+              },
+              "localized_fraction": {
+                "n": 1,
+                "mean": 0.6521739130434783,
+                "median": 0.6521739130434783,
+                "sd": null
+              },
+              "visible_failure_rate": {
+                "n": 1,
+                "mean": 0.34782608695652173,
+                "median": 0.34782608695652173,
+                "sd": null
+              },
+              "position_rmse_px": {
+                "n": 1,
+                "mean": 0.43977266950249017,
+                "median": 0.43977266950249017,
+                "sd": null
+              },
+              "angle_rmse_rad": {
+                "n": 1,
+                "mean": 0.003468761145906836,
+                "median": 0.003468761145906836,
+                "sd": null
+              },
+              "mean_position_error_px": {
+                "n": 1,
+                "mean": 0.42016606428045966,
+                "median": 0.42016606428045966,
+                "sd": null
+              },
+              "position_median_px": {
+                "n": 1,
+                "mean": 0.43308603569993576,
+                "median": 0.43308603569993576,
+                "sd": null
+              },
+              "maximum_abs_rad": {
+                "n": 1,
+                "mean": 0.0005148200594405489,
+                "median": 0.0005148200594405489,
+                "sd": null
+              },
+              "phase_error_rad": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "normalized_mean_error": {
+                "n": 1,
+                "mean": 0.0017506919345019153,
+                "median": 0.0017506919345019153,
+                "sd": null
+              },
+              "future_rmse_rad": {
+                "n": 1,
+                "mean": 0.00035753183512835066,
+                "median": 0.00035753183512835066,
+                "sd": null
+              },
+              "future_mae_rad": {
+                "n": 1,
+                "mean": 0.00031848579916441804,
+                "median": 0.00031848579916441804,
+                "sd": null
+              },
+              "tracked_forecast_rmse": {
+                "n": 1,
+                "mean": 0.0034820939753767094,
+                "median": 0.0034820939753767094,
+                "sd": null
+              },
+              "wall_s": {
+                "n": 1,
+                "mean": 0.7479126000544056,
+                "median": 0.7479126000544056,
+                "sd": null
+              },
+              "cpu_s": {
+                "n": 1,
+                "mean": 0.21875,
+                "median": 0.21875,
+                "sd": null
+              },
+              "period_s": {
+                "n": 1,
+                "mean": 1.7808509190209463,
+                "median": 1.7808509190209463,
+                "sd": null
+              },
+              "period_error_s": {
+                "n": 0,
+                "mean": null,
+                "median": null,
+                "sd": null
+              },
+              "k": {
+                "n": 1,
+                "mean": 12.90092510279203,
+                "median": 12.90092510279203,
+                "sd": null
+              },
+              "velocity0": {
+                "n": 1,
+                "mean": 0.0005095813193399478,
+                "median": 0.0005095813193399478,
+                "sd": null
+              },
+              "missing_fraction": {
+                "n": 1,
+                "mean": 0.40298507462686567,
+                "median": 0.40298507462686567,
+                "sd": null
+              },
+              "interval_width": {
+                "n": 1,
+                "mean": 0.03432620338040948,
+                "median": 0.03432620338040948,
+                "sd": null
+              }
+            }
+          }
+        },
+        "pairs": {
+          "hybrid-global": {
+            "visible_coverage": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "localized_fraction": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "visible_failure_rate": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "position_rmse_px": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "angle_rmse_rad": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "mean_position_error_px": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "position_median_px": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "maximum_abs_rad": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "phase_error_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "normalized_mean_error": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "future_rmse_rad": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "future_mae_rad": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "tracked_forecast_rmse": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "wall_s": {
+              "n": 1,
+              "mean": -0.5906124000903219,
+              "median": -0.5906124000903219,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.5906124000903219
+            },
+            "cpu_s": {
+              "n": 1,
+              "mean": -0.53125,
+              "median": -0.53125,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.53125
+            },
+            "period_s": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "period_error_s": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "k": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "velocity0": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "missing_fraction": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            },
+            "interval_width": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0
+            }
+          },
+          "hybrid-classical": {
+            "visible_coverage": {
+              "n": 1,
+              "mean": 0.34782608695652173,
+              "median": 0.34782608695652173,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.34782608695652173
+            },
+            "localized_fraction": {
+              "n": 1,
+              "mean": 0.34782608695652173,
+              "median": 0.34782608695652173,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.34782608695652173
+            },
+            "visible_failure_rate": {
+              "n": 1,
+              "mean": -0.34782608695652173,
+              "median": -0.34782608695652173,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.34782608695652173
+            },
+            "position_rmse_px": {
+              "n": 1,
+              "mean": -0.0005099799089784973,
+              "median": -0.0005099799089784973,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.0005099799089784973
+            },
+            "angle_rmse_rad": {
+              "n": 1,
+              "mean": 0.000116907630898745,
+              "median": 0.000116907630898745,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.000116907630898745
+            },
+            "mean_position_error_px": {
+              "n": 1,
+              "mean": -0.0073561702384890015,
+              "median": -0.0073561702384890015,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.0073561702384890015
+            },
+            "position_median_px": {
+              "n": 1,
+              "mean": -0.015038935677583132,
+              "median": -0.015038935677583132,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.015038935677583132
+            },
+            "maximum_abs_rad": {
+              "n": 1,
+              "mean": 0.0007891379394099757,
+              "median": 0.0007891379394099757,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0007891379394099757
+            },
+            "phase_error_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "normalized_mean_error": {
+              "n": 1,
+              "mean": -3.065070932703755e-05,
+              "median": -3.065070932703755e-05,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -3.065070932703755e-05
+            },
+            "future_rmse_rad": {
+              "n": 1,
+              "mean": 0.0005629808449682675,
+              "median": 0.0005629808449682675,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0005629808449682675
+            },
+            "future_mae_rad": {
+              "n": 1,
+              "mean": 0.0005026346323474401,
+              "median": 0.0005026346323474401,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0005026346323474401
+            },
+            "tracked_forecast_rmse": {
+              "n": 1,
+              "mean": 8.745915148773925e-05,
+              "median": 8.745915148773925e-05,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 8.745915148773925e-05
+            },
+            "wall_s": {
+              "n": 1,
+              "mean": 1.6228019999107346,
+              "median": 1.6228019999107346,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 1.6228019999107346
+            },
+            "cpu_s": {
+              "n": 1,
+              "mean": 0.125,
+              "median": 0.125,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.125
+            },
+            "period_s": {
+              "n": 1,
+              "mean": -1.2672301893834614e-05,
+              "median": -1.2672301893834614e-05,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -1.2672301893834614e-05
+            },
+            "period_error_s": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "k": {
+              "n": 1,
+              "mean": 0.0013676986871491437,
+              "median": 0.0013676986871491437,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.0013676986871491437
+            },
+            "velocity0": {
+              "n": 1,
+              "mean": 0.001939361212848712,
+              "median": 0.001939361212848712,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.001939361212848712
+            },
+            "missing_fraction": {
+              "n": 1,
+              "mean": -0.31840796019900497,
+              "median": -0.31840796019900497,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.31840796019900497
+            },
+            "interval_width": {
+              "n": 1,
+              "mean": -0.022700684739437094,
+              "median": -0.022700684739437094,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.022700684739437094
+            }
+          },
+          "hybrid-nut": {
+            "visible_coverage": {
+              "n": 1,
+              "mean": 0.9836956521739131,
+              "median": 0.9836956521739131,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.9836956521739131
+            },
+            "localized_fraction": {
+              "n": 1,
+              "mean": 1.0,
+              "median": 1.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 1.0
+            },
+            "visible_failure_rate": {
+              "n": 1,
+              "mean": -1.0,
+              "median": -1.0,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -1.0
+            },
+            "position_rmse_px": {
+              "n": 1,
+              "mean": -54.944561641821146,
+              "median": -54.944561641821146,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -54.944561641821146
+            },
+            "angle_rmse_rad": {
+              "n": 1,
+              "mean": -0.12683122535209007,
+              "median": -0.12683122535209007,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.12683122535209007
+            },
+            "mean_position_error_px": {
+              "n": 1,
+              "mean": -54.97093645994345,
+              "median": -54.97093645994345,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -54.97093645994345
+            },
+            "position_median_px": {
+              "n": 1,
+              "mean": -55.00882549063649,
+              "median": -55.00882549063649,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -55.00882549063649
+            },
+            "maximum_abs_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "phase_error_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "normalized_mean_error": {
+              "n": 1,
+              "mean": -0.22904556858309771,
+              "median": -0.22904556858309771,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.22904556858309771
+            },
+            "future_rmse_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "future_mae_rad": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "tracked_forecast_rmse": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "wall_s": {
+              "n": 1,
+              "mean": 1.216305600013584,
+              "median": 1.216305600013584,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 1.216305600013584
+            },
+            "cpu_s": {
+              "n": 1,
+              "mean": 0.171875,
+              "median": 0.171875,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": 0.171875
+            },
+            "period_s": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "period_error_s": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "k": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "velocity0": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            },
+            "missing_fraction": {
+              "n": 1,
+              "mean": -0.8955223880597014,
+              "median": -0.8955223880597014,
+              "sd": null,
+              "sessions": 1,
+              "session_mean_ci95": null,
+              "session_mean": -0.8955223880597014
+            },
+            "interval_width": {
+              "n": 0,
+              "mean": null,
+              "median": null,
+              "sd": null,
+              "sessions": 0,
+              "session_mean_ci95": null,
+              "session_mean": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "Example",
+      "session_id": "Synthetic01",
+      "source_sha256": "bc7f9b7e53a38810c0b9c2968e0f3e1d0cf175ff2911fac8337e835a91845a69",
+      "truth": "supported",
+      "condition": "visual challenge",
+      "bob": "round",
+      "light": "rendered",
+      "target_cm": null,
+      "target_deg": null,
+      "release": "other",
+      "initial_angle_rad": null,
+      "disagreement": [],
+      "arms": {
+        "global": {
+          "status": "supported_model",
+          "decision": {
+            "fit_status": "ok",
+            "model_status": "supported_model",
+            "model": "damped",
+            "forecast_available": true,
+            "clock": "externally_referenced",
+            "geometry": "frontoparallel_assumed",
+            "physical_interpretation": "conditional_on_reference_and_geometry",
+            "reason": "One fitted candidate met the comparison and residual criteria."
+          },
+          "forecast_model": "damped",
+          "selected": "damped",
+          "parameters": {
+            "k": 12.90229280147918,
+            "theta0": 0.825652764491824,
+            "velocity0": 0.00244894253218866,
+            "damping": 0.1792083849553573
+          },
+          "runtime": {
+            "wall_s": 2.961327000055462,
+            "cpu_s": 0.875,
+            "tracking_s": 2.563742100028321,
+            "rss_before_mib": 109.75390625,
+            "rss_after_mib": 112.859375,
+            "cpu_core_equivalents": 0.295475643177404
+          },
+          "search": null,
+          "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+          "series_file": "Example-global.csv",
+          "series_sha256": "6d9a188af8fdbb482bc5a8da9fd094d5bb3f00f01ca8599e72f193f15854c58d",
+          "model_outcome": "accept",
+          "physical_outcome": "accept",
+          "warnings": [],
+          "splits": [
+            120,
+            160
+          ],
+          "frames": 201,
+          "missing": 17,
+          "observed": {
+            "future_observed_count": 32,
+            "future_observed_rmse_rad": 0.0035695531268644487,
+            "future_observed_mae_rad": 0.0031330765107444184,
+            "early_future_observed_count": 12,
+            "early_future_observed_rmse_rad": 0.0033127554683741595,
+            "early_future_observed_mae_rad": 0.0029175397636279775,
+            "late_future_observed_count": 20,
+            "late_future_observed_rmse_rad": 0.003715121258433792,
+            "late_future_observed_mae_rad": 0.0032623985590142833
+          },
+          "observers": {
+            "truth": {
+              "visible": 184,
+              "hidden": 17,
+              "accepted_hidden": 0,
+              "accepted_visible": 184,
+              "missed_visible": 0,
+              "visible_coverage": 1.0,
+              "localized": 184,
+              "false_positive": 0,
+              "false_negative": 0,
+              "mean_position_error_px": 0.41280989404197066,
+              "recovery_delay_s": [
+                0.0,
+                0.0
+              ],
+              "angle_count": 184,
+              "angle_rmse_rad": 0.003585668776805581,
+              "angle_mae_rad": 0.0030348406695358387,
+              "future_count": 32,
+              "future_rmse_rad": 0.0009205126800966181,
+              "future_mae_rad": 0.0008211204315118581,
+              "ambiguous": 0,
+              "failure_examples": [],
+              "position_median_px": 0.4180471000223526,
+              "position_rmse_px": 0.43926268959351167,
+              "normalized_mean_error": 0.0017200412251748777,
+              "localized_fraction": 1.0,
+              "visible_failure_rate": 0.0,
+              "visible_future": 32,
+              "maximum_abs_rad": 0.0013039579988505245,
+              "bias_rad": 8.318627157463553e-05,
+              "lag_one_pairs": 31,
+              "lag_one_correlation": 0.9845943266029396,
+              "matched_crossings": 0,
+              "phase_error_rad": null
+            }
+          },
+          "candidates": {
+            "linear": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 12.313563836972182,
+                "theta0": 0.6158879127562089,
+                "velocity0": 0.26833256838176445,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.19618154664874457,
+                "future_observed_mae_rad": 0.1728753380304497,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.1602328708152161,
+                "early_future_observed_mae_rad": 0.13678844586348946,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.21488316606700075,
+                "late_future_observed_mae_rad": 0.1945274733306259
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.17199357033204118,
+                  "future_rmse_rad": 0.19556015540675825,
+                  "maximum_abs_rad": 0.30352648618017003,
+                  "bias_rad": 0.021505946044009065,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9848034131990551,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "ideal": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 12.920274369901604,
+                "theta0": 0.613279622516319,
+                "velocity0": 0.2613021501051709,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.195061018960268,
+                "future_observed_mae_rad": 0.17210836329657697,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.15903832377056362,
+                "early_future_observed_mae_rad": 0.13606602690816433,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.2137806556540102,
+                "late_future_observed_mae_rad": 0.19373376512962456
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.17122659559816844,
+                  "future_rmse_rad": 0.194436598550319,
+                  "maximum_abs_rad": 0.30125719225062925,
+                  "bias_rad": 0.0215639783743408,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9847225664142472,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "damped": {
+              "forecast": true,
+              "admissible": true,
+              "parameters": {
+                "k": 12.90229280147918,
+                "theta0": 0.825652764491824,
+                "velocity0": 0.00244894253218866,
+                "damping": 0.1792083849553573
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.0035695531268644487,
+                "future_observed_mae_rad": 0.0031330765107444184,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.0033127554683741595,
+                "early_future_observed_mae_rad": 0.0029175397636279775,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.003715121258433792,
+                "late_future_observed_mae_rad": 0.0032623985590142833
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.0008211204315118581,
+                  "future_rmse_rad": 0.0009205126800966181,
+                  "maximum_abs_rad": 0.0013039579988505245,
+                  "bias_rad": 8.318627157463553e-05,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9845943266029396,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            }
+          },
+          "period": {
+            "estimate_s": 1.7808382467190524,
+            "cycles": 4,
+            "reference_s": null,
+            "error_s": null,
+            "reference_bound_s": null
+          },
+          "uncertainty": {
+            "interval": [
+              12.896480042158693,
+              12.908105560799665
+            ],
+            "width": 0.011625518640972388,
+            "independent_k": null,
+            "covered": null,
+            "gravity": null,
+            "gravity_comparison": null,
+            "coordinate_sensitivity": {
+              "state": "unavailable",
+              "scenarios": []
+            },
+            "clock_sensitivity": {
+              "state": "bounded_clock_ratio",
+              "relative_bound": 0,
+              "point_ranges": {
+                "k": [
+                  12.90229280147918,
+                  12.90229280147918
+                ],
+                "damping": [
+                  0.1792083849553573,
+                  0.1792083849553573
+                ],
+                "velocity0": [
+                  0.00244894253218866,
+                  0.00244894253218866
+                ],
+                "natural_frequency_rad_s": [
+                  3.591976169391882,
+                  3.591976169391882
+                ]
+              },
+              "conditional_interval_envelopes": {
+                "k": [
+                  12.896480042158693,
+                  12.908105560799665
+                ],
+                "damping": [
+                  0.17591143014426086,
+                  0.18250533976645372
+                ]
+              },
+              "fixed_elapsed_forecast": {
+                "state": "two_clock_endpoint_scenarios",
+                "future_points": 41,
+                "max_endpoint_shift_rad": 0.0,
+                "at_last_elapsed_s": 10.0,
+                "last_nominal_rad": -0.27010227655452734,
+                "last_low_clock_rad": -0.27010227655452734,
+                "last_high_clock_rad": -0.27010227655452734
+              },
+              "same_recorded_frame_angle_shift_rad": 0.0,
+              "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+            }
+          },
+          "diagnostics": {
+            "damped": {
+              "peak_block_median_abs_rad": 0.004508053004611379,
+              "block_threshold_rad": 0.02560857422289415,
+              "validation_median_abs_rad": 0.0026539174945510724,
+              "validation_threshold_rad": 0.04268095703815692,
+              "training_innovation_scale_rad": 0.004169526869693621,
+              "block_width_frames": 6,
+              "exceeds_threshold": false
+            }
+          },
+          "vertical_measured": false
+        },
+        "hybrid": {
+          "status": "supported_model",
+          "decision": {
+            "fit_status": "ok",
+            "model_status": "supported_model",
+            "model": "damped",
+            "forecast_available": true,
+            "clock": "externally_referenced",
+            "geometry": "frontoparallel_assumed",
+            "physical_interpretation": "conditional_on_reference_and_geometry",
+            "reason": "One fitted candidate met the comparison and residual criteria."
+          },
+          "forecast_model": "damped",
+          "selected": "damped",
+          "parameters": {
+            "k": 12.90229280147918,
+            "theta0": 0.825652764491824,
+            "velocity0": 0.00244894253218866,
+            "damping": 0.1792083849553573
+          },
+          "runtime": {
+            "wall_s": 2.3707145999651402,
+            "cpu_s": 0.34375,
+            "tracking_s": 1.9924698999384418,
+            "rss_before_mib": 113.1875,
+            "rss_after_mib": 112.99609375,
+            "cpu_core_equivalents": 0.14499847430182217
+          },
+          "search": {
+            "mode": "hybrid-v1",
+            "global_frames": 201,
+            "local_attempts": 0,
+            "recoveries": 0
+          },
+          "model_sha256": "a29e766cec5c0e7ce0eb20824f29ec6a7f16c7b26eb13295f9a03e52ae131cb0",
+          "series_file": "Example-hybrid.csv",
+          "series_sha256": "6d9a188af8fdbb482bc5a8da9fd094d5bb3f00f01ca8599e72f193f15854c58d",
+          "model_outcome": "accept",
+          "physical_outcome": "accept",
+          "warnings": [],
+          "splits": [
+            120,
+            160
+          ],
+          "frames": 201,
+          "missing": 17,
+          "observed": {
+            "future_observed_count": 32,
+            "future_observed_rmse_rad": 0.0035695531268644487,
+            "future_observed_mae_rad": 0.0031330765107444184,
+            "early_future_observed_count": 12,
+            "early_future_observed_rmse_rad": 0.0033127554683741595,
+            "early_future_observed_mae_rad": 0.0029175397636279775,
+            "late_future_observed_count": 20,
+            "late_future_observed_rmse_rad": 0.003715121258433792,
+            "late_future_observed_mae_rad": 0.0032623985590142833
+          },
+          "observers": {
+            "truth": {
+              "visible": 184,
+              "hidden": 17,
+              "accepted_hidden": 0,
+              "accepted_visible": 184,
+              "missed_visible": 0,
+              "visible_coverage": 1.0,
+              "localized": 184,
+              "false_positive": 0,
+              "false_negative": 0,
+              "mean_position_error_px": 0.41280989404197066,
+              "recovery_delay_s": [
+                0.0,
+                0.0
+              ],
+              "angle_count": 184,
+              "angle_rmse_rad": 0.003585668776805581,
+              "angle_mae_rad": 0.0030348406695358387,
+              "future_count": 32,
+              "future_rmse_rad": 0.0009205126800966181,
+              "future_mae_rad": 0.0008211204315118581,
+              "ambiguous": 0,
+              "failure_examples": [],
+              "position_median_px": 0.4180471000223526,
+              "position_rmse_px": 0.43926268959351167,
+              "normalized_mean_error": 0.0017200412251748777,
+              "localized_fraction": 1.0,
+              "visible_failure_rate": 0.0,
+              "visible_future": 32,
+              "maximum_abs_rad": 0.0013039579988505245,
+              "bias_rad": 8.318627157463553e-05,
+              "lag_one_pairs": 31,
+              "lag_one_correlation": 0.9845943266029396,
+              "matched_crossings": 0,
+              "phase_error_rad": null
+            }
+          },
+          "candidates": {
+            "linear": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 12.313563836972182,
+                "theta0": 0.6158879127562089,
+                "velocity0": 0.26833256838176445,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.19618154664874457,
+                "future_observed_mae_rad": 0.1728753380304497,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.1602328708152161,
+                "early_future_observed_mae_rad": 0.13678844586348946,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.21488316606700075,
+                "late_future_observed_mae_rad": 0.1945274733306259
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.17199357033204118,
+                  "future_rmse_rad": 0.19556015540675825,
+                  "maximum_abs_rad": 0.30352648618017003,
+                  "bias_rad": 0.021505946044009065,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9848034131990551,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "ideal": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 12.920274369901604,
+                "theta0": 0.613279622516319,
+                "velocity0": 0.2613021501051709,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.195061018960268,
+                "future_observed_mae_rad": 0.17210836329657697,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.15903832377056362,
+                "early_future_observed_mae_rad": 0.13606602690816433,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.2137806556540102,
+                "late_future_observed_mae_rad": 0.19373376512962456
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.17122659559816844,
+                  "future_rmse_rad": 0.194436598550319,
+                  "maximum_abs_rad": 0.30125719225062925,
+                  "bias_rad": 0.0215639783743408,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9847225664142472,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "damped": {
+              "forecast": true,
+              "admissible": true,
+              "parameters": {
+                "k": 12.90229280147918,
+                "theta0": 0.825652764491824,
+                "velocity0": 0.00244894253218866,
+                "damping": 0.1792083849553573
+              },
+              "observed": {
+                "future_observed_count": 32,
+                "future_observed_rmse_rad": 0.0035695531268644487,
+                "future_observed_mae_rad": 0.0031330765107444184,
+                "early_future_observed_count": 12,
+                "early_future_observed_rmse_rad": 0.0033127554683741595,
+                "early_future_observed_mae_rad": 0.0029175397636279775,
+                "late_future_observed_count": 20,
+                "late_future_observed_rmse_rad": 0.003715121258433792,
+                "late_future_observed_mae_rad": 0.0032623985590142833
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.0008211204315118581,
+                  "future_rmse_rad": 0.0009205126800966181,
+                  "maximum_abs_rad": 0.0013039579988505245,
+                  "bias_rad": 8.318627157463553e-05,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9845943266029396,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            }
+          },
+          "period": {
+            "estimate_s": 1.7808382467190524,
+            "cycles": 4,
+            "reference_s": null,
+            "error_s": null,
+            "reference_bound_s": null
+          },
+          "uncertainty": {
+            "interval": [
+              12.896480042158693,
+              12.908105560799665
+            ],
+            "width": 0.011625518640972388,
+            "independent_k": null,
+            "covered": null,
+            "gravity": null,
+            "gravity_comparison": null,
+            "coordinate_sensitivity": {
+              "state": "unavailable",
+              "scenarios": []
+            },
+            "clock_sensitivity": {
+              "state": "bounded_clock_ratio",
+              "relative_bound": 0,
+              "point_ranges": {
+                "k": [
+                  12.90229280147918,
+                  12.90229280147918
+                ],
+                "damping": [
+                  0.1792083849553573,
+                  0.1792083849553573
+                ],
+                "velocity0": [
+                  0.00244894253218866,
+                  0.00244894253218866
+                ],
+                "natural_frequency_rad_s": [
+                  3.591976169391882,
+                  3.591976169391882
+                ]
+              },
+              "conditional_interval_envelopes": {
+                "k": [
+                  12.896480042158693,
+                  12.908105560799665
+                ],
+                "damping": [
+                  0.17591143014426086,
+                  0.18250533976645372
+                ]
+              },
+              "fixed_elapsed_forecast": {
+                "state": "two_clock_endpoint_scenarios",
+                "future_points": 41,
+                "max_endpoint_shift_rad": 0.0,
+                "at_last_elapsed_s": 10.0,
+                "last_nominal_rad": -0.27010227655452734,
+                "last_low_clock_rad": -0.27010227655452734,
+                "last_high_clock_rad": -0.27010227655452734
+              },
+              "same_recorded_frame_angle_shift_rad": 0.0,
+              "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+            }
+          },
+          "diagnostics": {
+            "damped": {
+              "peak_block_median_abs_rad": 0.004508053004611379,
+              "block_threshold_rad": 0.02560857422289415,
+              "validation_median_abs_rad": 0.0026539174945510724,
+              "validation_threshold_rad": 0.04268095703815692,
+              "training_innovation_scale_rad": 0.004169526869693621,
+              "block_width_frames": 6,
+              "exceeds_threshold": false
+            }
+          },
+          "vertical_measured": false
+        },
+        "nut": {
+          "status": "insufficient_observations",
+          "decision": {
+            "fit_status": "insufficient_data",
+            "model_status": "insufficient_observations",
+            "model": null,
+            "forecast_available": false,
+            "clock": "externally_referenced",
+            "geometry": "frontoparallel_assumed",
+            "physical_interpretation": "withheld",
+            "reason": "At least 16 training and 5 validation observations are required."
+          },
+          "forecast_model": null,
+          "selected": null,
+          "parameters": {},
+          "runtime": {
+            "wall_s": 1.1544089999515563,
+            "cpu_s": 0.171875,
+            "tracking_s": 1.1535865999758244,
+            "rss_before_mib": 113.26953125,
+            "rss_after_mib": 116.15234375,
+            "cpu_core_equivalents": 0.14888570689176242
+          },
+          "search": null,
+          "model_sha256": "6ce8a4097e278f6a62d5787ce3f900730d47dbdbd11056ae90b7cbe19c48fa36",
+          "series_file": "Example-nut.csv",
+          "series_sha256": "529e37b98c94985de25dd9aaeec56d8840572d265b4b27863b3a1d1a56e5b864",
+          "model_outcome": "insufficient_observations",
+          "physical_outcome": "insufficient_observations",
+          "warnings": [
+            "Fewer than 70% of frames have accepted angles. Inspect tracking coverage.",
+            "At least 16 training and 5 validation observations are required."
+          ],
+          "splits": [
+            120,
+            160
+          ],
+          "frames": 201,
+          "missing": 197,
+          "observed": {
+            "future_observed_count": 0,
+            "future_observed_rmse_rad": null,
+            "future_observed_mae_rad": null,
+            "early_future_observed_count": 0,
+            "early_future_observed_rmse_rad": null,
+            "early_future_observed_mae_rad": null,
+            "late_future_observed_count": 0,
+            "late_future_observed_rmse_rad": null,
+            "late_future_observed_mae_rad": null
+          },
+          "observers": {
+            "truth": {
+              "visible": 184,
+              "hidden": 17,
+              "accepted_hidden": 1,
+              "accepted_visible": 3,
+              "missed_visible": 181,
+              "visible_coverage": 0.016304347826086956,
+              "localized": 0,
+              "false_positive": 4,
+              "false_negative": 184,
+              "mean_position_error_px": 55.38374635398542,
+              "recovery_delay_s": [
+                null,
+                null
+              ],
+              "angle_count": 3,
+              "angle_rmse_rad": 0.13041689412889565,
+              "angle_mae_rad": 0.1301347294062208,
+              "future_count": 0,
+              "future_rmse_rad": null,
+              "future_mae_rad": null,
+              "ambiguous": 0,
+              "failure_examples": [
+                [
+                  0,
+                  "missed_visible"
+                ],
+                [
+                  1,
+                  "missed_visible"
+                ],
+                [
+                  2,
+                  "missed_visible"
+                ],
+                [
+                  3,
+                  "missed_visible"
+                ],
+                [
+                  4,
+                  "missed_visible"
+                ],
+                [
+                  5,
+                  "missed_visible"
+                ],
+                [
+                  6,
+                  "missed_visible"
+                ],
+                [
+                  7,
+                  "missed_visible"
+                ],
+                [
+                  8,
+                  "missed_visible"
+                ],
+                [
+                  9,
+                  "missed_visible"
+                ]
+              ],
+              "position_median_px": 55.42687259065884,
+              "position_rmse_px": 55.38382433141466,
+              "normalized_mean_error": 0.2307656098082726,
+              "localized_fraction": 0.0,
+              "visible_failure_rate": 1.0,
+              "visible_future": 32,
+              "maximum_abs_rad": null,
+              "bias_rad": null,
+              "lag_one_pairs": 0,
+              "lag_one_correlation": null,
+              "matched_crossings": 0,
+              "phase_error_rad": null
+            }
+          },
+          "candidates": {
+            "linear": {
+              "forecast": false
+            },
+            "ideal": {
+              "forecast": false
+            },
+            "damped": {
+              "forecast": false
+            }
+          },
+          "period": {
+            "estimate_s": null,
+            "cycles": 0,
+            "reference_s": null,
+            "error_s": null,
+            "reference_bound_s": null
+          },
+          "uncertainty": {
+            "interval": null,
+            "width": null,
+            "independent_k": null,
+            "covered": null,
+            "gravity": null,
+            "gravity_comparison": null,
+            "coordinate_sensitivity": {
+              "state": "unavailable",
+              "scenarios": []
+            },
+            "clock_sensitivity": {
+              "state": "unknown_clock_bound"
+            }
+          },
+          "diagnostics": {},
+          "vertical_measured": false
+        },
+        "classical": {
+          "status": "supported_model",
+          "decision": {
+            "fit_status": "ok",
+            "model_status": "supported_model",
+            "model": "damped",
+            "forecast_available": true,
+            "clock": "externally_referenced",
+            "geometry": "frontoparallel_assumed",
+            "physical_interpretation": "conditional_on_reference_and_geometry",
+            "reason": "One fitted candidate met the comparison and residual criteria."
+          },
+          "forecast_model": "damped",
+          "selected": "damped",
+          "parameters": {
+            "k": 12.90092510279203,
+            "theta0": 0.8268807737769264,
+            "velocity0": 0.0005095813193399478,
+            "damping": 0.1803805343962894
+          },
+          "runtime": {
+            "wall_s": 0.7479126000544056,
+            "cpu_s": 0.21875,
+            "tracking_s": 0.4388794000260532,
+            "rss_before_mib": 116.16015625,
+            "rss_after_mib": 116.32421875,
+            "cpu_core_equivalents": 0.29248069892670264
+          },
+          "search": null,
+          "model_sha256": null,
+          "series_file": "Example-classical.csv",
+          "series_sha256": "17d8075b6d9a24a2c641f38ecad48fe52b81be50d62beaad0274bf874abb384a",
+          "model_outcome": "accept",
+          "physical_outcome": "accept",
+          "warnings": [
+            "Fewer than 70% of frames have accepted angles. Inspect tracking coverage."
+          ],
+          "splits": [
+            120,
+            160
+          ],
+          "frames": 201,
+          "missing": 81,
+          "observed": {
+            "future_observed_count": 22,
+            "future_observed_rmse_rad": 0.0034820939753767094,
+            "future_observed_mae_rad": 0.00305823010468034,
+            "early_future_observed_count": 9,
+            "early_future_observed_rmse_rad": 0.0032932815512847183,
+            "early_future_observed_mae_rad": 0.0028104366405134118,
+            "late_future_observed_count": 13,
+            "late_future_observed_rmse_rad": 0.003607025149616046,
+            "late_future_observed_mae_rad": 0.0032297794260266743
+          },
+          "observers": {
+            "truth": {
+              "visible": 184,
+              "hidden": 17,
+              "accepted_hidden": 0,
+              "accepted_visible": 120,
+              "missed_visible": 64,
+              "visible_coverage": 0.6521739130434783,
+              "localized": 120,
+              "false_positive": 0,
+              "false_negative": 64,
+              "mean_position_error_px": 0.42016606428045966,
+              "recovery_delay_s": [
+                0.0,
+                0.14999999999999858
+              ],
+              "angle_count": 120,
+              "angle_rmse_rad": 0.003468761145906836,
+              "angle_mae_rad": 0.0029217614899939293,
+              "future_count": 32,
+              "future_rmse_rad": 0.00035753183512835066,
+              "future_mae_rad": 0.00031848579916441804,
+              "ambiguous": 0,
+              "failure_examples": [
+                [
+                  9,
+                  "missed_visible"
+                ],
+                [
+                  10,
+                  "missed_visible"
+                ],
+                [
+                  11,
+                  "missed_visible"
+                ],
+                [
+                  13,
+                  "missed_visible"
+                ],
+                [
+                  14,
+                  "missed_visible"
+                ],
+                [
+                  15,
+                  "missed_visible"
+                ],
+                [
+                  16,
+                  "missed_visible"
+                ],
+                [
+                  17,
+                  "missed_visible"
+                ],
+                [
+                  18,
+                  "missed_visible"
+                ],
+                [
+                  19,
+                  "missed_visible"
+                ]
+              ],
+              "position_median_px": 0.43308603569993576,
+              "position_rmse_px": 0.43977266950249017,
+              "normalized_mean_error": 0.0017506919345019153,
+              "localized_fraction": 0.6521739130434783,
+              "visible_failure_rate": 0.34782608695652173,
+              "visible_future": 32,
+              "maximum_abs_rad": 0.0005148200594405489,
+              "bias_rad": 3.6812846694899806e-05,
+              "lag_one_pairs": 31,
+              "lag_one_correlation": 0.9873878874975012,
+              "matched_crossings": 0,
+              "phase_error_rad": null
+            }
+          },
+          "candidates": {
+            "linear": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 12.493362247438034,
+                "theta0": 0.5866395655512099,
+                "velocity0": 0.4457635871387537,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 22,
+                "future_observed_rmse_rad": 0.21019012582176747,
+                "future_observed_mae_rad": 0.20361555348382832,
+                "early_future_observed_count": 9,
+                "early_future_observed_rmse_rad": 0.18799981494577092,
+                "early_future_observed_mae_rad": 0.1794247688310138,
+                "late_future_observed_count": 13,
+                "late_future_observed_rmse_rad": 0.22427012971458407,
+                "late_future_observed_mae_rad": 0.22036301978193068
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.15928017423456559,
+                  "future_rmse_rad": 0.1793228890503682,
+                  "maximum_abs_rad": 0.2653463106607248,
+                  "bias_rad": 0.009179419211107136,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.987568623408729,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "ideal": {
+              "forecast": true,
+              "admissible": false,
+              "parameters": {
+                "k": 13.069253354722319,
+                "theta0": 0.585592757673195,
+                "velocity0": 0.4356369763189222,
+                "damping": 0.0
+              },
+              "observed": {
+                "future_observed_count": 22,
+                "future_observed_rmse_rad": 0.20970479793534252,
+                "future_observed_mae_rad": 0.20328322149497968,
+                "early_future_observed_count": 9,
+                "early_future_observed_rmse_rad": 0.1873136777083601,
+                "early_future_observed_mae_rad": 0.17892179298957198,
+                "late_future_observed_count": 13,
+                "late_future_observed_rmse_rad": 0.22389841882606906,
+                "late_future_observed_mae_rad": 0.2201488258448774
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.1592271963409133,
+                  "future_rmse_rad": 0.17899125661023232,
+                  "maximum_abs_rad": 0.2639528568413977,
+                  "bias_rad": 0.009358272858673439,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9875373738228593,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            },
+            "damped": {
+              "forecast": true,
+              "admissible": true,
+              "parameters": {
+                "k": 12.90092510279203,
+                "theta0": 0.8268807737769264,
+                "velocity0": 0.0005095813193399478,
+                "damping": 0.1803805343962894
+              },
+              "observed": {
+                "future_observed_count": 22,
+                "future_observed_rmse_rad": 0.0034820939753767094,
+                "future_observed_mae_rad": 0.00305823010468034,
+                "early_future_observed_count": 9,
+                "early_future_observed_rmse_rad": 0.0032932815512847183,
+                "early_future_observed_mae_rad": 0.0028104366405134118,
+                "late_future_observed_count": 13,
+                "late_future_observed_rmse_rad": 0.003607025149616046,
+                "late_future_observed_mae_rad": 0.0032297794260266743
+              },
+              "observers": {
+                "truth": {
+                  "future_count": 32,
+                  "visible_future": 32,
+                  "future_mae_rad": 0.00031848579916441804,
+                  "future_rmse_rad": 0.00035753183512835066,
+                  "maximum_abs_rad": 0.0005148200594405489,
+                  "bias_rad": 3.6812846694899806e-05,
+                  "lag_one_pairs": 31,
+                  "lag_one_correlation": 0.9873878874975012,
+                  "matched_crossings": 0,
+                  "phase_error_rad": null
+                }
+              }
+            }
+          },
+          "period": {
+            "estimate_s": 1.7808509190209463,
+            "cycles": 4,
+            "reference_s": null,
+            "error_s": null,
+            "reference_bound_s": null
+          },
+          "uncertainty": {
+            "interval": [
+              12.883762001101825,
+              12.918088204482235
+            ],
+            "width": 0.03432620338040948,
+            "independent_k": null,
+            "covered": null,
+            "gravity": null,
+            "gravity_comparison": null,
+            "coordinate_sensitivity": {
+              "state": "unavailable",
+              "scenarios": []
+            },
+            "clock_sensitivity": {
+              "state": "bounded_clock_ratio",
+              "relative_bound": 0,
+              "point_ranges": {
+                "k": [
+                  12.90092510279203,
+                  12.90092510279203
+                ],
+                "damping": [
+                  0.1803805343962894,
+                  0.1803805343962894
+                ],
+                "velocity0": [
+                  0.0005095813193399478,
+                  0.0005095813193399478
+                ],
+                "natural_frequency_rad_s": [
+                  3.591785781862837,
+                  3.591785781862837
+                ]
+              },
+              "conditional_interval_envelopes": {
+                "k": [
+                  12.883762001101825,
+                  12.918088204482235
+                ],
+                "damping": [
+                  0.1757572279134151,
+                  0.1850038408791637
+                ]
+              },
+              "fixed_elapsed_forecast": {
+                "state": "two_clock_endpoint_scenarios",
+                "future_points": 41,
+                "max_endpoint_shift_rad": 0.0,
+                "at_last_elapsed_s": 10.0,
+                "last_nominal_rad": -0.2690065281504318,
+                "last_low_clock_rad": -0.2690065281504318,
+                "last_high_clock_rad": -0.2690065281504318
+              },
+              "same_recorded_frame_angle_shift_rad": 0.0,
+              "interpretation": "Same-frame invariance is analytical for a fixed equation and unconstrained rescaling. Fixed elapsed predictions are endpoint scenarios, not confidence limits."
+            }
+          },
+          "diagnostics": {
+            "damped": {
+              "peak_block_median_abs_rad": 0.004325110464283105,
+              "block_threshold_rad": 0.024256867185120257,
+              "validation_median_abs_rad": 0.003466932959494601,
+              "validation_threshold_rad": 0.03844017024184665,
+              "training_innovation_scale_rad": 0.004410339488203683,
+              "block_width_frames": 6,
+              "exceeds_threshold": false
+            }
+          },
+          "vertical_measured": false
+        }
+      }
+    }
+  ],
+  "files": {
+    "comparison.csv": "3e27ba00e3c73a842e215b25be8c21e7f7783826409fd9c8723755b3aef04104",
+    "comparison.svg": "8bb1fe0f719f239c58c556e4601feb2149e85bfba92a04db83b3ca8752e260a6",
+    "Example-classical.csv": "17d8075b6d9a24a2c641f38ecad48fe52b81be50d62beaad0274bf874abb384a",
+    "Example-global.csv": "6d9a188af8fdbb482bc5a8da9fd094d5bb3f00f01ca8599e72f193f15854c58d",
+    "Example-hybrid.csv": "6d9a188af8fdbb482bc5a8da9fd094d5bb3f00f01ca8599e72f193f15854c58d",
+    "Example-nut.csv": "529e37b98c94985de25dd9aaeec56d8840572d265b4b27863b3a1d1a56e5b864"
+  }
+}

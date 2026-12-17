@@ -1,0 +1,27 @@
+{
+  "revision": "4b2c7de6f42597e739a3cbfa7067e73c9a7bfd02",
+  "source": "pytest JUnit summary grouped by test module",
+  "tests": 169,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suite_seconds": 112.766,
+  "modules": {
+    "tests.test_abstention": 2,
+    "tests.test_api_diagnostics": 5,
+    "tests.test_api_upgrade": 39,
+    "tests.test_audit": 6,
+    "tests.test_calibration_v02": 24,
+    "tests.test_field": 3,
+    "tests.test_field_study": 10,
+    "tests.test_hybrid_tracking": 3,
+    "tests.test_nut": 4,
+    "tests.test_physics": 21,
+    "tests.test_recordings": 8,
+    "tests.test_reliability_v02": 6,
+    "tests.test_vision": 18,
+    "tests.test_vision_v02": 5,
+    "tests.test_web_api": 10,
+    "tests.test_workflow": 5
+  }
+}

@@ -1,5 +1,9 @@
 # PHYSIQ · pendulum identification
 
+[Public branch Preview](https://physig-git-codex-motion-workspace-nerfalmiralti-5552s-projects.vercel.app/) · [Windows offline demo](docs/OFFLINE_DEMO.md) · [Field study](docs/FIELD_STUDY.md) · [Lab-01](hardware/lab01/README.md) · [Competition drafts](competition/README.md) · [Release evidence (RU)](artifacts/rc-5-9/REPORT_RU.md)
+
+The isolated Preview supports optional measurements and a separate experimental hollow-bob tracker. All published scoring examples are synthetic. Independent physical validation is pending. Use short 5–10 second clips for staging and prefer the local demonstration at the event.
+
 [Engine and browser verification](docs/ENGINE_UPGRADE.md) · [Staging measurements and limitations](artifacts/engine-v3/REPORT_RU.md) · [Blind recording protocol](docs/REAL_WORLD_PROTOCOL.md)
 
 ## Browser laboratory

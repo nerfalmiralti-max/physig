@@ -1,6 +1,20 @@
 # PHYSIQ roadmap
 
-The owner authorized the pendulum web application and API alongside v0.2 experimental validation in December 2026. Physical trials remain open.
+The owner authorized the integrated pendulum work in Phases 5–9. The version rows below retain the earlier roadmap. Approval of this preparation does not authorize other physical systems, spending, competition submission or production replacement.
+
+## Current gates · 17 December 2026
+
+| Phase | Verified deliverable | Remaining gate |
+| --- | --- | --- |
+| 5 | [Lab-01](hardware/lab01/README.md) CAD, seven STL checks, controller tests and ESP32 compile | Actual component identification, clearance review, printing, assembly and acceptance measurements |
+| 6 | [Capture and annotation workflow](docs/FIELD_STUDY.md), private storage and sealing | New physical pilot, independent labels, development and locked sessions |
+| 7 | [Four-arm synthetic replay](artifacts/field-workflow/README.md) and Research page | Frozen independent physical evaluation, reference uncertainty, release comparison and independent operator |
+| 8 | [Isolated release](docs/WEB_DEPLOYMENT.md), browser calibration, guarded Docker service, [offline rehearsal](docs/OFFLINE_DEMO.md) | Long-request reliability, physical phones and event laptop rehearsal, wider access controls |
+| 9 | [English drafts](competition/README.md), presentation, figures and defense | Student authorship, eligibility and disclosure review, final evidence, English video and owner approval |
+
+[Measured results](artifacts/rc-5-9/REPORT_RU.md) · [Owner checklist](artifacts/rc-5-9/OWNER_RU.md)
+
+## Version history and longer-term scope
 
 | Milestone | Scope | Evidence for the owner's review |
 | --- | --- | --- |
